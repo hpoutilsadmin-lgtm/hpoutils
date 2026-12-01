@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { createSeoHead } from "@/lib/seo";
+import { envoyerCarte, etatEnvoiCartes } from "@/utils/cartes.functions";
 import "./cartes-de-souhaits.css";
 
 /* /cartes-de-souhaits — LOT-CARTES v3 (22 nov. 2026) + LOT-CARTES-FETES (23 nov. 2026).
@@ -14,9 +16,9 @@ import "./cartes-de-souhaits.css";
    Toilettes, Carnet, Douche, Frigo 2 h, Lundi nuage, Cheminée, Renne,
    Culottes, Sapin-aiguilles, Carottes, Bas, Gui.
    Comportements gardés : tap pour ouvrir une cocasse, une seule ouverte
-   à la fois ; partage = lien à copier (?carte=&pour=&message=&de=) ;
-   AUCUN envoi — aucun lien courriel, aucun appel réseau. Les 12 exemples sont repris VERBATIM.
-   Aucun prix, aucun paiement, aucune adresse courriel demandée.
+   à la fois ; partage = lien à copier (?carte=&pour=&message=&de=).
+   Les 12 exemples sont repris VERBATIM.
+   Aucun prix, aucun paiement.
    LOT-CARTES-FETES : 12 cocasses des Fêtes (Mère Noël, Père Noël, renne
    au nez rouge — textes validés par HP mot pour mot, voir
    lot-cartes-fetes-23nov-2026/TEXTES-FETES-VERBATIM.md) ; arrivée par
@@ -35,8 +37,20 @@ import "./cartes-de-souhaits.css";
    (gepeto-rire.mp3, 0,9 s, sur le geste seulement, jamais automatique).
    Mouvement réduit respecté : portrait statique, 0 étincelle, 0
    hochement. La vidéo Fêtes reste en place sous le titre, intacte.
-   Partage = lien à copier seulement : AUCUN envoi par courriel, aucun
-   champ courriel, aucune donnée personnelle recueillie. */
+   LOT-CARTES-ENVOI-COURRIEL (26 nov. 2026, rebase du 25 nov. sur
+   814b132e) : envoi par courriel façon cartes des années 90 — la
+   personne écrit le courriel du destinataire, ajoute son petit mot,
+   fait envoyer, et c'est tout. Le bouton Envoyer ne s'active que si
+   le service répond présent (table carte_envoi_attempts en place) :
+   sans lui, il reste désactivé et l'avertissement « pas encore
+   branché » s'affiche — jamais de bouton présenté comme fonctionnel
+   quand l'envoi ne peut pas partir. 34 cartes envoyables (22 + 12
+   des Fêtes). Plafonds tranchés par HP le 24 nov. : 5 par courriel
+   destinataire et par heure, 10 par adresse IP et par heure.
+   Au clic sur Envoyer : poudre d'étincelles + petit rire de Gepeto
+   (0,9 s, sur le geste seulement, jamais automatique). Arrivée par
+   lien partagé : scintillement de bienvenue sur l'aperçu. Le lien à
+   copier reste en place, intact. */
 export const Route = createFileRoute("/cartes-de-souhaits")({
   validateSearch: (search: Record<string, unknown>): {
     carte?: string;
@@ -53,7 +67,7 @@ export const Route = createFileRoute("/cartes-de-souhaits")({
     createSeoHead({
       title: "Cartes de souhaits — HP Outils",
       description:
-        "Choisissez une carte de souhaits originale, écrivez votre message et partagez son lien. Gratuit, sans compte — HP Outils.",
+        "Choisissez une carte de souhaits originale, écrivez votre message et envoyez-la par courriel ou partagez son lien. Gratuit, sans compte — HP Outils.",
       path: "/cartes-de-souhaits",
     }),
   component: Page,
@@ -231,6 +245,23 @@ function Page() {
   const [de, setDe] = useState(recherche.de !== undefined ? recherche.de.slice(0, 60) : "");
   const [avis, setAvis] = useState("");
   const champMessage = useRef<HTMLTextAreaElement | null>(null);
+  const envoyer = useServerFn(envoyerCarte);
+  const verifierEnvoi = useServerFn(etatEnvoiCartes);
+  const [courriel, setCourriel] = useState("");
+  /* « inconnu » = vérification en cours : le bouton Envoyer reste
+     désactivé tant qu'on ne sait pas si le service répond présent. */
+  const [envoiEtat, setEnvoiEtat] = useState<"inconnu" | "disponible" | "indisponible">("inconnu");
+  const [envoiEnCours, setEnvoiEnCours] = useState(false);
+  /* Poudre d'étincelles : un compteur de rafales + l'endroit de la
+     rafale. Chaque rafale rend 16 étincelles dorées (angles fixes par
+     index — pas d'aléatoire au rendu, pas de surprise d'hydratation),
+     retirées après 1,1 s. L'endroit évite la double rafale : à
+     l'arrivée par lien, les étincelles ne partent que sur l'aperçu ;
+     à l'envoi, que sur les boutons. */
+  const [rafale, setRafale] = useState(0);
+  const [rafaleEndroit, setRafaleEndroit] = useState<"apercu" | "boutons" | null>(null);
+  const [arriveeParLien, setArriveeParLien] = useState(false);
+  const minuteurRafale = useRef<number | null>(null);
 
   /* Vidéo en-tête (LOT-CARTES-FETES) : affiche fixe si mouvement réduit.
      État (pas de lecture directe au rendu) pour ne pas casser
@@ -247,11 +278,14 @@ function Page() {
 
   /* Arrivée par lien partagé : on amène la personne directement à son
      aperçu (adjoints 2 et 3, P1/P2) — pas au haut de la page, devant
-     deux galeries à défiler. Mouvement réduit respecté. */
+     deux galeries à défiler. Mouvement réduit respecté. Scintillement
+     de bienvenue sur l'aperçu (une rafale d'étincelles). */
   useEffect(() => {
     if (choixInitial.kind !== "classique") {
       const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       apercuRef.current?.scrollIntoView({ behavior: reduit ? "auto" : "smooth", block: "start" });
+      setArriveeParLien(true);
+      lancerEtincelles("apercu");
     }
     // Une seule fois, à l'arrivée : le choix initial ne change pas.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -279,6 +313,91 @@ function Page() {
       /* Pas de son, pas de drame. */
     }
   };
+
+  const lancerEtincelles = (endroit: "apercu" | "boutons") => {
+    if (mouvementReduit()) return;
+    setRafaleEndroit(endroit);
+    setRafale((n) => n + 1);
+    if (minuteurRafale.current !== null) window.clearTimeout(minuteurRafale.current);
+    minuteurRafale.current = window.setTimeout(() => { setRafale(0); setRafaleEndroit(null); }, 1100);
+  };
+
+  const courrielValide =
+    /.+@.+\..+/.test(courriel.trim()) && courriel.trim().length <= 254;
+
+  const envoyerMaCarte = async () => {
+    if (envoiEtat !== "disponible" || envoiEnCours || !courrielValide) return;
+    setEnvoiEnCours(true);
+    try {
+      const resultat = await envoyer({
+        data: { courriel: courriel.trim(), carte: choix.id, pour, message, de },
+      });
+      if (resultat.envoye) {
+        lancerEtincelles("boutons");
+        jouerRire();
+        setAvis(
+          "Votre carte est partie par courriel ! La personne la recevra avec votre petit mot — et un scintillement de bienvenue en l'ouvrant.",
+        );
+      } else if (resultat.raison === "trop") {
+        setAvis(
+          "Doucement — vous avez déjà envoyé plusieurs cartes cette heure-ci. Réessayez dans quelques minutes, ou copiez le lien de votre carte.",
+        );
+      } else if (resultat.raison === "indisponible") {
+        setEnvoiEtat("indisponible");
+        setAvis(
+          "L'envoi par courriel n'est pas disponible pour le moment — copiez le lien de votre carte pour l'envoyer vous-même.",
+        );
+      } else {
+        setAvis(
+          "Votre carte n'a pas pu partir — vérifiez le courriel du destinataire, ou copiez le lien de votre carte.",
+        );
+      }
+    } catch {
+      setAvis(
+        "Votre carte n'a pas pu partir — vérifiez le courriel du destinataire, ou copiez le lien de votre carte.",
+      );
+    } finally {
+      setEnvoiEnCours(false);
+    }
+  };
+
+  /* Poudre d'étincelles (16 points dorés, angles fixes) : rendue au-dessus
+     des boutons à l'envoi, et sur l'aperçu à l'arrivée par lien partagé. */
+  const Etincelles = ({ endroit }: { endroit: "apercu" | "boutons" }) =>
+    rafale > 0 && rafaleEndroit === endroit ? (
+      <span className="pluie-etincelles" aria-hidden="true" key={rafale}>
+        {Array.from({ length: 16 }, (_, i) => (
+          <span
+            key={i}
+            className="etincelle"
+            style={
+              {
+                "--angle": `${i * 22.5}deg`,
+                "--distance": `${56 + (i % 4) * 18}px`,
+              } as CSSProperties
+            }
+          />
+        ))}
+      </span>
+    ) : null;
+
+  /* L'envoi est-il branché ? (table carte_envoi_attempts en place).
+     Tant que la réponse n'est pas arrivée, le bouton reste désactivé. */
+  useEffect(() => {
+    let actif = true;
+    verifierEnvoi()
+      .then((etat) => {
+        if (actif) setEnvoiEtat(etat.disponible ? "disponible" : "indisponible");
+      })
+      .catch(() => {
+        if (actif) setEnvoiEtat("indisponible");
+      });
+    return () => {
+      actif = false;
+    };
+    // Une seule fois, à l'arrivée.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   /* Rafale d'entrée de l'en-tête (une seule fois, 1,1 s). Le CSS fait
      l'entrée du portrait (scale 0.95 → 1, 250 ms ease-out) et le
@@ -381,6 +500,7 @@ function Page() {
     setPour("");
     setMessage("");
     setDe("");
+    setCourriel("");
     setAvis("");
     setChoix({ kind: "classique", id: CARTES[0].id });
     setCocasseOuverteId(null);
@@ -437,7 +557,7 @@ function Page() {
           </button>
         </span>
         <h1>Cartes de souhaits</h1>
-        <p>Choisissez une carte, écrivez votre message, et offrez un petit mot qui fait du bien : voyez l'aperçu, copiez le lien de votre carte et partagez-le vous-même.</p>
+        <p>Choisissez une carte, écrivez votre message, et offrez un petit mot qui fait du bien : voyez l'aperçu, envoyez-la par courriel ou copiez le lien de votre carte pour la partager vous-même.</p>
         {/* LOT-CARTES-FETES — vidéo en-tête : Sir H. Gepeto ouvre une boîte
             (10 s, personnage approuvé par HP 24 nov. 07 h 47, base v4 figée
             — jamais régénéré). Lecture automatique muette en boucle ;
@@ -451,8 +571,22 @@ function Page() {
         </figure>
       </header>
 
-      <div className="avertissement" role="note">
-        <strong>L'envoi par courriel n'est pas encore branché.</strong> Vous pouvez choisir une carte, écrire votre message et voir l'aperçu, puis copier le lien de votre carte pour la partager vous-même. Rien n'est envoyé depuis ce site, et aucune adresse courriel n'est demandée ni conservée.
+      {/* LOT-CARTES-ENVOI-COURRIEL : l'avertissement dit la vérité du moment —
+          branché, en vérification, ou pas encore branché. Le bouton
+          Envoyer suit le même état : désactivé tant que ce n'est pas
+          « disponible ». */}
+      <div className={"avertissement" + (envoiEtat === "disponible" ? " avertissement-disponible" : envoiEtat === "inconnu" ? " avertissement-verification" : "")} role="note">
+        {envoiEtat === "disponible" ? (
+          <>
+            <strong>L'envoi par courriel est branché.</strong> Écrivez le courriel de la personne, ajoutez votre petit mot, et faites envoyer — c'est tout. Aucun compte, rien à installer. Votre carte partira de la part de HP Outils.
+          </>
+        ) : envoiEtat === "indisponible" ? (
+          <>
+            <strong>L'envoi par courriel n'est pas encore branché.</strong> Vous pouvez choisir une carte, écrire votre message et voir l'aperçu, puis copier le lien de votre carte pour la partager vous-même. Rien n'est envoyé depuis ce site, et aucune adresse courriel n'est demandée ni conservée.
+          </>
+        ) : (
+          <>Vérification de l'envoi par courriel…</>
+        )}
       </div>
 
       <section aria-labelledby="titre-choisir">
@@ -535,6 +669,25 @@ function Page() {
             <p className="compteur"><span>{message.length}</span> / 400 caractères</p>
             <label htmlFor="expediteur">De la part de</label>
             <input type="text" id="expediteur" maxLength={60} placeholder="Ex. : Ton ami, Maman…" value={de} onChange={(e) => setDe(e.target.value)} />
+            {/* LOT-CARTES-ENVOI-COURRIEL : le courriel du destinataire — la
+                personne écrit à qui elle veut l'envoyer, comme dans les
+                années 90. Désactivé tant que l'envoi n'est pas branché.
+                L'adresse sert seulement à cet envoi : ni vendue, ni
+                ajoutée à une liste. */}
+            <label htmlFor="courriel-destinataire">Courriel de la personne qui recevra la carte</label>
+            <input
+              type="email"
+              id="courriel-destinataire"
+              name="courriel-destinataire"
+              inputMode="email"
+              autoComplete="email"
+              maxLength={254}
+              placeholder="Ex. : marie@exemple.com"
+              value={courriel}
+              disabled={envoiEtat !== "disponible"}
+              onChange={(e) => setCourriel(e.target.value)}
+            />
+            <p className="note">Ce courriel sert seulement à envoyer cette carte — il n'est ni vendu, ni ajouté à une liste.</p>
             <h3>Besoin d'inspiration&nbsp;? Touchez un exemple</h3>
             <div className="exemples">
               {EXEMPLES.map((ex, i) => (
@@ -549,7 +702,8 @@ function Page() {
           <div>
             <h3>Aperçu de votre carte</h3>
             <p className="nom-carte-apercu">Carte : {nomAffiche}</p>
-            <div ref={apercuRef} className={"apercu-carte" + (apercuOuvert ? " apercu-ouvert" : "")} aria-live="polite">
+            <div ref={apercuRef} className={"apercu-carte" + (apercuOuvert ? " apercu-ouvert" : "") + (arriveeParLien ? " arrivee-carte" : "")} aria-live="polite">
+              {arriveeParLien ? <Etincelles endroit="apercu" /> : null}
               <img src={carteChoisie.image} alt={carteChoisie.alt} loading="lazy" width="800" height="800" />
               <div className="apercu-message">
                 {estCocasse ? <p><strong>{dehorsChoisi}</strong></p> : null}
@@ -567,8 +721,21 @@ function Page() {
               ) : null}
             </div>
             <div className="boutons">
+              {/* LOT-CARTES-ENVOI-COURRIEL : Envoyer ma carte — désactivé tant
+                  que l'envoi n'est pas branché, qu'un envoi est en cours,
+                  ou que le courriel n'a pas l'air d'un courriel. Au clic :
+                  poudre d'étincelles + petit rire de Gepeto. */}
+              <button
+                type="button"
+                className="bouton-principal"
+                disabled={envoiEtat !== "disponible" || envoiEnCours || !courrielValide}
+                onClick={envoyerMaCarte}
+              >
+                {envoiEnCours ? "Envoi en cours…" : "Envoyer ma carte"}
+              </button>
               <button type="button" className="bouton-principal" onClick={copierLien}>Copier le lien de ma carte</button>
               <button type="button" className="bouton-doux" onClick={recommencer}>Recommencer</button>
+              <Etincelles endroit="boutons" />
             </div>
             {/* Idée croisée APRÈS les boutons (LOT-CARTES-EPURATION, 24 nov. 2026) :
                 rien entre l'aperçu et les gestes — la suggestion ne coupe plus le chemin. */}

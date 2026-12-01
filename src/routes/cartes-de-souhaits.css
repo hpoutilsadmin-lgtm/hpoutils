@@ -65,6 +65,13 @@
 .cartes-souhaits .note {font-size:.9375rem}
 .cartes-souhaits .avertissement {background:#FDEDEC;border:2px solid var(--rouge);border-radius:10px;padding:16px;font-size:1rem}
 .cartes-souhaits .avertissement strong {color:var(--rouge)}
+  /* Envoi branché : le panneau devient bleu (couleur de confiance de la
+     palette), plus rouge — la vérité du moment se voit d'un coup d'œil.
+     En vérification : crème et or, neutre. */
+.cartes-souhaits .avertissement-disponible {background:#EAF0F7;border-color:var(--bleu)}
+.cartes-souhaits .avertissement-disponible strong {color:var(--bleu)}
+.cartes-souhaits .avertissement-verification {background:var(--creme);border-color:var(--or-fonce)}
+.cartes-souhaits .avertissement-verification strong {color:var(--brun)}
   /* ---------- Galerie ---------- */
 .cartes-souhaits .galerie, .cartes-souhaits .galerie-cocasse {display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
   /* LOT-CARTES-FETES : pendant le chargement différé, la tuile ne montre
@@ -106,8 +113,9 @@
 .cartes-souhaits .composeur {display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
 .cartes-souhaits .panneau {background:var(--blanc);border:2px solid #E3D3AC;border-radius:12px;padding:20px}
 .cartes-souhaits label {display:block;font-weight:bold;margin:14px 0 6px;color:var(--brun)}
-.cartes-souhaits input[type="text"], .cartes-souhaits textarea {width:100%;padding:12px;border:2px solid var(--brun);border-radius:8px;font-family:inherit;font-size:1rem;background:#FFFDF7}
-.cartes-souhaits input[type="text"]:focus, .cartes-souhaits textarea:focus {outline:3px solid var(--or);outline-offset:1px}
+.cartes-souhaits input[type="text"], .cartes-souhaits input[type="email"], .cartes-souhaits textarea {width:100%;padding:12px;border:2px solid var(--brun);border-radius:8px;font-family:inherit;font-size:1rem;background:#FFFDF7}
+.cartes-souhaits input[type="text"]:focus, .cartes-souhaits input[type="email"]:focus, .cartes-souhaits textarea:focus {outline:3px solid var(--or);outline-offset:1px}
+.cartes-souhaits input:disabled {background:#F3E9D2;color:#5A4632;cursor:not-allowed}
 .cartes-souhaits textarea {min-height:140px;resize:vertical}
 .cartes-souhaits .compteur {font-size:.875rem;color:#5A4632;text-align:right}
   /* ---------- Exemples ---------- */
@@ -136,7 +144,16 @@
 .cartes-souhaits .idee-croisee {background:var(--blanc);border:2px solid #E3D3AC;border-radius:10px;padding:12px 14px;font-size:1rem;margin:16px 0 0}
 .cartes-souhaits .idee-croisee a {font-weight:bold}
   /* ---------- Boutons ---------- */
-.cartes-souhaits .boutons {display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.cartes-souhaits .boutons {display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;position:relative}
+.cartes-souhaits button:disabled, .cartes-souhaits .bouton:disabled {background:#E3D3AC;border-color:#E3D3AC;color:#5A4632;cursor:not-allowed}
+.cartes-souhaits button:disabled:active, .cartes-souhaits .bouton:disabled:active {transform:none}
+  /* Arrivée par lien partagé : l'aperçu scintille une fois (bordure dorée,
+     2,4 s), comme une carte qu'on ouvre. Une seule fois, pas en boucle.
+     Les étincelles de bienvenue réutilisent .pluie-etincelles /
+     .etincelle de l'en-tête (même motif, 16 points ici). */
+.cartes-souhaits .apercu-carte {position:relative}
+.cartes-souhaits .apercu-carte.arrivee-carte {animation:scintillement-bienvenue 2.4s ease-out 1}
+@keyframes scintillement-bienvenue {0% {box-shadow:0 0 0 0 rgba(217,168,96,0)} 25% {box-shadow:0 0 0 6px rgba(217,168,96,.85),0 4px 16px rgba(0,0,0,.18)} 60% {box-shadow:0 0 0 3px rgba(217,168,96,.45),0 4px 16px rgba(0,0,0,.18)} 100% {box-shadow:0 4px 16px rgba(0,0,0,.18)}}
 .cartes-souhaits button, .cartes-souhaits .bouton {min-height:48px;padding:12px 24px;font-size:1.0625rem;font-family:inherit;font-weight:bold;border-radius:10px;border:2px solid var(--brun);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform 120ms ease-out}
   /* Correctif v2 — empilement vertical des tuiles et des exemples.
      Cause : la règle button,.bouton ci-dessus impose display:inline-flex à TOUS les boutons,
@@ -161,6 +178,7 @@
 .cartes-souhaits .gepeto-entree {animation:none}
 .cartes-souhaits .gepeto-tete {animation:none}
 .cartes-souhaits .etincelle {animation:none;display:none}
+.cartes-souhaits .apercu-carte.arrivee-carte {animation:none}
   }
 .cartes-souhaits .bouton-principal {background:var(--rouge);color:#fff;border-color:var(--rouge)}
 .cartes-souhaits .bouton-principal:focus {outline:3px solid var(--or);outline-offset:2px}

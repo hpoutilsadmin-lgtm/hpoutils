@@ -28,6 +28,17 @@ type GameHeartEventRow = {
   created_at: string;
 };
 
+// LOT-CARTES-ENVOI-COURRIEL (26 nov. 2026, rebase du 25 nov. sur
+// 814b132e) : carte_envoi_attempts (frein anti-abus pour l'envoi de
+// cartes, migration 20261124_carte_envoi_attempts.sql) — même motif :
+// hachage SHA-256 du courriel destinataire, hachage IP, horodatage.
+type CarteEnvoiAttemptRow = {
+  id: string;
+  email_hash: string;
+  ip_hash: string | null;
+  created_at: string;
+};
+
 export type ExternalDatabase = Omit<Database, "public"> & {
   public: Omit<Database["public"], "Tables"> & {
     Tables: Database["public"]["Tables"] & {
@@ -59,6 +70,13 @@ export type ExternalDatabase = Omit<Database, "public"> & {
         Insert: Pick<GameHeartEventRow, "game_slug"> &
           Partial<Omit<GameHeartEventRow, "game_slug">>;
         Update: Partial<GameHeartEventRow>;
+        Relationships: [];
+      };
+      carte_envoi_attempts: {
+        Row: CarteEnvoiAttemptRow;
+        Insert: Pick<CarteEnvoiAttemptRow, "email_hash"> &
+          Partial<Omit<CarteEnvoiAttemptRow, "email_hash">>;
+        Update: Partial<CarteEnvoiAttemptRow>;
         Relationships: [];
       };
     };
