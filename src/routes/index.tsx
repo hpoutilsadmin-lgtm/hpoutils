@@ -195,7 +195,7 @@ function Index() {
           <div className="pillar-grid">
             <article className="pillar-card">
               <h3>La Boîte à outils</h3>
-              <p>8 outils gratuits, sans compte, pour le quotidien : préparer son héritage, trancher une décision, comprendre la paperasse, comparer les prix, préparer un appel difficile, savoir quelle démarche faire, garder ses codes en sécurité et suivre les promesses — qui doit quoi, pour quand.</p>
+              <p>9 outils gratuits, sans compte, pour le quotidien : préparer son héritage, trancher une décision, comprendre la paperasse, comparer les prix, préparer un appel difficile, savoir quelle démarche faire, garder ses codes en sécurité, suivre les promesses — qui doit quoi, pour quand — et vérifier avant de payer.</p>
               <a className="pillar-cta" href="/boite/">Ouvrir la Boîte →</a>
             </article>
             <article className="pillar-card">
@@ -207,6 +207,19 @@ function Index() {
               <h3>Jeux</h3>
               <p>57 jeux gratuits, jouables dans votre navigateur</p>
               <Link className="pillar-cta" to="/jeux">Voir les jeux →</Link>
+            </article>
+            {/* LOT-TROUVABILITE-OUTILS (2 déc. 2026, direction HP, appel
+                vocal 08 h 21) : l'urgence passe en premier — la liste
+                d'urgence gratuite, sans compte, visible dès l'accueil.
+                Ancre <a> et non <Link> : /survie-72h est une
+                route-redirect (survie-72h.tsx ->
+                /outils-web/survie-72h.html, page statique) ; un <Link>
+                navigue côté client sans route et affiche la 404 du
+                site (même raison que /boite/, LOT 1 nº 5). */}
+            <article className="pillar-card">
+              <h3>Je dois préparer une urgence</h3>
+              <p>Liste d'urgence gratuite, sans compte : Survie 72h — l'eau, la nourriture, la lampe et la radio, et votre plan familial. En cas d'urgence immédiate, composez le 911.</p>
+              <a className="pillar-cta" href="/survie-72h">Ouvrir la liste d'urgence →</a>
             </article>
             <article className="pillar-card">
               <h3>Groupes, organismes et commerces</h3>

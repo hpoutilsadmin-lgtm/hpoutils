@@ -488,9 +488,12 @@
        mois, Passeur de savoir, La garde) sont désormais dans le
        pied de page (SiteFooter.tsx) — tous vérifiés présents là,
        sauf /jeux-a-votre-image, ajouté au pied en même temps.
-       Le panneau « Plus » ne garde que les fonctions secondaires
-       (copier, haut de page, imprimer, partager…) : aucune
-       navigation de section ne reste ici. */
+       Le panneau « Plus » garde les fonctions secondaires
+       (copier, haut de page, imprimer, partager…) et les quelques
+       navigations internes ajoutées depuis (Cartes de souhaits, puis
+       Prix et Jeux à votre image, LOT-TROUVABILITE-OUTILS, 2 déc.
+       2026) ; les autres liens de sections vivent dans le pied de
+       page (SiteFooter.tsx). */
     /* 24 nov. 2026 (go HP) : « Cartes de souhaits » ajoutée dans le
        panneau Plus (la page /cartes-de-souhaits est en ligne depuis
        le 22 nov. 2026) ; « Réseaux sociaux » branché — l'item
@@ -499,6 +502,9 @@
        (Instagram @hpoutils, Facebook HP-Des outils pour la vraie
        vie., TikTok @hp2zl, YouTube @hp-2zl). */
     item("Cartes de souhaits", function () { window.location.href = "/cartes-de-souhaits"; });
+    /* LOT-TROUVABILITE-OUTILS (2 déc. 2026) : Prix + Jeux à votre image ajoutés (P1-4, audit 1er déc.). */
+    item("Prix", function () { window.location.href = "/prix"; });
+    item("Jeux à votre image", function () { window.location.href = "/jeux-a-votre-image"; });
     lien("Instagram — @hpoutils", "https://www.instagram.com/hpoutils/");
     lien("Facebook — HP-Des outils pour la vraie vie.", "https://www.facebook.com/1186804767843963");
     lien("TikTok — @hp2zl", "https://www.tiktok.com/@hp2zl");
