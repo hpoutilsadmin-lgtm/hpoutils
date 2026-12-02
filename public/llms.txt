@@ -23,6 +23,12 @@ La page /jeux présente aussi les histoires interactives « À toi l'histoire »
 Chevalier du fleuve : jeu de stratégie gratuit en entier, boutique fermée — toutes les pierres se gagnent en jouant.
 Sur le site vit aussi Sir H. Gepeto, le gérant du site, qui répond aux questions des visiteurs.
 
+## Le quiz Sir H. Gepeto (page /apps/quiz-gepeto/quiz-gepeto-v1.0.html)
+
+« Sir H. Gepeto — le quiz » : vous répondez à 12 questions sur HP Outils, les jeux
+et la vraie vie. Gratuit, sans compte, jouable dans le navigateur. Sir H. Gepeto
+commente chaque réponse, bonne ou pas tout à fait.
+
 ## En cuisine — 666 recettes gratuites (page /en-cuisine/index.html)
 
 666 recettes gratuites écrites de zéro : québécoises, du monde, soutien alimentaire,
@@ -99,9 +105,9 @@ soleil levant, deux tasses, bonne année, ruban de fête, bonne journée, fleur 
 pousse), douze cartes cocasses (une phrase douce dehors, la chute comique
 dedans — on touche la carte pour l'ouvrir) et douze cartes cocasses des Fêtes.
 La personne choisit une carte, écrit
-son message (400 caractères au maximum) et copie le lien de sa carte pour la
-partager. Ce ne sont pas des cartes-cadeaux : aucune valeur d'argent, juste un
-mot gentil. L'envoi par courriel n'est pas encore branché.
+son message (400 caractères au maximum) et l'envoie par courriel ou copie le
+lien de sa carte pour la partager. Ce ne sont pas des cartes-cadeaux : aucune
+valeur d'argent, juste un mot gentil.
 
 ## Les ateliers — Terrebonne et Lanaudière (page /ateliers)
 
