@@ -34,10 +34,11 @@ export const Route = createFileRoute("/jeux-a-votre-image")({
             "Un jeu aux couleurs et au nom d'un commerce, que ses clients jouent, partagent et retiennent.",
           url: "https://www.hp-outils.com/jeux-a-votre-image",
           offers: [
-            { "@type": "Offer", name: "Express", price: "19.00", priceCurrency: "CAD" },
+            { "@type": "Offer", name: "Express", price: "19.00", priceCurrency: "CAD", validThrough: "2026-12-31" },
             { "@type": "Offer", name: "Événement", price: "199.00", priceCurrency: "CAD" },
             { "@type": "Offer", name: "Saisonnier", price: "299.00", priceCurrency: "CAD" },
             { "@type": "Offer", name: "Permanent", price: "399.00", priceCurrency: "CAD" },
+            { "@type": "Offer", name: "Express", price: "29.00", priceCurrency: "CAD", validFrom: "2027-01-01" },
           ],
         }),
       },
