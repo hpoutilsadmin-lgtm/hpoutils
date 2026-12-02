@@ -129,9 +129,11 @@ function lienCarte(
 }
 
 /* La page appelle ceci à l'arrivée : si la garde n'est pas en place
-   (migration non appliquée), le bouton Envoyer reste désactivé et
-   l'avertissement « pas encore branché » s'affiche. Jamais de bouton
-   présenté comme fonctionnel quand l'envoi ne peut pas partir. */
+   (migration non appliquée), le bouton Envoyer reste désactivé.
+   LOT-NETTOYAGE-CARTES (111) : ce test ne prouve que la lecture — il ne
+   dit rien de l'écriture, donc il ne promet plus rien au client
+   (plus de bandeau « branché »). Jamais de bouton présenté comme
+   fonctionnel quand l'envoi ne peut pas partir. */
 export const etatEnvoiCartes = createServerFn({ method: "GET" }).handler(
   async () => {
     try {
@@ -142,9 +144,15 @@ export const etatEnvoiCartes = createServerFn({ method: "GET" }).handler(
         .from("carte_envoi_attempts")
         .select("id", { count: "exact", head: true })
         .limit(1);
-      if (error) return { disponible: false as const };
+      if (error) {
+        // LOT-NETTOYAGE-CARTES (111) : journaliser — sans ce log, un
+        // test d'état en échec est invisible côté serveur.
+        console.error("carte envoi: test d'état en échec", error);
+        return { disponible: false as const };
+      }
       return { disponible: true as const };
-    } catch {
+    } catch (erreur) {
+      console.error("carte envoi: test d'état en échec", erreur);
       return { disponible: false as const };
     }
   },
@@ -186,11 +194,23 @@ export const envoyerCarte = createServerFn({ method: "POST" })
               .gte("created_at", depuis)
           : Promise.resolve({ count: 0 }),
       ]);
+      // LOT-NETTOYAGE-CARTES (111) : une erreur PostgREST ne lève pas
+      // d'exception — elle arrivait ici silencieuse, comptée 0, et
+      // l'insertion échouait ensuite sans explication. Fail-closed
+      // comme le promet le commentaire ci-dessus : toute erreur de
+      // lecture refuse l'envoi, et elle est journalisée.
+      if ("error" in parCourriel && parCourriel.error) {
+        console.error("carte envoi: lecture des tentatives (courriel) en échec", parCourriel.error);
+        return { ok: false as const, disponible: false as const, envoye: false as const, raison: "indisponible" as const };
+      }
+      if ("error" in parIp && parIp.error) {
+        console.error("carte envoi: lecture des tentatives (IP) en échec", parIp.error);
+        return { ok: false as const, disponible: false as const, envoye: false as const, raison: "indisponible" as const };
+      }
       emailCount = parCourriel.count ?? 0;
       ipCount = parIp.count ?? 0;
-      // Si la table manque, les comptes tombent à 0 mais l'insertion
-      // ci-dessous échoue — le refus est le filet fail-closed.
-    } catch {
+    } catch (erreur) {
+      console.error("carte envoi: lecture des tentatives en échec", erreur);
       return { ok: false as const, disponible: false as const, envoye: false as const, raison: "indisponible" as const };
     }
     if (emailCount >= MAX_PAR_DESTINATAIRE_HEURE || ipCount >= MAX_PAR_IP_HEURE) {
@@ -201,6 +221,10 @@ export const envoyerCarte = createServerFn({ method: "POST" })
       .from("carte_envoi_attempts")
       .insert({ email_hash: emailHash, ip_hash: ipHash });
     if (insertError) {
+      // LOT-NETTOYAGE-CARTES (111) : journaliser — le 1er déc. 2026,
+      // l'envoi a répondu « indisponible » en ligne sans laisser
+      // aucune trace côté serveur.
+      console.error("carte envoi: insertion de la tentative en échec", insertError);
       return { ok: false as const, disponible: false as const, envoye: false as const, raison: "indisponible" as const };
     }
 

@@ -42,9 +42,10 @@ import "./cartes-de-souhaits.css";
    personne écrit le courriel du destinataire, ajoute son petit mot,
    fait envoyer, et c'est tout. Le bouton Envoyer ne s'active que si
    le service répond présent (table carte_envoi_attempts en place) :
-   sans lui, il reste désactivé et l'avertissement « pas encore
-   branché » s'affiche — jamais de bouton présenté comme fonctionnel
-   quand l'envoi ne peut pas partir. 34 cartes envoyables (22 + 12
+   sans lui, il reste désactivé — jamais de bouton présenté comme
+   fonctionnel quand l'envoi ne peut pas partir. LOT-NETTOYAGE-CARTES
+   (111, 1er déc. 2026) : plus de bandeau d'état ; quand l'envoi n'est
+   pas disponible, une seule ligne l'explique. 34 cartes envoyables (22 + 12
    des Fêtes). Plafonds tranchés par HP le 24 nov. : 5 par courriel
    destinataire et par heure, 10 par adresse IP et par heure.
    Au clic sur Envoyer : poudre d'étincelles + petit rire de Gepeto
@@ -571,23 +572,13 @@ function Page() {
         </figure>
       </header>
 
-      {/* LOT-CARTES-ENVOI-COURRIEL : l'avertissement dit la vérité du moment —
-          branché, en vérification, ou pas encore branché. Le bouton
-          Envoyer suit le même état : désactivé tant que ce n'est pas
-          « disponible ». */}
-      <div className={"avertissement" + (envoiEtat === "disponible" ? " avertissement-disponible" : envoiEtat === "inconnu" ? " avertissement-verification" : "")} role="note">
-        {envoiEtat === "disponible" ? (
-          <>
-            <strong>L'envoi par courriel est branché.</strong> Écrivez le courriel de la personne, ajoutez votre petit mot, et faites envoyer — c'est tout. Aucun compte, rien à installer. Votre carte partira de la part de HP Outils.
-          </>
-        ) : envoiEtat === "indisponible" ? (
-          <>
-            <strong>L'envoi par courriel n'est pas encore branché.</strong> Vous pouvez choisir une carte, écrire votre message et voir l'aperçu, puis copier le lien de votre carte pour la partager vous-même. Rien n'est envoyé depuis ce site, et aucune adresse courriel n'est demandée ni conservée.
-          </>
-        ) : (
-          <>Vérification de l'envoi par courriel…</>
-        )}
-      </div>
+      {/* LOT-NETTOYAGE-CARTES (111, 1er déc. 2026) : plus de bandeau
+          d'état — le client n'a pas à savoir si l'envoi est « branché ».
+          Quand l'envoi n'est pas disponible, le bouton Envoyer reste
+          désactivé et une seule ligne l'explique. */}
+      {envoiEtat === "indisponible" ? (
+        <p className="note">Pour l'instant, copiez le lien de votre carte pour la partager vous-même.</p>
+      ) : null}
 
       <section aria-labelledby="titre-choisir">
         <h2 id="titre-choisir">1. Choisissez votre carte</h2>
@@ -754,16 +745,10 @@ function Page() {
                 personne verra votre carte. Si la copie automatique
                 échoue, le message d'avis affiche l'adresse à copier à
                 la main — c'est le seul endroit où elle apparaît. */}
-            <p className="lien-visible">Votre lien est prêt : touchez «&nbsp;Copier le lien de ma carte&nbsp;», puis collez-le où vous voulez.</p>
           </div>
         </div>
       </section>
 
-      {/* Note d'origine en pied de page (LOT-CARTES-EPURATION, 24 nov. 2026) :
-          les 4 étapes répétaient les titres numérotés 1-2-3 et le bouton Copier ;
-          la note, elle, reste — c'est la seule phrase de cette section qui
-          apporte quelque chose (originalité, pas une carte-cadeau). */}
-      <p className="note">Toutes les cartes sont des créations originales de HP Outils : aucun visuel copié, aucune marque, aucun texte emprunté. Ce ne sont pas des cartes-cadeaux : aucune valeur d'argent, juste un mot gentil.</p>
       <p>
         <Link to="/">← Retour à l'accueil</Link>
       </p>

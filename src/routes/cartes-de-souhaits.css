@@ -63,15 +63,6 @@
 .cartes-souhaits h3 {font-size:1.25rem;color:var(--bleu)}
 .cartes-souhaits p, .cartes-souhaits li, .cartes-souhaits label, .cartes-souhaits button, .cartes-souhaits input, .cartes-souhaits textarea, .cartes-souhaits select {font-size:1rem}
 .cartes-souhaits .note {font-size:.9375rem}
-.cartes-souhaits .avertissement {background:#FDEDEC;border:2px solid var(--rouge);border-radius:10px;padding:16px;font-size:1rem}
-.cartes-souhaits .avertissement strong {color:var(--rouge)}
-  /* Envoi branché : le panneau devient bleu (couleur de confiance de la
-     palette), plus rouge — la vérité du moment se voit d'un coup d'œil.
-     En vérification : crème et or, neutre. */
-.cartes-souhaits .avertissement-disponible {background:#EAF0F7;border-color:var(--bleu)}
-.cartes-souhaits .avertissement-disponible strong {color:var(--bleu)}
-.cartes-souhaits .avertissement-verification {background:var(--creme);border-color:var(--or-fonce)}
-.cartes-souhaits .avertissement-verification strong {color:var(--brun)}
   /* ---------- Galerie ---------- */
 .cartes-souhaits .galerie, .cartes-souhaits .galerie-cocasse {display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
   /* LOT-CARTES-FETES : pendant le chargement différé, la tuile ne montre
@@ -84,9 +75,6 @@
 .cartes-souhaits .ancre-composeur a {font-weight:bold}
   /* Nom de la carte rappelé dans l'aperçu (adjoint 3, P3). */
 .cartes-souhaits .nom-carte-apercu {font-size:1rem;font-weight:bold;color:var(--brun);margin:0 0 12px;text-align:center}
-  /* Lien de la carte affiché en clair sous le bouton (adjoints 1 et 2) :
-     plan B si la copie automatique échoue — il se copie à la main. */
-.cartes-souhaits .lien-visible {font-size:.9375rem;background:var(--blanc);border:2px solid #E3D3AC;border-radius:10px;padding:12px 14px;margin:16px 0 0;overflow-wrap:anywhere}
 .cartes-souhaits .carte-choix {background:var(--blanc);border:3px solid #E3D3AC;border-radius:12px;padding:0;cursor:pointer;text-align:center;overflow:hidden;min-height:48px}
 .cartes-souhaits .carte-choix:focus {border-color:var(--or-fonce);outline:3px solid var(--or);outline-offset:2px}
 .cartes-souhaits .carte-choix[aria-pressed="true"] {border-color:var(--rouge);box-shadow:0 0 0 3px var(--or)}
