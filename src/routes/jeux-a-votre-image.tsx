@@ -16,13 +16,33 @@ import { createSeoHead } from "@/lib/seo";
    PAS de démo embarquée sur cette page (page légère, décision d'Hugo) :
    c'est le lien /apercu qui joue ce rôle. */
 export const Route = createFileRoute("/jeux-a-votre-image")({
-  head: () =>
-    createSeoHead({
+  head: () => ({
+    ...createSeoHead({
       title: "Jeu personnalisé pour commerce, créé par HP Outils",
       description:
-        "Un petit jeu simple, aux couleurs et au nom de votre commerce, que vos clients jouent, partagent et retiennent. De 19 $ CAD à 399 $ CAD, hébergement gratuit la première année. Voyez l'aperçu gratuit en 30 secondes.",
+        "Un jeu aux couleurs de votre commerce : vos clients jouent, partagent, retiennent. De 19 $ à 399 $ CAD, hébergement gratuit an 1. Aperçu gratuit en 30 secondes.",
       path: "/jeux-a-votre-image",
     }),
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Product",
+          name: "Jeu à votre image",
+          description:
+            "Un jeu aux couleurs et au nom d'un commerce, que ses clients jouent, partagent et retiennent.",
+          url: "https://www.hp-outils.com/jeux-a-votre-image",
+          offers: [
+            { "@type": "Offer", name: "Express", price: "19.00", priceCurrency: "CAD" },
+            { "@type": "Offer", name: "Événement", price: "199.00", priceCurrency: "CAD" },
+            { "@type": "Offer", name: "Saisonnier", price: "299.00", priceCurrency: "CAD" },
+            { "@type": "Offer", name: "Permanent", price: "399.00", priceCurrency: "CAD" },
+          ],
+        }),
+      },
+    ],
+  }),
   component: Page,
 });
 

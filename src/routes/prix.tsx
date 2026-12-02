@@ -59,7 +59,7 @@ export const Route = createFileRoute("/prix")({
     return {
       ...createSeoHead({
         title: "Prix HP — kits, livres, ateliers, sans taxe ajoutée",
-        description: "Tous les prix HP au même endroit : kits Sans Honte 5 $ CAD, lot de 10 kits 40 $ CAD, livres PDF 10 $ CAD à 15 $ CAD, mini-cahier 10 $ CAD, tomes 5 $ CAD à 8 $ CAD, ateliers 150 $ CAD à 290 $ CAD. Petit fournisseur : aucune taxe ajoutée.",
+        description: "Tous les prix HP : kits Sans Honte 5 $, lot de 10 kits 40 $, livres PDF 10 $ à 15 $, tomes 5 $ à 8 $, ateliers 150 $ à 290 $. Aucune taxe ajoutée.",
         path: "/prix",
       }),
       scripts: [

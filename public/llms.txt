@@ -93,11 +93,12 @@ contre de l'argent, sauf le solde de 5 $ ou moins, remboursable à la demande.
 
 ## Les cartes de souhaits (page /cartes-de-souhaits)
 
-Vingt-deux cartes de souhaits originales, gratuites, sans compte : dix cartes
+Trente-quatre cartes de souhaits originales, gratuites, sans compte : dix cartes
 classiques (fleur de lys, gâteau d'anniversaire, sapin de Noël, feuille d'érable,
 soleil levant, deux tasses, bonne année, ruban de fête, bonne journée, fleur qui
-pousse) et douze cartes cocasses (une phrase douce dehors, la chute comique
-dedans — on touche la carte pour l'ouvrir). La personne choisit une carte, écrit
+pousse), douze cartes cocasses (une phrase douce dehors, la chute comique
+dedans — on touche la carte pour l'ouvrir) et douze cartes cocasses des Fêtes.
+La personne choisit une carte, écrit
 son message (400 caractères au maximum) et copie le lien de sa carte pour la
 partager. Ce ne sont pas des cartes-cadeaux : aucune valeur d'argent, juste un
 mot gentil. L'envoi par courriel n'est pas encore branché.
@@ -119,7 +120,8 @@ pour l'instant : l'inscription se fait par courriel.
 ## Les jeux à votre image (page /jeux-a-votre-image)
 
 Un jeu aux couleurs d'un commerce, d'un événement ou d'un organisme :
-Express 19 $, Événement 199 $, Saisonnier 299 $, Permanent 399 $.
+Express 19 $ (jusqu'au 31 décembre 2026, puis 29 $ à partir du 1er janvier 2027),
+Événement 199 $, Saisonnier 299 $, Permanent 399 $.
 Hébergement gratuit l'année 1, puis 29 $ par année et par jeu.
 Aucune taxe ajoutée.
 
@@ -132,6 +134,8 @@ la vente n'est pas encore ouverte.
 
 Balado québécois en français : Léa et Marc regardent l'intelligence artificielle en face —
 entrepreneuriat, PME et futur, le bon comme le mauvais. Direct, concret, sans jargon.
+Dernier épisode : épisode 3 officiel, 23 novembre 2026, « L'IA et le transfert de richesse »
+(9 min 04 s). Flux RSS : https://www.hp-outils.com/audio-balado/feed.xml
 De nouveaux épisodes sont en préparation, sans engagement de calendrier.
 
 ## Questions fréquentes (réponses officielles)

@@ -56,6 +56,16 @@
    au-dessus de la réserve 191 px) et passe à 203 px de 561 à 900 px
    (203 px à 561/768, 181 px à 900) ; ≥ 901 px : 67 px mesurés
    (901/1280/1920). Réserve recalée sur ces plafonds : 291 / 203 / 67.
+   LOT-OPTIMISATION, 1er déc. 2026 : la disposition 2 rangées s'étend
+   jusqu'à 1639 px (la rangée unique ne tient pas avant ~1640 px : à
+   1280 px, « Plus » et « Panier » sortaient de l'écran) ; la réserve
+   203 px couvrait donc 561 à 1639 px, et la rangée unique (67 px) ne
+   commence qu'à 1640 px. Mesure locale Playwright du 1er déc. (dev,
+   panneau fermé) : la barre 2 rangées mesure 203 px à 561–801 px
+   (sections sur 2 lignes, 78 px) et 181 px à 802–1639 px (sections
+   sur 1 ligne, 56 px) — bascule mesurée entre 801 et 802 px ; la
+   réserve est donc découpée en 4 bandes pour un écart nul avant JS :
+   291 / 203 / 181 / 67. Le JS re-pose ensuite --bh-hauteur mesurée.
    Mesures locales Playwright, panneau fermé, accueil = cartes.
    La classe bh-reserve est posée par un tout
    petit script synchrone en tête (__root.tsx), qui ne la pose
@@ -69,12 +79,17 @@
 html.bh-reserve body {
   padding-top: calc(291px + env(safe-area-inset-top, 0px));
 }
-@media (min-width: 561px) and (max-width: 900px) {
+@media (min-width: 561px) and (max-width: 801px) {
   html.bh-reserve body {
     padding-top: calc(203px + env(safe-area-inset-top, 0px));
   }
 }
-@media (min-width: 901px) {
+@media (min-width: 802px) and (max-width: 1639px) {
+  html.bh-reserve body {
+    padding-top: calc(181px + env(safe-area-inset-top, 0px));
+  }
+}
+@media (min-width: 1640px) {
   html.bh-reserve body {
     padding-top: calc(67px + env(safe-area-inset-top, 0px));
   }
@@ -493,8 +508,13 @@ html.bh-actif {
 }
 
 /* ---------- Tablette 768 px, portrait et paysage : 2 rangées ----------
-   En-tête + sections sur une ligne, 10 commandes sur une rangée. */
-@media (min-width: 561px) and (max-width: 900px) {
+   En-tête + sections sur une ligne, 10 commandes sur une rangée.
+   LOT-OPTIMISATION (1er déc. 2026) : la disposition 2 rangées s'étend
+   jusqu'à 1639 px — en une seule rangée, les 11 commandes ne tiennent
+   pas avant ~1640 px (tête 156 + sections 648 + commandes 742) : à
+   1280 px, « Plus » et « Panier » sortaient de l'écran, inatteignables
+   (mesuré Playwright, 1er déc. 2026). */
+@media (min-width: 561px) and (max-width: 1639px) {
   .bh-tete {
     padding: 6px 16px;
   }
@@ -509,11 +529,16 @@ html.bh-actif {
   }
 }
 
-/* ---------- Ordinateur 1920 px : une seule rangée ----------
-   Face, titre, sections et 10 commandes sur la même ligne. */
-@media (min-width: 901px) {
+/* ---------- Ordinateur très large (≥ 1640 px) : une seule rangée ----------
+   Face, titre, sections et 10 commandes sur la même ligne.
+   LOT-OPTIMISATION (1er déc. 2026) : le seuil passe de 901 à 1640 px
+   (voir ci-dessus : la rangée unique ne tient pas avant ~1640 px) et
+   le conteneur passe de 1440 à 1640 px, sinon les 11 commandes
+   restent à 47,5 px même à 1920 px (libellés « Lanterne » 54,92 px
+   et « Question » 55,7 px qui se chevauchent). */
+@media (min-width: 1640px) {
   .bh-barre .bh-contenu {
-    max-width: 1440px;
+    max-width: 1640px;
     margin: 0 auto;
     display: flex;
     align-items: center;
@@ -536,15 +561,15 @@ html.bh-actif {
     flex: 0 0 auto;
     /* 6 sections
        au lieu de 3 sur la même rangée — marges latérales réduites
-       (20 → 12 px) pour garder les 11 commandes à l'aise. */
-    padding: 10px 12px;
+       (20 → 10 px, LOT-OPTIMISATION) pour garder les 11 commandes à l'aise. */
+    padding: 10px 10px;
   }
   .bh-commandes {
     flex: 1 1 auto;
     padding: 0;
   }
   .bh-panneau {
-    max-width: 1440px;
+    max-width: 1640px;
     margin: 0 auto;
   }
 }

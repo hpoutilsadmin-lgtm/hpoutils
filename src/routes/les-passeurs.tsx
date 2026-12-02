@@ -2,10 +2,29 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { createSeoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/les-passeurs")({
-  head: () => createSeoHead({
-    title: "Les Passeurs — l'accès au savoir pour 3 $ CAD par mois",
-    description: "Les Passeurs soutiennent les jeux, les livres et les outils gratuits de HP Outils. L'accès au savoir : 3 $ CAD par mois (ou 28 $ CAD pour l'année). Aucune taxe ajoutée (petit fournisseur). L'inscription par courriel est ouverte : écrivez à la direction humaine pour vous inscrire. Pour l'instant, l'inscription se fait par courriel. Aucun prélèvement sans confirmation.",
-    path: "/les-passeurs",
+  head: () => ({
+    ...createSeoHead({
+      title: "Les Passeurs — l'accès au savoir pour 3 $ CAD par mois",
+      description: "Les Passeurs : l'accès au savoir pour 3 $ CAD par mois (28 $ CAD par an). Aucune taxe ajoutée. Inscription par courriel, aucun prélèvement sans confirmation.",
+      path: "/les-passeurs",
+    }),
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Product",
+          name: "Les Passeurs",
+          description:
+            "L'accès aux 16 savoirs du Passeur de savoir : 3 $ CAD par mois ou 28 $ CAD par an. Inscription par courriel.",
+          url: "https://www.hp-outils.com/les-passeurs",
+          offers: [
+            { "@type": "Offer", price: "3.00", priceCurrency: "CAD", description: "Par mois" },
+            { "@type": "Offer", price: "28.00", priceCurrency: "CAD", description: "Par an" },
+          ],
+        }),
+      },
+    ],
   }),
   component: Page,
 });

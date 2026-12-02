@@ -3,12 +3,12 @@ import { createSeoHead } from "@/lib/seo";
 import { ShareButton } from "@/components/ShareButton";
 
 const BALADO_DESCRIPTION =
-  "Léa et Marc regardent l'intelligence artificielle en face : entrepreneuriat, PME et futur, le bon comme le mauvais. De nouveaux épisodes, annoncés dès leur parution, directs et sans jargon.";
+  "Léa et Marc regardent l'IA en face : entrepreneuriat, PME et futur, le bon comme le mauvais. Nouveaux épisodes annoncés, directs et sans jargon.";
 
 export const Route = createFileRoute("/balado")({
   head: () => ({
     ...createSeoHead({
-      title: "Futur simple — balado québécois sur l'IA, les PME et le futur | HP Outils",
+      title: "Futur simple — balado québécois sur l'IA | HP Outils",
       description: BALADO_DESCRIPTION,
       path: "/balado",
     }),
@@ -117,7 +117,7 @@ function Page() {
             <a href={FEED_URL} className="btn-ghost" target="_blank" rel="noreferrer">S'abonner au flux RSS</a>
             <ShareButton text="Futur simple — le balado HP sur l'IA, les PME et le futur. Vous n'êtes pas game d'écouter 2 minutes ?" />
           </div>
-          <img src="/images/futur-simple-pochette-v4.jpg" alt="Pochette du balado Futur simple — Léa et Marc" style={{ maxWidth: 320, width: "100%", borderRadius: 12, marginTop: 24 }} />
+          <img src="/images/futur-simple-pochette-v4.jpg" alt="Pochette du balado Futur simple — Léa et Marc" loading="lazy" style={{ maxWidth: 320, width: "100%", borderRadius: 12, marginTop: 24 }} />
         </div>
       </section>
 

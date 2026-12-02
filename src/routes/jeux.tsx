@@ -8,8 +8,8 @@ import { useEffect, useState, type CSSProperties } from "react";
 export const Route = createFileRoute("/jeux")({
   head: () => ({
     ...createSeoHead({
-      title: "Jeux gratuits en français du Québec — 57 jeux en ligne | HP Outils",
-      description: "Des jeux gratuits créés au Québec — 57 jeux gratuits : enquêtes, stratégie, arcade, mots cachés, mémoire et gestion. Sans compte, sans téléchargement — vous jouez dans votre navigateur.",
+      title: "57 jeux gratuits en français du Québec | HP Outils",
+      description: "57 jeux gratuits du Québec, jouables dans votre navigateur : enquêtes, stratégie, arcade, mots cachés, mémoire et gestion. Sans compte, sans téléchargement.",
       path: "/jeux",
       imagePath: "/images/og-jeux.jpg",
     }),
@@ -19,12 +19,20 @@ export const Route = createFileRoute("/jeux")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "ItemList",
-          itemListElement: GAMES.map((g, i) => ({
-            "@type": "ListItem",
-            position: i + 1,
-            name: g.title,
-            url: `https://www.hp-outils.com/apps/${g.slug ?? slugDepuisFichier(g.file)}`,
-          })),
+          // 57 items, comme le compteur public : Mini-jeux HP compte
+          // pour 3 jeux (Hiverman, Flocon, Mini point — même adresse),
+          // pas pour 1 (lot 112, 1er déc. 2026).
+          itemListElement: GAMES.flatMap((g) => {
+            const url = `https://www.hp-outils.com/apps/${g.slug ?? slugDepuisFichier(g.file)}`;
+            if (url === "https://www.hp-outils.com/apps/mini-jeux") {
+              return ["Hiverman", "Flocon", "Mini point"].map((nom) => ({
+                "@type": "ListItem",
+                name: nom,
+                url,
+              }));
+            }
+            return [{ "@type": "ListItem", name: g.title, url }];
+          }).map((item, i) => ({ ...item, position: i + 1 })),
         }),
       },
     ],

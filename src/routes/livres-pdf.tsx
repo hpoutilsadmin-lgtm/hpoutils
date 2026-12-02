@@ -25,7 +25,7 @@ export const Route = createFileRoute("/livres-pdf")({
     return {
       ...createSeoHead({
         title: "Livres et kits PDF du Québec dès 5 $ CAD | HP Outils",
-        description: "21 PDF à télécharger : les 15 kits Sans Honte à 5 $ CAD, des livres de cuisine, d'organisation et de réflexion de 10 $ CAD à 15 $ CAD. Aucune taxe ajoutée, téléchargement immédiat.",
+        description: "21 PDF à télécharger : 15 kits Sans Honte à 5 $, livres de 10 $ à 15 $. Aucune taxe ajoutée, téléchargement immédiat.",
         path: "/livres-pdf",
       }),
       scripts: [

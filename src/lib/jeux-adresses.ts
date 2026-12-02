@@ -2,7 +2,9 @@
    de la liste des 10 améliorations).
 
    Chaque jeu a UNE adresse stable : /apps/<slug> — celle qu'on
-   partage, qu'on met dans le sitemap et sur les tuiles /jeux.
+   partage et qu'on met sur les tuiles /jeux. Le sitemap, lui, liste
+   l'adresse finale du fichier courant (200 direct, jamais de
+   redirection — règle SEO/SAO, lot 112, 1er déc. 2026).
    La route /apps/$slug redirige (301) vers le fichier courant
    ci-dessous. Quand un jeu change de version, on met à jour LA
    ligne d'ici : tous les liens déjà partagés continuent de

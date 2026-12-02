@@ -9,7 +9,7 @@
 .rh-scene{position:relative;width:96px;height:88px;margin:0 auto;pointer-events:auto;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .rh-dragging .rh-scene{cursor:grabbing}
 .rh-pied2{display:flex;justify-content:center;gap:4px;margin-top:3px}
-.rh-controle{pointer-events:auto;background:#fffdf6;border:1.5px solid #7a4a2b;border-radius:999px;font:inherit;font-size:11px;color:#7a4a2b;cursor:pointer;padding:2px 8px;white-space:nowrap}
+.rh-controle{pointer-events:auto;background:#fffdf6;border:1.5px solid #7a4a2b;border-radius:999px;font:inherit;font-size:12.5px;color:#7a4a2b;cursor:pointer;padding:2px 8px;white-space:nowrap}
 /* Repli à la main (24 oct. 2026) : mini-roue seule, tap pour rouvrir.
    Jamais automatique. */
 .rh-reduit .rh-bulle,.rh-reduit .rh-pied,.rh-reduit .rh-pied2,.rh-reduit .rh-nom{display:none}
@@ -24,10 +24,10 @@
 .rh-zzz span{position:absolute;font-size:14px}
 .rh-zzz span:nth-child(2){font-size:18px;left:8px;top:-10px}
 .rh-zzz span:nth-child(3){font-size:23px;left:18px;top:-22px}
-.rh-nom{text-align:center;font-size:12px;font-weight:700;letter-spacing:.06em;color:#7a4a2b;margin-top:2px}
+.rh-nom{text-align:center;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:#7a4a2b;margin-top:2px}
 .rh-pied{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-top:2px}
-.rh-honnete{font-size:9.5px;color:#6b5a49;font-style:italic}
-.rh-fermer{pointer-events:auto;background:none;border:0;font:inherit;font-size:11px;color:#7a4a2b;cursor:pointer;text-decoration:underline;padding:0;white-space:nowrap}
+.rh-honnete{font-size:12.5px;color:#6b5a49;font-style:italic}
+.rh-fermer{pointer-events:auto;background:none;border:0;font:inherit;font-size:12.5px;color:#7a4a2b;cursor:pointer;text-decoration:underline;padding:0;white-space:nowrap}
 .rh[data-etat="marche"] .rh-roue{animation:rh-tourne 2.4s linear infinite}
 .rh[data-etat="marche"] .rh-hamster{animation:rh-bob 1.2s ease-in-out infinite}
 .rh[data-etat="court"] .rh-roue{animation:rh-tourne .55s linear infinite}
@@ -43,7 +43,7 @@
   .rh-roue,.rh-hamster,.rh-vitesse,.rh-zzz{animation:none!important}
   .rh[data-etat="dort"] .rh-zzz{opacity:1}
 }
-@media (max-width:480px){.rh{width:108px;right:8px;top:8px}.rh-bulle{font-size:11px}}
+@media (max-width:480px){.rh{width:108px;right:8px;top:8px}.rh-bulle{font-size:12.5px}}
 
 /* Détectôt permanent — accueil seulement (6 nov. 2026, go HP).
    En flux, pas en surimpression : la roue à gauche, le texte à côté

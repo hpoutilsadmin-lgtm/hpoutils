@@ -75,7 +75,7 @@ export function ParoleVisiteur() {
             <p
               style={{
                 margin: "0 0 6px",
-                fontSize: 12,
+                fontSize: 12.5,
                 fontWeight: 700,
                 letterSpacing: "0.08em",
                 textTransform: "uppercase",

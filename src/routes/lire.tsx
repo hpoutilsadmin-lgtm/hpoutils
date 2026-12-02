@@ -43,7 +43,7 @@ export const Route = createFileRoute("/lire")({
       ...createSeoHead({
         title: "Lire — À toi l'histoire | HP Outils",
         description:
-          "Les tomes « À toi l'histoire » : 11 livres-jeux interactifs, de 5 $ CAD à 8 $ CAD, reçus par lien web personnel après l'achat — plus le tome gratuit La Chasse-Galerie. Aucune taxe ajoutée.",
+          "Les tomes « À toi l'histoire » : 11 livres-jeux interactifs, 5 $ à 8 $ CAD, par lien web personnel — plus La Chasse-Galerie gratuite. Aucune taxe ajoutée.",
         path: "/lire",
       }),
       scripts: [
