@@ -16,17 +16,22 @@
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Quoi faire avec votre panier de banque alimentaire ? — 169 recettes | HP Outils" />
 <meta name="twitter:description" content="Vous revenez de la banque alimentaire avec un panier ? Voici 169 recettes gratuites construites avec les 15 ingrédients les plus donnés — pâtes, riz, tomates en conserve, légumineuses et les autres — classées par ingrédient." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+<!-- Barre-haut + Pont Gepeto — lot /outils v3, 16 nov. 2026 (montage accueil live : link + bh-reserve + script defer) -->
+<link rel="stylesheet" href="/barre-haut/barre-haut.css">
+<script>(function(){try{var p=(window.location.pathname||"").toLowerCase();if(p==="/le-garde"||p==="/personne-seule")return;document.documentElement.classList.add("bh-reserve");}catch(e){}})();</script>
+<script src="/barre-haut/barre-haut.js" defer data-barre-haut="1"></script>
+<!-- Pont Gepeto statique — lot /outils v3, 16 nov. 2026 : la barre-haut ne charge pas le moteur Sir H. Gepeto, elle dispatch « hp:gepeto-ouvrir » et attend « hp:gepeto-pret ». Ce pont injecte /hgpto/hgpto.js + /hgpto/hgpto.css une seule fois, au premier tap Gepeto ou Question ; le moteur signale « hp:gepeto-pret » tout seul au chargement, et la barre dévoile alors l'hôte (ou rejoue la question en attente). Aucun chargement à l'arrivée : pas de bulle de bonjour sans tap, panneau fermé au chargement. -->
+<script>
+(function(){var enCours=false;function charger(){if(enCours||document.querySelector(".hgpto-host")||document.querySelector('script[src="/hgpto/hgpto.js"]')){return;}enCours=true;try{window.sessionStorage.removeItem("hgpto-closed");}catch(e){}if(!document.querySelector('link[href="/hgpto/hgpto.css"]')){var css=document.createElement("link");css.rel="stylesheet";css.href="/hgpto/hgpto.css";document.head.appendChild(css);}var js=document.createElement("script");js.src="/hgpto/hgpto.js";js.defer=true;js.onerror=function(){enCours=false;};document.body.appendChild(js);}document.addEventListener("hp:gepeto-ouvrir",charger);})();
+</script>
 <style>
-:root{ --paper:#FBF2DF; --card:#FFFDF6; --card2:#F7ECD4; --ink:#2A332A; --muted:#6E7261; --green:#2F6B3C; --green-d:#1E4D2A; --green-soft:#DCEBD3; --terra:#D96C47; --line:#E3D5B8; }
-@media (prefers-color-scheme: dark){ :root{ --paper:#141D16; --card:#1E2A20; --card2:#263527; --ink:#EFE7D2; --muted:#A9AE9B; --green:#8CCB9B; --green-d:#A9DDB4; --green-soft:#2C4630; --terra:#E88A63; --line:#3A4A3B; } }
-*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font-family:"Nunito",system-ui,sans-serif;font-size:16.5px;line-height:1.5}
-h1,h2,h3{font-family:"Baloo 2","Nunito",sans-serif;line-height:1.15;margin:0}
+:root{ --paper:#FAF3E4; --card:#FFFDF6; --card2:#F7ECD4; --ink:#2B2118; --muted:#6E7261; --green:#2F6B3C; --green-d:#1E4D2A; --green-soft:#DCEBD3; --terra:#C0392B; --line:#E3D5B8; --or:#D9A860; --brun:#8A5A2B; --or2:#C9973F; --bleu:#1E3A5F; --bois:#7A4E24; --bois-fonce:#5C3A18; --bois-clair:#9C6B35; }
+@media (prefers-color-scheme: dark){ :root{ --paper:#241A12; --card:#2B2015; --card2:#3A2C1A; --ink:#F2E8D5; --muted:#C9B99B; --green:#8CCB9B; --green-d:#A9DDB4; --green-soft:#2C4630; --terra:#E07856; --line:#5C4A2E; --or:#E3BC7E; --brun:#C9973F; --or2:#E3BC7E; --bleu:#7FA8D0; --bois:#5C3A18; --bois-fonce:#3A2410; --bois-clair:#7A4E24; } }
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16.5px;line-height:1.5}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin:0}
 .wrap{max-width:880px;margin:0 auto;padding:20px 16px 56px}
-.backbar a{color:var(--green-d);font-weight:700;text-decoration:none}
-.kicker{color:var(--terra);font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:.8rem;margin:18px 0 6px}
+.backbar a{color:var(--green-d);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:48px}
+.kicker{color:var(--brun);font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:.8125rem;margin:18px 0 6px}
 h1{font-size:2rem;margin-bottom:10px} h2{font-size:1.4rem;margin:34px 0 10px}
 .lede{font-size:1.08rem}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
@@ -35,22 +40,26 @@ h1{font-size:2rem;margin-bottom:10px} h2{font-size:1.4rem;margin:34px 0 10px}
 .desc{margin:8px 0}
 .ing,.steps{margin:8px 0 8px 18px;padding:0}
 .ing li,.steps li{margin:3px 0}
-.btn{display:inline-block;background:var(--green);color:#fff;font-weight:800;padding:10px 16px;border-radius:10px;text-decoration:none;margin:6px 8px 6px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:var(--green);color:#fff;font-weight:800;padding:10px 16px;border-radius:10px;text-decoration:none;margin:6px 8px 6px 0}
 .btn.alt{background:var(--card2);color:var(--green-d);border:1px solid var(--line)}
 table{border-collapse:collapse;width:100%;margin:10px 0} td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
 .grid .card{margin:0}
-a{color:var(--green-d)} .small{font-size:.92rem;color:var(--muted)}
+a{color:var(--bleu)} .small{font-size:.92rem;color:var(--muted)}
 footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px}
+.bandeau-bois{background:repeating-linear-gradient(93deg,rgba(0,0,0,.10) 0 2px,transparent 2px 26px),repeating-linear-gradient(88deg,rgba(255,255,255,.05) 0 3px,transparent 3px 41px),linear-gradient(180deg,var(--bois-clair),var(--bois) 45%,var(--bois-fonce));border:3px solid var(--gold,#C9973F);border-radius:14px;box-shadow:inset 0 2px 0 rgba(255,255,255,.25),inset 0 -3px 0 rgba(0,0,0,.35),0 4px 0 rgba(0,0,0,.18);color:#FFF6E0;padding:18px;margin:16px 0 8px}.bandeau-bois .lys{color:var(--or);font-size:1.6rem;line-height:1}.bandeau-bois .kicker{color:var(--or);margin:0 0 4px}.bandeau-bois h1{color:#FFF6E0;text-shadow:0 2px 0 rgba(0,0,0,.35)}.bandeau-bois .slogan{color:#FFE9B8;font-weight:700;margin:.4em 0 0}.bandeau-bois .tete{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.bandeau-bois .tete img{width:76px;height:76px;border-radius:50%;border:3px solid var(--or);box-shadow:0 3px 0 rgba(0,0,0,.3);background:#FFF6E0;flex:none}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"En cuisine","item":"https://www.hp-outils.com/en-cuisine/"},{"@type":"ListItem","position":2,"name":"Quoi faire avec votre panier","item":"https://www.hp-outils.com/en-cuisine/panier/"}]}</script>
 </head>
 <body>
 <div class="wrap">
 <div class="backbar"><a href="/en-cuisine/">← Retour à Recettes HP</a></div>
-<p class="kicker">HP Outils — En cuisine · Soutien alimentaire</p>
+<div class="bandeau-bois">
+<div class="tete"><img src="images/gepeto-tete.png" alt="Sir H. Gepeto, le robot d’atelier d’HP Outils" width="76" height="76" /><div><p class="kicker">HP Outils — En cuisine · Soutien alimentaire</p>
 <h1>Quoi faire avec votre panier de banque alimentaire ?</h1>
-<p class="lede">Vous revenez de la banque alimentaire avec un panier, et vous vous demandez quoi cuisiner avec ça ? Vous n'êtes pas seul : les paniers contiennent souvent les mêmes ingrédients — <strong>les 15 les plus donnés</strong>. Notre section Soutien alimentaire de Recettes HP contient <strong>169 recettes gratuites</strong> construites uniquement avec ces 15 ingrédients, plus les bases de la maison (eau, sel, poivre, épices, sucre, poudre à pâte). Aucun ton de pitié : on cuisine bien, avec ce qu'il y a.</p>
+<p class="slogan">HP — Des outils pour la vraie vie. Comprendre. Agir. Transmettre.</p></div><span class="lys" aria-hidden="true">⚜</span></div>
+</div>
+<p class="lede">Vous revenez de la banque alimentaire avec un panier, et vous vous demandez quoi cuisiner avec ça ? Vous n'êtes pas seul : les paniers contiennent souvent les mêmes ingrédients — <strong>les 15 les plus donnés</strong>. Notre section Soutien alimentaire de Recettes HP contient <strong>169 recettes gratuites</strong> construites uniquement avec ces 15 ingrédients, plus les bases de la maison (eau, sel, poivre, épices, sucre, poudre à pâte et bicarbonate de soude). Aucun ton de pitié : on cuisine bien, avec ce qu'il y a.</p>
 
 <h2>Par où commencer : choisissez votre ingrédient</h2>
 <div class="grid">
@@ -62,7 +71,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px}
 </div>
 
 <h2>Les 15 ingrédients du panier — et combien de recettes les utilisent</h2>
-<p>Ce sont les 15 ingrédients répertoriés par notre outil (les mêmes que le jeu <a href="/apps/la-banque">LA BANQUE — le jeu de la banque alimentaire</a>). Le compte est celui des 169 recettes de soutien de notre base, recalculé ingrédient par ingrédient. Règle de comptage : une recette compte une fois par ingrédient, quand le nom d’un de ses ingrédients contient le mot exact — accents ignorés. Une recette qui contient deux fois le même ingrédient ne compte qu’une fois. « Pâtes » ne compte donc pas les spaghettis ni les macaronis, et « maïs en conserve » exige les deux mots ensemble.</p>
+<p>Ce sont les 15 ingrédients répertoriés par notre outil (les mêmes que le jeu <a href="/apps/la-banque">LA BANQUE — le jeu de la banque alimentaire</a>). Le compte est celui des 169 recettes de soutien de notre base, recalculé ingrédient par ingrédient. Règle de comptage : une recette compte une fois par ingrédient, quand le nom d’un de ses ingrédients contient le mot exact — accents ignorés. Une recette qui contient deux fois le même ingrédient ne compte qu’une fois. « Pâtes » ne compte donc pas les spaghettis ni les macaronis. Les ingrédients à deux mots comptent par l’expression exacte : « maïs en conserve » (27), « huile végétale » (145), « sauce tomate » (22), « beurre d’arachide » (16), « pommes de terre » (42). Les tomates comptent par le mot « tomate » (61) : la sauce tomate et les tomates mûres comptent aussi.</p>
 <table><tr><th>Ingrédient du panier</th><th>Recettes de soutien qui le contiennent</th></tr>
 <tr><td>🍝 Pâtes</td><td>26</td></tr>
 <tr><td>🍚 Riz</td><td>34</td></tr>
@@ -78,7 +87,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px}
 <tr><td>🧅 Oignons</td><td>102</td></tr>
 <tr><td>🌽 Maïs en conserve</td><td>27</td></tr>
 <tr><td>🍅 Sauce tomate</td><td>22</td></tr>
-<tr><td>🫒 Huile végétale</td><td>146</td></tr>
+<tr><td>🫒 Huile végétale</td><td>145</td></tr>
 </table>
 
 <h2>Trois astuces de conservation de notre base</h2>
@@ -95,7 +104,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px}
 <p><strong>HP Outils</strong> — Des outils pour la vraie vie. Comprendre. Agir. Transmettre. Créés à Terrebonne (Québec). Gratuit, sans compte.</p>
 <p class="qr-pied"><img src="/images/qr-hp-outils.png" alt="Code QR — https://www.hp-outils.com/" width="96" height="96" style="background:#fff;padding:6px;border-radius:8px" /></p>
 <p class="lien-canon">👉 <a href="https://www.hp-outils.com/" style="display:inline-flex;min-height:48px;align-items:center">https://www.hp-outils.com/</a></p>
-<p class="small">Ces recettes font partie des 666 recettes gratuites de Recettes HP. Les recettes de soutien n'utilisent que les 15 ingrédients les plus donnés aux banques alimentaires, plus les bases de la maison (eau, sel, poivre, épices, sucre, poudre à pâte).</p>
+<p class="small">Ces recettes font partie des 666 recettes gratuites de Recettes HP. Les recettes de soutien n'utilisent que les 15 ingrédients les plus donnés aux banques alimentaires, plus les bases de la maison (eau, sel, poivre, épices, sucre, poudre à pâte et bicarbonate de soude).</p>
 </footer>
 </div>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "208bfc7b189846a98c30479f932e5762"}'></script>

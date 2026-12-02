@@ -8,9 +8,11 @@
 //   PROPOSED_LOOKUP_KEY = "cuisine_familiale_5" (Mélanie doit la créer et la
 //   confirmer avant toute vente ; tant que ce n'est pas fait, la vente reste
 //   fermée et le message honnête ci-dessous s'affiche).
-// - Message honnête, affiché deux fois : « Vente pas encore ouverte — aucun
+// - Message honnête, affiché une seule fois : « Vente pas encore ouverte — aucun
 //   paiement n'est pris. » Aucune promesse de date, aucune pression, aucune
 //   fausse urgence. Prix prévu : 5 $, aucune taxe ajoutée.
+// - Section « Comment la livraison fonctionnera » retirée (lot 1, 2 déc. 2026) :
+//   elle ne reviendra que quand la vente ouvrira vraiment.
 // CRÉATION AUTOMATIQUE : l'outil fonctionne d'un coup à partir des recettes
 // que vous saisissez — portions recalculées, liste d'épicerie combinée, sans
 // aucune étape manuelle entre la saisie et le résultat.
@@ -240,7 +242,7 @@ const btnStyle: React.CSSProperties = {
   cursor: "pointer",
   minHeight: 52,
   margin: "8px 0",
-  background: "#2e7d32",
+  background: "#2F6B3C",
   color: "#fff",
 };
 
@@ -254,8 +256,8 @@ const btnSecondaire: React.CSSProperties = {
 const btnDanger: React.CSSProperties = {
   ...btnStyle,
   background: "#fff",
-  color: "#b3261e",
-  border: "2px solid #b3261e",
+  color: "#C0392B",
+  border: "2px solid #C0392B",
 };
 
 const cardStyle: React.CSSProperties = {
@@ -267,6 +269,8 @@ const cardStyle: React.CSSProperties = {
 };
 
 const labelStyle: React.CSSProperties = { display: "block", fontWeight: 700, margin: "14px 0 6px" };
+
+const titleStyle: React.CSSProperties = { fontFamily: "Georgia, \"Times New Roman\", serif" };
 const mutedStyle: React.CSSProperties = { color: "#6b5a4a", fontSize: 15 };
 
 function Page() {
@@ -430,11 +434,11 @@ function Page() {
   const listeEpicerie = buildGroceryList(selsEpicerie);
 
   return (
-    <main style={{ background: "#fdf8f0", color: "#2b2118", lineHeight: 1.55, fontSize: 17 }}>
+    <main style={{ background: "#FAF3E4", color: "#2b2118", lineHeight: 1.55, fontSize: 17, fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif" }}>
       <section className="editorial-hero">
         <div className="container">
           <span className="editorial-kicker">Votre cuisine familiale, à vous</span>
-          <h1>Votre cuisine familiale, à vous</h1>
+          <h1 style={titleStyle}>Votre cuisine familiale, à vous</h1>
           <p className="lead">
             Vos recettes, vos habitudes, vos mots. Rien n&rsquo;est inventé ici : si vous n&rsquo;avez encore rien écrit,
             cette page vous propose simplement d&rsquo;ajouter votre première recette.
@@ -444,14 +448,14 @@ function Page() {
 
       <div className="container" style={{ maxWidth: 720 }}>
         {/* CADRE COMMERCE HONNÊTE — aucun bouton d'achat, aucun paiement */}
-        <section style={{ ...cardStyle, background: "#fff7e6", border: "3px solid #c98a1b" }} aria-label="Prix et achat">
-          <h2 style={{ marginTop: 0 }}>Le prix, dit simplement</h2>
+        <section style={{ ...cardStyle, background: "#FFFDF6", border: "3px solid #C9973F" }} aria-label="Prix et achat">
+          <h2 style={{ ...titleStyle, marginTop: 0 }}>Le prix, dit simplement</h2>
           <p style={{ fontSize: "2rem", fontWeight: 800, margin: "4px 0" }}>5&nbsp;$ CAD</p>
           <p>
             Prix prévu : <strong>5&nbsp;$ CAD, aucune taxe ajoutée.</strong> Vous pouvez découvrir l&rsquo;outil ici,
             sans compte et sans pression. Vous décidez ensuite, tranquillement.
           </p>
-          <p role="status" style={{ fontWeight: 700, background: "#fdecea", border: "2px solid #b3261e", borderRadius: 12, padding: 14 }}>
+          <p role="status" style={{ fontWeight: 700, background: "#fdecea", border: "2px solid #C0392B", borderRadius: 12, padding: 14 }}>
             Vente pas encore ouverte — aucun paiement n&rsquo;est pris.
           </p>
           <button type="button" style={btnSecondaire} onClick={() => setParcoursOuvert((o) => !o)}>
@@ -470,9 +474,6 @@ function Page() {
                   <strong>Vous passez au paiement.</strong> C&rsquo;est ici que le parcours s&rsquo;arrête, pour l&rsquo;instant.
                 </li>
               </ol>
-              <p role="status" style={{ fontWeight: 700, background: "#fdecea", border: "2px solid #b3261e", borderRadius: 12, padding: 14 }}>
-                Vente pas encore ouverte — aucun paiement n&rsquo;est pris.
-              </p>
               <p style={mutedStyle}>
                 Aucune carte n&rsquo;est demandée, aucun montant n&rsquo;est débité, aucune livraison n&rsquo;est promise ici.
                 Quand la vente ouvrira vraiment, les conditions seront indiquées clairement avant tout paiement, et
@@ -485,7 +486,7 @@ function Page() {
         {/* RECETTE PARTAGÉE PAR LIEN */}
         {recettePartagee && (
           <section style={{ ...cardStyle, background: "#eef4ff", border: "2px solid #3b5a8a" }} aria-label="Recette partagée">
-            <h2 style={{ marginTop: 0 }}>Une recette vous a été partagée</h2>
+            <h2 style={{ ...titleStyle, marginTop: 0 }}>Une recette vous a été partagée</h2>
             <p>
               « {recettePartagee.title} » vous est proposée. Vous pouvez l&rsquo;ajouter à vos recettes ou l&rsquo;ignorer.
             </p>
@@ -524,7 +525,7 @@ function Page() {
 
         {/* RECHERCHE + PANIER */}
         <section style={cardStyle} aria-label="Rechercher et filtrer">
-          <h2 style={{ marginTop: 0 }}>Retrouvez vos recettes</h2>
+          <h2 style={{ ...titleStyle, marginTop: 0 }}>Retrouvez vos recettes</h2>
           <label htmlFor="recherche" style={labelStyle}>
             Rechercher par ingrédient
           </label>
@@ -542,7 +543,7 @@ function Page() {
             avez saisies, et seulement dans celles-là.
           </p>
 
-          <h3>Vos ingrédients du panier</h3>
+          <h3 style={titleStyle}>Vos ingrédients du panier</h3>
           <p>
             Indiquez ici vos indispensables, ceux que vous avez presque toujours chez vous. Vous pourrez ensuite
             n&rsquo;afficher que les recettes qui n&rsquo;utilisent que ceux-là.
@@ -610,7 +611,7 @@ function Page() {
 
         {/* FORMULAIRE D'AJOUT */}
         <section style={cardStyle} aria-label="Ajouter une recette">
-          <h2 style={{ marginTop: 0 }}>Ajoutez une de vos recettes</h2>
+          <h2 style={{ ...titleStyle, marginTop: 0 }}>Ajoutez une de vos recettes</h2>
           <p style={mutedStyle}>
             Écrivez-la avec vos mots, vos quantités, vos habitudes. Vous pouvez la modifier ou la retirer plus tard.
           </p>
@@ -622,13 +623,13 @@ function Page() {
                 padding: 12,
                 marginTop: 12,
                 fontWeight: msgFormulaire.type === "error" ? 700 : 400,
-                background: msgFormulaire.type === "error" ? "#fdecea" : msgFormulaire.type === "warn" ? "#fff7e6" : "#eaf5ea",
+                background: msgFormulaire.type === "error" ? "#fdecea" : msgFormulaire.type === "warn" ? "#FFFDF6" : "#eaf5ea",
                 border:
                   msgFormulaire.type === "error"
-                    ? "2px solid #b3261e"
+                    ? "2px solid #C0392B"
                     : msgFormulaire.type === "warn"
-                      ? "2px solid #c98a1b"
-                      : "2px solid #2e7d32",
+                      ? "2px solid #C9973F"
+                      : "2px solid #2F6B3C",
               }}
             >
               {msgFormulaire.texte}
@@ -658,7 +659,7 @@ function Page() {
             step={1}
             onChange={(e) => setPortionsBase(parseInt(e.target.value, 10) || 4)}
           />
-          <h3>Ingrédients</h3>
+          <h3 style={titleStyle}>Ingrédients</h3>
           <p style={mutedStyle}>
             Pour chaque ingrédient : une quantité, une unité si vous en utilisez une, et le nom. La quantité peut
             rester écrite en lettres, par exemple « une pincée » : elle ne se recalculera pas, et la fiche vous le
@@ -725,7 +726,7 @@ function Page() {
 
         {/* LISTE D'ÉPICERIE COMBINÉE */}
         <section style={cardStyle} aria-label="Liste d'épicerie">
-          <h2 style={{ marginTop: 0 }}>Votre liste d&rsquo;épicerie</h2>
+          <h2 style={{ ...titleStyle, marginTop: 0 }}>Votre liste d&rsquo;épicerie</h2>
           <p>
             Cochez les recettes que vous voulez préparer, puis retrouvez ici leurs ingrédients regroupés. Quand le
             même ingrédient revient avec la même unité, les quantités s&rsquo;additionnent.
@@ -769,7 +770,7 @@ function Page() {
 
         {/* RECETTES */}
         <section aria-label="Vos recettes">
-          <h2>Vos recettes</h2>
+          <h2 style={titleStyle}>Vos recettes</h2>
           {recettes.length === 0 && (
             <div style={{ ...cardStyle, textAlign: "center", padding: 22 }}>
               <p>
@@ -795,7 +796,7 @@ function Page() {
             const seule = buildGroceryList([{ recipe: r, servings: portions }]);
             return (
               <div key={r.id} style={{ ...cardStyle, background: "#fff" }}>
-                <h3 style={{ marginTop: 0 }}>{r.title}</h3>
+                <h3 style={{ ...titleStyle, marginTop: 0 }}>{r.title}</h3>
                 <p style={mutedStyle}>
                   Recette de base : {base} portions. Vous l&rsquo;affichez pour {portions} portions.
                 </p>
@@ -828,12 +829,12 @@ function Page() {
                   <span>portions</span>
                 </div>
                 {ingredientsNommes.length === 0 ? (
-                  <p style={{ ...cardStyle, background: "#fff7e6", border: "2px solid #c98a1b" }}>
+                  <p style={{ ...cardStyle, background: "#FFFDF6", border: "2px solid #C9973F" }}>
                     Cette recette n&rsquo;a pas encore d&rsquo;ingrédient. Vous pourrez en ajouter en la modifiant.
                   </p>
                 ) : (
                   <div>
-                    <h3>Ingrédients recalculés</h3>
+                    <h3 style={titleStyle}>Ingrédients recalculés</h3>
                     <ul>
                       {r.ingredients.map((ing, i) => {
                         if (!String(ing.name || "").trim()) return null;
@@ -850,12 +851,12 @@ function Page() {
                   </div>
                 )}
                 {r.steps.length === 0 ? (
-                  <p style={{ ...cardStyle, background: "#fff7e6", border: "2px solid #c98a1b" }}>
+                  <p style={{ ...cardStyle, background: "#FFFDF6", border: "2px solid #C9973F" }}>
                     Cette recette n&rsquo;a pas encore d&rsquo;étape. Vous pourrez en ajouter en la modifiant.
                   </p>
                 ) : (
                   <div>
-                    <h3>Étapes</h3>
+                    <h3 style={titleStyle}>Étapes</h3>
                     <ol>
                       {r.steps.map((s, i) => (
                         <li key={i}>{s}</li>
@@ -865,7 +866,7 @@ function Page() {
                 )}
                 {(seule.grouped.length > 0 || seule.nonNumeric.length > 0) && (
                   <div>
-                    <h3>Liste d&rsquo;épicerie pour cette recette</h3>
+                    <h3 style={titleStyle}>Liste d&rsquo;épicerie pour cette recette</h3>
                     {seule.grouped.length > 0 && (
                       <ul>
                         {seule.grouped.map((g, i) => (
@@ -932,20 +933,6 @@ function Page() {
           })}
         </section>
 
-        {/* LIVRAISON AUTOMATIQUE — définition honnête, future, non active */}
-        <section style={cardStyle} aria-label="Livraison">
-          <h2 style={{ marginTop: 0 }}>Comment la livraison fonctionnera, quand la vente ouvrira</h2>
-          <p>
-            Aujourd&rsquo;hui, l&rsquo;outil fonctionne ici, dans votre navigateur, avec vos recettes. Quand la vente
-            ouvrira, la livraison sera automatique, sans envoi manuel : paiement hébergé, retour automatique, et
-            remise immédiate de l&rsquo;outil autonome avec son lien. Aucune étape manuelle ne vous sera demandée.
-          </p>
-          <p style={mutedStyle}>
-            Point ouvert, dit franchement : l&rsquo;hébergement de vos recettes (dans votre appareil, dans un compte,
-            ou par lien) reste à trancher avant que l&rsquo;automatisation complète soit prouvée. Le prix prévu reste
-            de 5&nbsp;$ CAD, aucune taxe ajoutée, tant que ce point n&rsquo;est pas tranché.
-          </p>
-        </section>
 
       </div>
     </main>
