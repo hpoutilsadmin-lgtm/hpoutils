@@ -64,13 +64,29 @@ export const Route = createFileRoute("/cartes-de-souhaits")({
     message: typeof search.message === "string" ? search.message : undefined,
     de: typeof search.de === "string" ? search.de : undefined,
   }),
-  head: () =>
-    createSeoHead({
+  head: () => ({
+    ...createSeoHead({
       title: "Cartes de souhaits — HP Outils",
       description:
         "Choisissez une carte de souhaits originale, écrivez votre message et envoyez-la par courriel ou partagez son lien. Gratuit, sans compte — HP Outils.",
       path: "/cartes-de-souhaits",
     }),
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          name: "Cartes de souhaits",
+          description:
+            "Choisissez une carte de souhaits originale, écrivez votre message et envoyez-la par courriel ou partagez son lien. Gratuit, sans compte — HP Outils.",
+          url: "https://www.hp-outils.com/cartes-de-souhaits",
+          isAccessibleForFree: true,
+          offers: { "@type": "Offer", price: "0", priceCurrency: "CAD" },
+        }),
+      },
+    ],
+  }),
   component: Page,
 });
 
