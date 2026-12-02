@@ -126,7 +126,7 @@ function Page() {
       <section className="three-pillars">
         <div className="container">
           <p style={{ fontSize: 16, marginBottom: 12 }}>Acheter = vous payez sur la page suivante. Voir = vous regardez d'abord, sans payer.</p>
-      <div className="table-wrap">
+      <div className="table-wrap table-prix">
             <table>
               <thead>
                 <tr><th>Catégorie</th><th>Offre</th><th>Prix</th><th>Action</th></tr>
@@ -134,15 +134,15 @@ function Page() {
               <tbody>
                 {BLOCS.map((b) => (
                   <Fragment key={b.titre}>
-                    <tr>
+                    <tr className="prix-section">
                       <td colSpan={4}><strong>{b.titre}</strong></td>
                     </tr>
                     {b.lignes.filter((r) => !r.offre.includes("Bientôt")).map((r) => (
                       <tr key={`${r.cat}-${r.offre}`}>
-                        <td>{r.cat}</td><td>{r.offre}</td><td>{r.prix}</td>
-                        <td>
+                        <td data-label="Catégorie">{r.cat}</td><td data-label="Offre">{r.offre}</td><td data-label="Prix">{r.prix}</td>
+                        <td data-label="Action">
                           {r.href ? (
-                            <a href={r.href} style={{ display: "inline-flex", alignItems: "center", minHeight: 48 /* J-3 : 23 → 48 px */ }}>{r.label}</a>
+                            <a href={r.href} className="prix-action" style={{ minHeight: 48 /* J-3 : 23 → 48 px */ }}>{r.label}</a>
                           ) : (
                             <span>Pas encore en vente</span>
                           )}
