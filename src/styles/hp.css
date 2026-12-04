@@ -162,6 +162,12 @@ body, .hp-app{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",
 .live-price{color:var(--gold2);font-size:24px;font-weight:950;white-space:nowrap}
 
 .subpage-content{padding:54px 0;background:linear-gradient(180deg,#fff8eb 0%,#f4e8d7 100%);border-top:1px solid rgba(216,149,50,.18)}
+/* Décision 3 (4 déc. 2026) — cibles tactiles ≥ 44 px : liens d'action autonomes
+   (seuls dans leur paragraphe : retours, sorties) — les liens en ligne dans
+   une phrase gardent leur hauteur de ligne (exception cible en ligne). */
+.subpage-content p>a:only-child:not(.btn-primary):not(.btn-ghost):not(.action-btn):not(.hero-btn):not(.outline-btn){display:inline-flex;align-items:center;min-height:44px}
+.decouvrir-aussi>a{display:inline-flex;align-items:center;min-height:44px}
+.panier-contenu table button{min-height:44px;min-width:44px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .info-card{background:white;border:1px solid rgba(128,105,67,.28);border-radius:var(--radius);padding:24px;box-shadow:0 10px 24px rgba(0,0,0,.06);overflow:hidden}
 .product-img{width:100%;max-height:260px;object-fit:contain;margin:0 auto 18px;border-radius:12px;background:#f7eddc;box-shadow:0 12px 24px rgba(0,0,0,.08)}
@@ -179,7 +185,7 @@ body, .hp-app{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",
 .footer-grid{display:grid;grid-template-columns:1.2fr .8fr .95fr .8fr;gap:42px;align-items:start}
 .footer h3{margin:0;color:var(--gold);font-family:Georgia,serif;font-size:66px;line-height:.8;text-shadow:0 10px 22px rgba(0,0,0,.45)}
 .footer h4{color:white;text-transform:uppercase;letter-spacing:.16em;font-size:13px;margin:0 0 14px}
-.footer a{color:rgba(255,255,255,.86);display:inline-flex;align-items:center;min-height:48px}
+.footer a{color:rgba(255,255,255,.86);display:inline-flex;align-items:center;min-height:48px;min-width:44px}
 .footer a:hover{color:var(--gold2)}
 .footer-qr{margin-top:20px}
 .footer-qr-img{width:96px;height:96px;background:#fff;padding:6px;border-radius:8px}
@@ -278,7 +284,7 @@ body, .hp-app{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",
 .pillar-num{font-family:Georgia,serif;font-size:48px;line-height:1;color:#be5c23;font-weight:400}
 .pillar-card h3{margin:0;font-family:Georgia,serif;font-size:26px;color:#1d1410}
 .pillar-card p{margin:0;color:#4f4039;font-size:15.5px;line-height:1.55;flex:1}
-.pillar-card .pillar-cta{align-self:flex-start;display:inline-flex;align-items:center;min-height:48px;/* J-3 : 23 → 48 px */box-sizing:border-box;padding:12px 0;color:#be5c23;font-weight:900;text-transform:uppercase;font-size:12.5px;letter-spacing:.08em;border-bottom:2px solid #be5c23}
+.pillar-card .pillar-cta,.info-card .pillar-cta{align-self:flex-start;display:inline-flex;align-items:center;min-height:48px;/* J-3 : 23 → 48 px */box-sizing:border-box;padding:12px 0;color:#be5c23;font-weight:900;text-transform:uppercase;font-size:12.5px;letter-spacing:.08em;border-bottom:2px solid #be5c23}
 .workshop-meta{flex:none!important;color:var(--red)!important;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
 
 .collections-strip{position:relative;padding:96px 0 112px;background:#f6eddd;color:#2a1a12;background-image:radial-gradient(rgba(70,30,20,.06) 1px,transparent 1px),radial-gradient(rgba(70,30,20,.04) 1px,transparent 1px);background-size:22px 22px,11px 11px;background-position:0 0,11px 11px}
@@ -463,7 +469,7 @@ body, .hp-app{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",
   50%{text-shadow:0 0 2px rgba(168,85,247,.25),0 0 8px rgba(168,85,247,.2)}
 }
 .mel-merci-btn-wrap{position:relative;display:inline-block}
-.mel-merci-btn{background:none;border:none;padding:0 2px;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.mel-merci-btn{background:none;border:none;padding:0 8px;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
 .mel-merci-btn:focus-visible{outline:2px solid #a855f7;outline-offset:3px;border-radius:4px}
 .mel-merci-burst{position:absolute;left:50%;bottom:100%;width:0;height:0;pointer-events:none}
 .mel-merci-float{position:absolute;bottom:0;display:inline-flex;animation:mel-rise 1.8s ease-out forwards;opacity:0;pointer-events:none}

@@ -325,7 +325,7 @@ function Page() {
             // 760 px, hp.css) tient sans défilement horizontal sur
             // bureau ; le défilement interne (.table-wrap) reste en
             // repli sous ~800 px.
-            <div style={{ maxWidth: 960 }}>
+            <div className="panier-contenu" style={{ maxWidth: 960 }}>
               <div className="table-wrap">
                 <table>
                   <thead>

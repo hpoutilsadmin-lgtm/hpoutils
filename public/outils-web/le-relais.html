@@ -57,7 +57,8 @@ header.site .lockup .hp{font-family:var(--font-titres); font-weight:700; font-si
   color:var(--dore); letter-spacing:1px; line-height:1;}
 header.site .lockup .devise{font-size:.8rem; color:rgba(246,237,221,.72); letter-spacing:.3px;}
 header.site .retour{color:var(--dore-clair); text-decoration:none; font-size:.92rem;
-  font-weight:600; white-space:nowrap;}
+  font-weight:600; white-space:nowrap; display:inline-flex; align-items:center; min-height:44px;}
+/* Décision 3 (4 déc. 2026) — cibles ≥ 44 px : retour + sommaires FAQ. */
 header.site .retour:hover{color:#fff;}
 main{max-width:640px; margin:0 auto; padding:0 18px 8px;}
 .hero{text-align:center; margin:0 0 18px; padding-top:28px;}
@@ -88,7 +89,7 @@ button.discret{background:none; border:1px solid var(--bord); font-weight:600; f
 .faq h2{font-size:1.35rem; margin:0 0 4px;}
 .faq details{background:var(--carte); border:1px solid var(--dore); border-radius:12px;
   padding:13px 15px; margin:9px 0; box-shadow:var(--ombre);}
-.faq summary{font-weight:700; cursor:pointer; font-family:var(--font-texte); color:var(--encre);}
+.faq summary{font-weight:700; cursor:pointer; font-family:var(--font-texte); color:var(--encre); min-height:44px; display:flex; align-items:center;}
 /* ── Footer : nuit dégradé ── */
 footer.site{background:linear-gradient(180deg,#0d1b2a,var(--nuit)); color:var(--creme);
   text-align:center; padding:36px 18px 42px; margin-top:44px;}
@@ -127,7 +128,7 @@ button.petit{width:auto; padding:6px 12px; font-size:.85rem;}
     Fini les infos perdues entre les textos.</p>
   </section>
   <div class="ornement" aria-hidden="true"><span></span><b>◆</b><span></span></div>
-  <p style="text-align:center;color:var(--brun);font-size:.92rem;margin:0 0 4px">📍 <span id="prov-nom">Québec</span> · <a href="index.html" style="color:var(--brun)">changer de province</a></p>
+  <p style="text-align:center;color:var(--brun);font-size:.92rem;margin:0 0 4px">📍 <span id="prov-nom">Québec</span> · <a href="index.html" style="color:var(--brun); display:inline-flex; align-items:center; min-height:44px">changer de province</a></p>
 
   <section class="carte" aria-label="Ajouter une entrée">
     <h2 style="font-size:1.2rem;margin-top:0">Noter quelque chose</h2>

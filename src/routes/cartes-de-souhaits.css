@@ -72,7 +72,7 @@
   /* Ancres vers le composeur (adjoints 1, 2, 3) : la page fait ~10 000 px
      au téléphone, on ne fait pas défiler les galeries pour rien. */
 .cartes-souhaits .ancre-composeur {margin:16px 0 0;text-align:right}
-.cartes-souhaits .ancre-composeur a {font-weight:bold}
+.cartes-souhaits .ancre-composeur a {font-weight:bold;display:inline-flex;align-items:center;min-height:44px}
   /* Nom de la carte rappelé dans l'aperçu (adjoint 3, P3). */
 .cartes-souhaits .nom-carte-apercu {font-size:1rem;font-weight:bold;color:var(--brun);margin:0 0 12px;text-align:center}
 .cartes-souhaits .carte-choix {background:var(--blanc);border:3px solid #E3D3AC;border-radius:12px;padding:0;cursor:pointer;text-align:center;overflow:hidden;min-height:48px}
@@ -130,7 +130,9 @@
 .cartes-souhaits .apercu-dedans-texte {display:block;padding:16px 20px;background:#F3E9D2;border-top:2px solid #E3D3AC;text-align:center;font-size:1.125rem;font-style:italic;overflow-wrap:break-word}
   /* ---------- Idée croisée : sous l'aperçu, seulement quand la carte en a une ---------- */
 .cartes-souhaits .idee-croisee {background:var(--blanc);border:2px solid #E3D3AC;border-radius:10px;padding:12px 14px;font-size:1rem;margin:16px 0 0}
-.cartes-souhaits .idee-croisee a {font-weight:bold}
+.cartes-souhaits .idee-croisee a {font-weight:bold;display:inline-flex;align-items:center;min-height:44px}
+/* Décision 3 (4 déc. 2026) — cibles ≥ 44 px : retour en haut et bas de page. */
+.cartes-souhaits>p>a{display:inline-flex;align-items:center;min-height:44px}
   /* ---------- Boutons ---------- */
 .cartes-souhaits .boutons {display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;position:relative}
 .cartes-souhaits button:disabled, .cartes-souhaits .bouton:disabled {background:#E3D3AC;border-color:#E3D3AC;color:#5A4632;cursor:not-allowed}

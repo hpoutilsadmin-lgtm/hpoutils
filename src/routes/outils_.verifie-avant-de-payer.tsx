@@ -983,7 +983,7 @@ function Page() {
             </a>
           </li>
           <li>
-            <a href="https://grc.ca/fr/police-federale/cybercriminalite/nouvelles-sur-cybercriminalite/fraude-du-president">
+            <a href="https://grc.ca/fr/police-federale/cybercriminalite/nouvelles-sur-cybercriminalite/fraude-du-president" style={{ display: "inline-flex", alignItems: "center", minHeight: 44 }}>
               GRC — La fraude du président
             </a>
           </li>

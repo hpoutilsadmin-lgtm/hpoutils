@@ -98,6 +98,7 @@
   font: inherit;
   font-size: 0.92rem;
   padding: 7px 13px;
+  min-height: 44px;
   border-radius: 999px;
   border: 1.5px solid rgba(246, 237, 221, 0.55);
   background: rgba(20, 16, 10, 0.35);
@@ -233,6 +234,7 @@
   font: inherit;
   font-size: 0.92rem;
   padding: 7px 13px;
+  min-height: 44px;
   border-radius: 999px;
   border: 1.5px solid rgba(246, 237, 221, 0.55);
   background: rgba(20, 16, 10, 0.35);

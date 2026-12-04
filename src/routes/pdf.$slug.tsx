@@ -417,6 +417,7 @@ function Page() {
                         : { desc: "Avant ou après le PDF : des outils web gratuits, sans compte, pour le même genre de situations.", href: "/outils", label: "Voir les outils gratuits" };
               return (
                 <div
+                  className="decouvrir-aussi"
                   style={{
                     border: "1px solid rgba(58,42,32,.2)",
                     borderRadius: 8,

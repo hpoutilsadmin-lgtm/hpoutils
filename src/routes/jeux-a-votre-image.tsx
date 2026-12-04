@@ -53,7 +53,9 @@ const H3 = { fontSize: 20, lineHeight: 1.3 } as const;
 const P = { fontSize: 18, lineHeight: 1.55, maxWidth: 680 } as const;
 const LI = { fontSize: 18, lineHeight: 1.7 } as const;
 const CHIP = {
-  display: "inline-block",
+  display: "inline-flex",
+  alignItems: "center",
+  minHeight: 44,
   border: "1px solid #1f5c46",
   borderRadius: 999,
   padding: "6px 12px",
