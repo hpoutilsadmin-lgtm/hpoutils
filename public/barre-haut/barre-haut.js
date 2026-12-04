@@ -146,6 +146,7 @@
     existante.classList.toggle("bh-page-accueil", pageDepuisChemin() === "accueil");
     document.documentElement.setAttribute("data-bh-page", optPage);
     barre = existante; /* mesurerReserve() lit `barre` : l'assigner d'abord */
+    appliquerConfort(); /* correctif Confort 3 déc. 2026 : réglage sauvegardé relu à chaque navigation */
     mesurerReserve();
     majCompteurPanier(); /* lot boutons panier : relecture défensive à chaque navigation */
     return;
@@ -238,6 +239,50 @@
     }
   }
 
+  /* ---------- Confort : réglages persistés (correctif 3 déc. 2026) ----------
+     Défauts du diagnostic 3 déc. 2026 : la taille sauvegardée
+     n'était jamais relue (getItem x 0), les trois bascules
+     (sombre / contraste / animations) n'étaient même pas
+     sauvegardées, et le panneau affichait un faux état à la
+     réouverture. Lecture défensive (même patron que
+     lireNombrePanier) : JSON.parse en try/catch, valeurs
+     validées, stockage indisponible ou corrompu -> rien
+     n'est appliqué, la barre reste intacte. */
+  var CLE_CONFORT = "barre-haut-confort-v1";
+  function lireConfort() {
+    try {
+      var brut = window.localStorage.getItem(CLE_CONFORT);
+      if (!brut) { return null; }
+      var parsed = JSON.parse(brut);
+      if (!parsed || typeof parsed !== "object") { return null; }
+      return {
+        taille: (parsed.taille === "2" || parsed.taille === "3") ? parsed.taille : "1",
+        sombre: parsed.sombre === true,
+        contraste: parsed.contraste === true,
+        anims: parsed.anims === true
+      };
+    } catch (err) { return null; }
+  }
+  function sauverConfort() {
+    try {
+      window.localStorage.setItem(CLE_CONFORT, JSON.stringify({
+        taille: document.documentElement.getAttribute("data-bh-taille") || "1",
+        sombre: document.documentElement.classList.contains("bh-sombre"),
+        contraste: document.documentElement.classList.contains("bh-contraste"),
+        anims: document.documentElement.classList.contains("bh-anim-reduites")
+      }));
+    } catch (e) {}
+  }
+  function appliquerConfort() {
+    var c = lireConfort();
+    if (!c) { return; }
+    if (c.taille === "1") { document.documentElement.removeAttribute("data-bh-taille"); }
+    else { document.documentElement.setAttribute("data-bh-taille", c.taille); }
+    document.documentElement.classList.toggle("bh-sombre", c.sombre);
+    document.documentElement.classList.toggle("bh-contraste", c.contraste);
+    document.documentElement.classList.toggle("bh-anim-reduites", c.anims);
+  }
+
   /* ---------- Panneaux ---------- */
   function fermerPanneau() {
     if (panneauOuvert === null) { return; }
@@ -304,7 +349,8 @@
     zonePanneau.appendChild(el("p", null,
       "La lanterne atténue ce qui entoure le texte et éclaire la zone de lecture. Elle ne bloque jamais un bouton."));
     var rang = el("div", { "class": "bh-rang" });
-    var btn = el("button", { type: "button", "aria-pressed": "false" }, "Allumer la lanterne");
+    var lanterneAllumee = document.documentElement.classList.contains("bh-lanterne-on");
+    var btn = el("button", { type: "button", "aria-pressed": lanterneAllumee ? "true" : "false" }, lanterneAllumee ? "Éteindre la lanterne" : "Allumer la lanterne");
     on(btn, "click", function () {
       var allumee = document.documentElement.classList.toggle("bh-lanterne-on");
       btn.setAttribute("aria-pressed", allumee ? "true" : "false");
@@ -321,33 +367,36 @@
     var tailles = [["A", "1"], ["A+", "2"], ["A++", "3"]];
     var rangTaille = el("div", { "class": "bh-rang" });
     tailles.forEach(function (t) {
-      var b = el("button", { type: "button", "aria-pressed": t[1] === "1" ? "true" : "false" }, "Taille " + t[0]);
+      var b = el("button", { type: "button", "aria-pressed": t[1] === (document.documentElement.getAttribute("data-bh-taille") || "1") ? "true" : "false" }, "Taille " + t[0]);
       on(b, "click", function () {
         document.documentElement.setAttribute("data-bh-taille", t[1]);
         Array.prototype.forEach.call(rangTaille.children, function (c) { c.setAttribute("aria-pressed", "false"); });
         b.setAttribute("aria-pressed", "true");
-        try { localStorage.setItem("barre-haut-confort-v1", JSON.stringify({ taille: t[1] })); } catch (e) {}
+        sauverConfort(); /* correctif 3 déc. 2026 : sauvegarde taille + 3 bascules */
       });
       rangTaille.appendChild(b);
     });
     zonePanneau.appendChild(rangTaille);
     var rang = el("div", { "class": "bh-rang" });
-    var sombre = el("button", { type: "button", "aria-pressed": "false" }, "Fond sombre");
+    var sombre = el("button", { type: "button", "aria-pressed": document.documentElement.classList.contains("bh-sombre") ? "true" : "false" }, "Fond sombre");
     on(sombre, "click", function () {
       var actif = document.documentElement.classList.toggle("bh-sombre");
       sombre.setAttribute("aria-pressed", actif ? "true" : "false");
+      sauverConfort();
     });
     rang.appendChild(sombre);
-    var contraste = el("button", { type: "button", "aria-pressed": "false" }, "Contraste renforcé");
+    var contraste = el("button", { type: "button", "aria-pressed": document.documentElement.classList.contains("bh-contraste") ? "true" : "false" }, "Contraste renforcé");
     on(contraste, "click", function () {
       var actif = document.documentElement.classList.toggle("bh-contraste");
       contraste.setAttribute("aria-pressed", actif ? "true" : "false");
+      sauverConfort();
     });
     rang.appendChild(contraste);
-    var anims = el("button", { type: "button", "aria-pressed": "false" }, "Réduire les animations");
+    var anims = el("button", { type: "button", "aria-pressed": document.documentElement.classList.contains("bh-anim-reduites") ? "true" : "false" }, "Réduire les animations");
     on(anims, "click", function () {
       var actif = document.documentElement.classList.toggle("bh-anim-reduites");
       anims.setAttribute("aria-pressed", actif ? "true" : "false");
+      sauverConfort();
     });
     rang.appendChild(anims);
     zonePanneau.appendChild(rang);
@@ -631,6 +680,7 @@
   }
 
   function construire() {
+    appliquerConfort(); /* correctif Confort 3 déc. 2026 : réglage sauvegardé relu au chargement */
     barre = el("div", {
       id: "bh-barre", "class": "bh-barre", role: "region",
       "aria-label": "Barre HP, à portée de main"

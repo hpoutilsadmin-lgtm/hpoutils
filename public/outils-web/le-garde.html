@@ -153,7 +153,19 @@
       footer{margin-top:36px;color:var(--ink-soft);font-size:.9rem;border-top:1.5px solid var(--line);padding-top:16px}
 
       /* ---------- Pleins écrans ---------- */
-      .plein{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;padding:24px;padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}
+      /* Correctif N-18 (4 déc. 2026, méga audit inversé) : défilement interne.
+         L'écran SOS dépassait le viewport (boutons STOP / « Garder l'écran
+         allumé » / « Arrêter le SOS et revenir » sous le pli, bureau 800 px
+         comme mobile 844 px) et .plein, sans débordement, les rendait
+         inatteignables au doigt comme à la souris — seul le STOP global
+         restait visible. overflow-y:auto ne change rien quand le contenu
+         tient dans l'écran (les 5 autres écrans) et rend les boutons du bas
+         atteignables par défilement quand il déborde. Bas de 96 px :
+         le bouton STOP global, fixe en bas à droite, recouvrait le
+         bouton « Fermer » aligné à droite des écrans Appel et Discret
+         (et l'extrémité droite de « Revenir » de l'écran Banal) —
+         le tap atterrissait sur STOP au lieu du bouton visé. */
+      .plein{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;overflow-y:auto;padding:24px;padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(96px,calc(72px + env(safe-area-inset-bottom)))}
       .plein.actif{display:flex}
       .plein .sortie{align-self:flex-end;background:transparent;border:1.5px solid currentColor;color:inherit;border-radius:999px;padding:10px 18px;font-weight:700;font-size:.95rem}
 
@@ -423,7 +435,10 @@
     </div>
 
     <div class="wrap">
-      <a class="btn" href="/la-garde" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin:0 0 14px;">← Retour à La garde</a>
+      <!-- Décision 2 (4 déc. 2026, méga audit inversé) : lien direct vers le fichier
+           statique — la route /la-garde ne fait que charger l'appli puis location.replace()
+           vers ce même fichier (défaut nº 11). -->
+      <a class="btn" href="/outils-web/la-garde.html" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin:0 0 14px;">← Retour à La garde</a>
 <header>
         <img src="/hgpto/gepeto/tete-144.png" width="48" height="48" alt="Sir H. Gepeto">
         <div class="marque"><span class="point" aria-hidden="true"></span><span>HP Outils — gratuit, sans compte</span></div>
@@ -1109,7 +1124,10 @@
       <nav aria-label="Outils connexes" style="margin:20px 0 0;">
         <p style="font-weight:700;margin:0 0 10px;">Outils connexes</p>
         <a class="btn" href="/survie-72h" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin:0 0 10px;">Survie 72h</a>
-        <a class="btn" href="/personne-seule" style="display:flex;align-items:center;justify-content:center;text-decoration:none;">Personne seule</a>
+        <!-- Décision 2 (4 déc. 2026, méga audit inversé) : lien direct vers le fichier
+             statique — la route /personne-seule ne fait que charger l'appli puis location.replace()
+             vers ce même fichier (défaut nº 11). -->
+        <a class="btn" href="/outils-web/personne-seule.html" style="display:flex;align-items:center;justify-content:center;text-decoration:none;">Personne seule</a>
       </nav>
     </div>
 

@@ -599,3 +599,70 @@ html.bh-actif {
    (compagnon.css L314). */
 .compagnon-gepeto-hote { position: relative; }
 .bh-gepeto[hidden] { display: none; }
+
+/* ---------- Confort — réglages d'affichage (correctif 3 déc. 2026) ----------
+   Diagnostic 3 déc. 2026 (mega-audit-inverse) : le JS posait
+   data-bh-taille et les classes bh-sombre / bh-contraste /
+   bh-anim-reduites / bh-lanterne-on sur <html>, mais AUCUNE règle
+   CSS ne réagissait à ces crochets — les interrupteurs du panneau
+   « Confort » ne commandaient rien. Ce bloc branche les
+   interrupteurs, sans toucher aux libellés ni à la mise en page
+   du panneau. Palette fermée HP (#D9A860 / #8A5A2B / #C9973F /
+   #FAF3E4 / #1E3A5F / #C0392B) ; transitions ≤ 200 ms en ease-out
+   (skill design-hp) ; textes ≥ 12,5 px, boutons ≥ 48 px inchangés.
+   La taille agit sur le corps de page (112,5 % = 18 px, 125 % = 20 px
+   sur une base de 16 px) : les titres en px fixes du site ne
+   grandissent pas avec elle — limite connue, voir rapport. */
+html[data-bh-taille="2"] body { font-size: 112.5%; }
+html[data-bh-taille="3"] body { font-size: 125%; }
+html.bh-sombre body {
+  background-color: #1E3A5F;
+  color: #FAF3E4;
+  transition: background-color 200ms ease-out, color 200ms ease-out;
+}
+html.bh-sombre body h1,
+html.bh-sombre body h2,
+html.bh-sombre body h3,
+html.bh-sombre body h4,
+html.bh-sombre body h5,
+html.bh-sombre body h6 { color: #FAF3E4; }
+html.bh-sombre body a { color: #D9A860; }
+html.bh-contraste body {
+  background-color: #FAF3E4;
+  color: #1E3A5F;
+  transition: background-color 200ms ease-out, color 200ms ease-out;
+}
+html.bh-contraste body h1,
+html.bh-contraste body h2,
+html.bh-contraste body h3,
+html.bh-contraste body h4,
+html.bh-contraste body h5,
+html.bh-contraste body h6 { color: #1E3A5F; }
+html.bh-contraste body a { color: #8A5A2B; text-decoration: underline; }
+/* Sombre + contraste ensemble : le fond sombre gagne, le texte reste
+   crème lisible, les liens dorés. */
+html.bh-sombre.bh-contraste body { background-color: #1E3A5F; color: #FAF3E4; }
+html.bh-sombre.bh-contraste body a { color: #D9A860; }
+html.bh-anim-reduites *,
+html.bh-anim-reduites *::before,
+html.bh-anim-reduites *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+/* Lanterne : halo chaud sur fond crème, texte bleu nuit — la barre
+   elle-même reste sombre, aucun voile ne couvre un bouton. */
+html.bh-lanterne-on body {
+  background-color: #FAF3E4;
+  background-image: radial-gradient(ellipse at 50% 0%, #FAF3E4 0%, #FAF3E4 55%, #D9A860 130%);
+  color: #1E3A5F;
+  transition: background-color 200ms ease-out, color 200ms ease-out;
+}
+html.bh-lanterne-on body h1,
+html.bh-lanterne-on body h2,
+html.bh-lanterne-on body h3,
+html.bh-lanterne-on body h4,
+html.bh-lanterne-on body h5,
+html.bh-lanterne-on body h6 { color: #1E3A5F; }
+html.bh-lanterne-on body a { color: #8A5A2B; }

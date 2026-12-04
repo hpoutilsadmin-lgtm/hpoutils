@@ -136,14 +136,29 @@ self.addEventListener('fetch', function (e) {
   /* Une adresse de dossier (/boite/) ouvre son index.html du pack. */
   if (path.slice(-1) === '/') { path = path + 'index.html'; }
   if (PACK.indexOf(path) !== -1) {
+    /* Correctif P2 (3 déc. 2026, Méga Audit Inversé nº 13) : si le fichier
+       n'est pas en cache ET que le réseau tombe, fetch rejette — sans ce
+       .catch, respondWith recevait une promesse rejetée et Firefox
+       signalait « Failed to load ... » (sw.js:139). On répond 504 propre. */
     e.respondWith(caches.match(path).then(function (r) {
-      return r || fetch(e.request);
+      return r || fetch(e.request).catch(function () {
+        return new Response('', { status: 504, statusText: 'Hors ligne' });
+      });
     }));
     return;
   }
   if (e.request.mode === 'navigate') {
+    /* Correctif P2 (3 déc. 2026, Méga Audit Inversé nº 13) : si le réseau
+       tombe ET que /hors-ligne.html est absent du cache, caches.match
+       résolvait undefined et respondWith(undefined) faisait échouer la
+       navigation avec « Failed to load ''. A ServiceWorker intercepted
+       the request... » (sw.js:145). On sert toujours une vraie réponse. */
     e.respondWith(fetch(e.request).catch(function () {
-      return caches.match('/hors-ligne.html');
+      return caches.match('/hors-ligne.html').catch(function () {
+        return null;
+      }).then(function (r) {
+        return r || new Response('<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Hors ligne — HP Outils</title></head><body><main><h1>Vous êtes hors ligne</h1><p>La page demandée n’a pas pu être chargée et la page hors ligne n’est pas en mémoire sur cet appareil.</p><p><a href="/">Retour à l’accueil</a></p></main></body></html>', { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+      });
     }));
   }
 });
