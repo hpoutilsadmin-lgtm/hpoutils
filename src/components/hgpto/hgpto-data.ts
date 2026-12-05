@@ -608,7 +608,7 @@ export const KB = [
           a:"Réponses du lundi au vendredi, de 8 h à 16 h, sous 3 jours ouvrables. Ateliers : pas d'horaires fixes. C'est à vous de dire quand vous le voulez, la direction humaine valide si elle est disponible.",
           u:"https://www.hp-outils.com/contact", l:"Voir la page Contact" },
         { q:"Comment je te contacte ?", s:"ÉCRIS-NOUS",
-          a:"Écrivez à hpoutils.admin@gmail.com — la direction humaine vous répondra sous 3 jours ouvrables. Réponses du lundi au vendredi, de 8 h à 16 h. Ateliers en personne, à Terrebonne, dans Lanaudière et les environs. Déplacement gratuit à Terrebonne, L'Assomption, Repentigny et Charlemagne, sinon 0,71 $/km. Moi, je fais les saluts, les blagues et les chatouilles.",
+          a:"Écrivez à hpoutils.admin@gmail.com — la direction humaine vous répondra sous 3 jours ouvrables. Réponses du lundi au vendredi, de 8 h à 16 h. Ateliers en personne, à Terrebonne, dans Lanaudière et les environs. Déplacement gratuit à Terrebonne, L'Assomption, Repentigny et Charlemagne. Moi, je fais les saluts, les blagues et les chatouilles.",
           u:"mailto:hpoutils.admin@gmail.com", l:"Écrire à la direction humaine" },
         { q:"C'est quoi, la politique de remboursement ?", s:"ÉCHANGE D'ABORD",
           a:REFUND_POLICY,

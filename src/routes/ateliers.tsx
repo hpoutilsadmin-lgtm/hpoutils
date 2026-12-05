@@ -44,10 +44,12 @@ export const Route = createFileRoute("/ateliers")({
 // nombre inventé : seules ces valeurs figurent sur les fiches.
 const PUBLIC_CIBLE = "Écoles, organismes, entreprises, groupes";
 const DEPLACEMENT =
-  "Déplacement gratuit à Terrebonne, L'Assomption, Repentigny et Charlemagne, sinon 0,71 $/km.";
+  "Déplacement gratuit à Terrebonne, L'Assomption, Repentigny et Charlemagne.";
 const MAX_PARTICIPANTS =
   "10 participants (exception pour les organismes et les écoles, sur demande)";
 const MAX_PAIN_MAISON = "6 à 8 personnes";
+const MAX_FAIM =
+  "10 participants — 220 $ pour 10 personnes, +5 $ par personne en plus (si le lieu le permet), jusqu'à 30, 320 $ au maximum.";
 
 type Fiche = {
   title: string;
@@ -70,7 +72,7 @@ const ATELIERS: Fiche[] = [
 const FETES: Fiche[] = [
   { title: "Pain maison à domicile", price: "290 $ CAD · forfait groupe", duree: "3 h", max: MAX_PAIN_MAISON, desc: "Vous pétrissez, cuisez et repartez avec VOTRE pain des Fêtes. Soit environ 36 $ à 48 $ par personne.", inclus: "Aucune taxe ajoutée." },
   { title: "L'IA sans jargon — Édition des Fêtes", price: "220 $ CAD · forfait groupe", duree: "2 h", max: MAX_PARTICIPANTS, desc: "Repartez avec un cas d'usage concret, sans langage technique.", inclus: "Aucune taxe ajoutée." },
-  { title: "La faim justifie les moyens", price: "220 $ CAD · cachet", duree: "1 h + 15 min de questions (1 h 15 au total)", max: MAX_PARTICIPANTS, desc: "Une conférence sur pourquoi on gaspille, qui est touché et quoi faire concrètement maintenant. Aucun local cuisine requis pour cette conférence.", inclus: "Aucune taxe ajoutée." },
+  { title: "La faim justifie les moyens", price: "220 $ CAD · cachet", duree: "1 h + 15 min de questions (1 h 15 au total)", max: MAX_FAIM, desc: "Une conférence sur pourquoi on gaspille, qui est touché et quoi faire concrètement maintenant. Aucun local cuisine requis pour cette conférence.", inclus: "Aucune taxe ajoutée." },
 ];
 
 const ficheLignesStyle: React.CSSProperties = {
@@ -209,14 +211,23 @@ function Page() {
             </p>
             <p>
               <strong>Nombre max de participants :</strong> 10 par atelier, exception pour
-              les organismes et les écoles, sur demande. (Pain maison de l'Édition des
+              les organismes et les écoles, sur demande (sauf La faim : jusqu'à 30
+              personnes, +5 $ par personne au-delà de 10). (Pain maison de l'Édition des
               Fêtes : 6 à 8 personnes.)
             </p>
             <p>
-              <strong>Territoire :</strong> Terrebonne, Lanaudière et les environs. Déplacement gratuit à Terrebonne, L'Assomption, Repentigny et Charlemagne, sinon 0,71 $/km.
+              <strong>Territoire :</strong> Terrebonne, Lanaudière et les environs. Déplacement gratuit à Terrebonne, L'Assomption, Repentigny et Charlemagne.
               <strong> Réservation :</strong> par courriel à{" "}
               <a href="mailto:hpoutils.admin@gmail.com?subject=Demande%20d%27atelier%20HP">hpoutils.admin@gmail.com</a> —
               chaque proposition peut être adaptée à votre milieu.
+            </p>
+            <p>
+              <strong>Matériel et ingrédients :</strong> les fiches recette et astuces
+              sont incluses aux ateliers de cuisine. Le milieu d'accueil doit disposer
+              d'un local cuisine (sauf pour la conférence La faim, qui n'en demande
+              aucun). Qui apporte quoi — lieu, ingrédients, matériel — se confirme
+              avec la direction avant toute réservation ; rien n'est promis ici à
+              l'avance.
             </p>
             <p>
               <strong>Horaires :</strong> pas d'horaires fixes. C'est à vous de dire quand vous le voulez, la direction humaine valide si elle est disponible. Réservation par courriel et sur entente.

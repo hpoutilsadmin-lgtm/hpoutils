@@ -179,16 +179,16 @@
     <h2 data-k="plateformes_titre">Où le coller, pour chaque plateforme</h2>
     <p data-k="plateformes_texte">Les chemins des réglages changent souvent. Chaque plateforme porte sa date de revalidation. Vérifiez le chemin sur la plateforme avant de coller.</p>
     <div class="plateforme">
-      <p><strong>ChatGPT</strong> — <span data-k="plateforme_revalider">🕐 à revalider — 29 oct. 2026.</span> <span data-k="plateforme_ligne">Vérifiez le chemin sur la plateforme. Collez le texte dans la zone d’instructions personnalisées.</span></p>
+      <p><strong>ChatGPT</strong> — <span data-k="plateforme_chatgpt_revalider">✅ Vérifié — 4 déc. 2026.</span> <span data-k="plateforme_chatgpt_ligne">Réglages → Personnalisation → Instructions personnalisées. Activez la personnalisation si le champ est grisé, puis collez le texte court.</span></p>
     </div>
     <div class="plateforme">
-      <p><strong>Claude</strong> — <span data-k="plateforme_revalider">🕐 à revalider — 29 oct. 2026.</span> <span data-k="plateforme_ligne">Vérifiez le chemin sur la plateforme. Collez le texte dans la zone d’instructions personnalisées.</span></p>
+      <p><strong>Claude</strong> — <span data-k="plateforme_claude_revalider">✅ Vérifié — 4 déc. 2026.</span> <span data-k="plateforme_claude_ligne">Initiales en bas à gauche → Réglages → Votre Claude → Instructions. Collez le texte court. (Ancien affichage : Compte → Instructions pour Claude.)</span></p>
     </div>
     <div class="plateforme">
-      <p><strong>Gemini</strong> — <span data-k="plateforme_revalider">🕐 à revalider — 29 oct. 2026.</span> <span data-k="plateforme_ligne">Vérifiez le chemin sur la plateforme. Collez le texte dans la zone d’instructions personnalisées.</span></p>
+      <p><strong>Gemini</strong> — <span data-k="plateforme_gemini_revalider">✅ Vérifié — 4 déc. 2026.</span> <span data-k="plateforme_gemini_ligne">Menu → Réglages → Personal Intelligence → Instructions pour Gemini → Ajouter, puis collez le texte court. Ancien nom : Contexte personnel (gemini.google.com/saved-info). Réservé aux 18 ans et plus.</span></p>
     </div>
     <div class="plateforme">
-      <p><strong>Muse</strong> — <span data-k="plateforme_revalider">🕐 à revalider — 29 oct. 2026.</span> <span data-k="plateforme_ligne">Vérifiez le chemin sur la plateforme. Collez le texte dans la zone d’instructions personnalisées.</span></p>
+      <p><strong>Muse</strong> — <span data-k="plateforme_muse_revalider">✅ Vérifié — 4 déc. 2026.</span> <span data-k="plateforme_muse_ligne">Muse n’a pas de zone d’instructions personnalisées. Dictez vos règles à Muse en conversation, ou collez le texte court dans son fichier Soul (icône de l’assistant → Identité → Soul).</span></p>
     </div>
 
     <h2 data-k="antifraude_titre">Aide-mémoire anti-fraude</h2>
@@ -297,8 +297,14 @@ var T = {
     copie_echec: "Copie impossible. Sélectionnez le texte à la main.",
     plateformes_titre: "Où le coller, pour chaque plateforme",
     plateformes_texte: "Les chemins des réglages changent souvent. Chaque plateforme porte sa date de revalidation. Vérifiez le chemin sur la plateforme avant de coller.",
-    plateforme_revalider: "🕐 à revalider — 29 oct. 2026.",
-    plateforme_ligne: "Vérifiez le chemin sur la plateforme. Collez le texte dans la zone d’instructions personnalisées.",
+    plateforme_chatgpt_revalider: "✅ Vérifié — 4 déc. 2026.",
+    plateforme_chatgpt_ligne: "Réglages → Personnalisation → Instructions personnalisées. Activez la personnalisation si le champ est grisé, puis collez le texte court.",
+    plateforme_claude_revalider: "✅ Vérifié — 4 déc. 2026.",
+    plateforme_claude_ligne: "Initiales en bas à gauche → Réglages → Votre Claude → Instructions. Collez le texte court. (Ancien affichage : Compte → Instructions pour Claude.)",
+    plateforme_gemini_revalider: "✅ Vérifié — 4 déc. 2026.",
+    plateforme_gemini_ligne: "Menu → Réglages → Personal Intelligence → Instructions pour Gemini → Ajouter, puis collez le texte court. Ancien nom : Contexte personnel (gemini.google.com/saved-info). Réservé aux 18 ans et plus.",
+    plateforme_muse_revalider: "✅ Vérifié — 4 déc. 2026.",
+    plateforme_muse_ligne: "Muse n’a pas de zone d’instructions personnalisées. Dictez vos règles à Muse en conversation, ou collez le texte court dans son fichier Soul (icône de l’assistant → Identité → Soul).",
     antifraude_titre: "Aide-mémoire anti-fraude",
     antifraude_texte: "Si un message dit que votre IA vous a écrit, arrêtez. Si elle demande vos codes, arrêtez. Si elle dit avoir acheté pour vous, arrêtez. Aucune IA légitime ne demande vos mots de passe par message. Vérifiez autrement. Appelez la personne. Ouvrez le site vous-même. N’envoyez rien tant que vous n’êtes pas sûr.",
     bilan_titre: "Bilan dans 3 mois — 6 questions",
@@ -414,8 +420,14 @@ var T = {
     copie_echec: "Copy failed. Select the text by hand.",
     plateformes_titre: "Where to paste it, for each platform",
     plateformes_texte: "Settings paths change often. Each platform shows its revalidation date. Check the path on the platform before pasting.",
-    plateforme_revalider: "🕐 to revalidate — Oct 29, 2026.",
-    plateforme_ligne: "Check the path on the platform. Paste the text into the custom instructions area.",
+    plateforme_chatgpt_revalider: "✅ Verified — Dec 4, 2026.",
+    plateforme_chatgpt_ligne: "Settings → Personalization → Custom Instructions. Turn on customization if the field is greyed out, then paste the short text.",
+    plateforme_claude_revalider: "✅ Verified — Dec 4, 2026.",
+    plateforme_claude_ligne: "Initials at the bottom left → Settings → Your Claude → Instructions. Paste the short text. (Older layout: Account → Instructions for Claude.)",
+    plateforme_gemini_revalider: "✅ Verified — Dec 4, 2026.",
+    plateforme_gemini_ligne: "Menu → Settings → Personal Intelligence → Instructions for Gemini → Add, then paste the short text. Older name: Personal context (gemini.google.com/saved-info). Ages 18 and over only.",
+    plateforme_muse_revalider: "✅ Verified — Dec 4, 2026.",
+    plateforme_muse_ligne: "Muse has no custom instructions field. Tell Muse your rules in conversation, or paste the short text into its Soul file (assistant icon → Identity → Soul).",
     antifraude_titre: "Anti-fraud reminder",
     antifraude_texte: "If a message says your AI wrote to you, stop. If it asks for your codes, stop. If it says it bought something for you, stop. No legitimate AI asks for your passwords by message. Check another way. Call the person. Open the site yourself. Send nothing until you are sure.",
     bilan_titre: "Review in 3 months — 6 questions",

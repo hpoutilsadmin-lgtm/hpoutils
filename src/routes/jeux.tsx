@@ -49,6 +49,12 @@ const STORIES = [
 /* Tuile : slug explicite quand le fichier ne vit pas dans son propre
    répertoire (éditions des Fêtes) — sinon le slug est le répertoire. */
 const GAMES: { title: string; file: string; copy: string; tag: string; faits?: string; mono: string; art: number; slug?: string; image?: string; alt?: string; imageRatio?: string; age?: string; joueurs?: string; duree?: string; catAge?: string[]; catJoueurs?: string[]; catDuree?: string[] }[] = [
+/* Lot A Vérité (4 déc. 2026), A-05 — données HP Q14 (réponses consolidées
+   d'HP, 22 nov. 2026, 06 h 04, workspace/vote-equipe-nuit-21nov-2026/
+   REPONSES-CONSOLIDEES-HP-22nov-2026.md L32) : « 8 ans et plus » pour Mots de
+   chez nous, Que vois-tu ?, 2 vérités, Mystères du Nord, Poutine Panic ;
+   durées NORD 2087 = 3-4 min, Chat'attaque = 5 min, LA BANQUE = 5 à 10 min.
+   Les champs vides ne s'affichent plus (LigneMeta) : jamais de « — ». */
   { title: "Cherche & Trouve — La vraie vie", file: "/apps/cherche-trouve-la-vraie-vie/cherche-trouve-la-vraie-vie-v1.1.html", copy: "Jeu d'observation gratuit : un cherche-et-trouve dans des scènes de la vraie vie.", tag: "Observation · Cherche-et-trouve", faits: "3 manches · 15 défis · sprint de 3 minutes", duree: "Sprint de 3 minutes", catDuree: ["5 min"], mono: "CT", art: 6, image: "/apps/cherche-trouve-la-vraie-vie/entete.jpg", alt: "Carte défi « Quelque chose qui semble cassé mais fonctionne », minuteur 25 secondes, bouton BINGO" },
   { title: "Cherche et Trouve — Édition des Fêtes", file: "/apps/cherche-trouve-la-vraie-vie/cherche-trouve-fetes-v1.0.html", copy: "Jeu d'observation des Fêtes : trouve un chocolat chaud, une décoration, compte 5 lumières dehors — et attention, l'étincelle bloque des touches en rigolant.", tag: "Observation · Cherche-et-trouve", faits: "4 manches · 20 défis · sprint de 3 minutes", duree: "Sprint de 3 minutes", catDuree: ["5 min"], mono: "B7", art: 6, slug: "cherche-trouve-fetes", image: "/apps/cherche-trouve-fetes/entete.jpg", alt: "Carte « La personne qui rit le plus facilement », compte à rebours 23 secondes, bouton BINGO, manche 1 sur 4" },
   { title: "Les hommes préhistoriques du Québec", file: "/apps/hommes-prehistoriques/hommes-prehistoriques-v1.0.html", copy: "Jeu fantaisiste 2.5D gratuit : cours avec Silex dans un Québec imaginaire, avec des dinosaures inventés pour le jeu. Saute par-dessus les roches et les troncs, ramasse des silex et découvre 8 dinosaures imaginaires. Grimpe sur les paliers, attrape les boosts et crée ton parcours !", tag: "Aventure · 8 dinosaures imaginaires", faits: "8 dinos imaginaires · paliers et boosts · crée ton parcours", mono: "HP", art: 0, image: "/apps/hommes-prehistoriques/entete.jpg", alt: "Personnage préhistorique et stégosaure, plantes à baies, pointage 17, album 0 sur 8, niveau 1" },
@@ -64,18 +70,18 @@ const GAMES: { title: string; file: string; copy: string; tag: string; faits?: s
   { title: "Pêche blanche — carnet", file: "/apps/peche-blanche-carnet/peche-blanche-carnet-v1.0.html", copy: "Jeu d'observation gratuit : descends jusqu'au plus profond du Saint-Laurent et remplis ton carnet — 20 espèces du Québec à reconnaître.", tag: "Observation · 20 espèces du Saint-Laurent", faits: "20 espèces · fiches vérifiées", mono: "PC", art: 0, image: "/apps/peche-blanche-carnet/entete.jpg", alt: "Poisson rose à l'hameçon, anneau orange « à portée », zones de profondeur, bouton « Ferrer ! »" },
   { title: "Les aventures du moteur", file: "/apps/aventures-moteur/aventures-moteur-v1.0.html", copy: "Jeu d'histoires gratuit : suis le moteur dans sa maison — 7 portes, 16 histoires, des câlins, un atelier et des aventures à chaque porte.", tag: "Aventure · 16 histoires", faits: "16 histoires · 7 portes", mono: "AM", art: 0, image: "/apps/aventures-moteur/entete.jpg", alt: "Hub « Bienvenue ! », vraie face de Gepeto en médaillon, 7 portes, carte de voyage « Chapitre 1 — 0 sur 16 histoires »" },
   { title: "RELÈVE — Chapitre 1 : Surchauffe", file: "/apps/releve/releve-chapitre-1-v1.0.html", copy: "Jeu d'enquête 3D gratuit à Percé : avec Grizz, ourson policier de Faune-Secours, et NID à la radio, trouve la cause d'une surchauffe qui menace la faune. En français et en anglais.", tag: "Aventure · Enquête 3D à Percé", faits: "Histoire d'enquête · FR/EN", mono: "R1", art: 0, image: "/apps/releve/entete.jpg", alt: "Scène 3D nocturne : personnage sur un quai au-dessus d'eau inondée, village, mini-carte, objectif « Trouve les 3 indices »", imageRatio: "16:9" },
-  { title: "LA BANQUE — le jeu de la banque alimentaire", file: "/apps/la-banque/la-banque-v1.1.html", copy: "Jeu de gestion gratuit : gère une banque alimentaire pendant une saison de 8 semaines — dons, tri, cuisine et service aux familles, qui reviennent semaine après semaine. Ton score : les familles nourries.", tag: "Gestion · Banque alimentaire", faits: "Partie longue : une saison de 8 semaines", duree: "Partie longue", mono: "LB", art: 1, image: "/apps/la-banque/entete.jpg", alt: "Semaine 1 sur 8, onglets Dons, Tri et Cuisine, tri de denrées" },
+  { title: "LA BANQUE — le jeu de la banque alimentaire", file: "/apps/la-banque/la-banque-v1.1.html", copy: "Jeu de gestion gratuit : gère une banque alimentaire pendant une saison de 8 semaines — dons, tri, cuisine et service aux familles, qui reviennent semaine après semaine. Ton score : les familles nourries.", tag: "Gestion · Banque alimentaire", faits: "Partie longue : une saison de 8 semaines", duree: "Parties de 5 à 10 minutes", catDuree: ["5 min"], mono: "LB", art: 1, image: "/apps/la-banque/entete.jpg", alt: "Semaine 1 sur 8, onglets Dons, Tri et Cuisine, tri de denrées" },
   { title: "Les bons réflexes d'HP", file: "/apps/bons-reflexes/index.html", copy: "Jeu éducatif gratuit sur les bons réflexes du quotidien, par âge et par activité : cuisine, maison, entraide, émotions et sécurité.", tag: "Éducatif · Réflexes du quotidien", faits: "Par âge et par activité", mono: "BR", art: 2, image: "/apps/bons-reflexes/entete.jpg", alt: "Quiz cuisine 6 à 8 ans, question des cheveux longs, 3 réponses, progression 0 sur 12" },
-  { title: "Mystères du Nord — enquêtes de déduction", file: "/apps/mysteres-du-nord/myst-res-du-nord-v1.2.html", copy: "Jeu d'enquête et de déduction gratuit : sept enquêtes dans le Nord — explore les lieux, interroge les suspects et démasque le coupable.", tag: "Enquête · Déduction", faits: "7 enquêtes · pour les jeunes détectives aussi", mono: "MN", art: 7, image: "/apps/mysteres-du-nord/entete.jpg", alt: "Enquête « Le chat perdu » : 4 lieux à visiter, tableau d'enquête" },
+  { title: "Mystères du Nord — enquêtes de déduction", file: "/apps/mysteres-du-nord/myst-res-du-nord-v1.2.html", copy: "Jeu d'enquête et de déduction gratuit : sept enquêtes dans le Nord — explore les lieux, interroge les suspects et démasque le coupable.", tag: "Enquête · Déduction", faits: "7 enquêtes · pour les jeunes détectives aussi", age: "8 ans et plus", catAge: ["6-8 ans", "9-12 ans", "Ados", "Adultes"], mono: "MN", art: 7, image: "/apps/mysteres-du-nord/entete.jpg", alt: "Enquête « Le chat perdu » : 4 lieux à visiter, tableau d'enquête" },
   { title: "Fait fructifier 100 $ en 30 jours", file: "/apps/100-en-30-jours/100-en-30-jours-v1.2.html", copy: "Jeu de gestion et d'investissement 100 % fictif et gratuit : 100 $ de départ, 30 jours pour fructifier.", tag: "Gestion · Investissement fictif", faits: "100 $ fictifs · 30 jours pour fructifier", mono: "100", art: 3, image: "/apps/100-en-30-jours/entete.jpg", alt: "Marché d'occasion jour 4 sur 30, valeur nette 100,00 $, cartes Vélo usagé, Meuble vintage et Tuque tricotée" },
   { title: "Caribou Run — course sans fin québécoise", file: "/apps/caribou-run/caribou-run-v1.1.html", copy: "Jeu d'arcade gratuit, course sans fin québécoise : saute les bancs de neige et échappe à la déneigeuse !", tag: "Arcade · Course sans fin", faits: "Endless runner : la partie dure tant que tu tiens", mono: "CR", art: 0, image: "/apps/caribou-run/entete.jpg", alt: "Caribou courant dans la neige, sapins, soleil et flocons", imageRatio: "16:9" },
   { title: "Caribou Run — Édition des Fêtes", file: "/apps/caribou-run/caribou-run-fetes-v1.0.html", copy: "Course sans fin des Fêtes : le caribou au nez rouge ramasse les cadeaux, évite les loups et échappe à la déneigeuse illuminée — l'étincelle chevauche sur son dos.", tag: "Arcade · Course sans fin", faits: "Cadeaux à ramasser (+25 pts) · loups à éviter · déneigeuse illuminée", mono: "B6", art: 0, slug: "caribou-run-fetes", image: "/apps/caribou-run-fetes/entete.jpg", alt: "Caribou au nez rouge dans la neige, sapins décorés d'étoiles et de boules", imageRatio: "16:9" },
   { title: "Devine l'humeur — devine les émotions", file: "/apps/devine-l-humeur/devine-l-humeur-v1.1.html", copy: "Jeu des émotions gratuit : devine l'émotion cachée derrière chaque situation.", tag: "Émotions · Devine les émotions", faits: "10 manches · 13 humeurs · 52 visages", mono: "DH", art: 4, image: "/apps/devine-l-humeur/entete.jpg", alt: "Visage effrayé, carte « Raté… c'était la peur », bouton Continuer" },
   { title: "La Spirale ASMR", file: "/apps/la-spirale-asmr/la-spirale-asmr-v1.1.html", copy: "Jeu de détente gratuit : un tourbillon de sable hypnotique à personnaliser — couleurs, effets et sons doux, avec respiration guidée.", tag: "Détente · ASMR et respiration", faits: "Solo · respiration guidée de 1 à 10 minutes", joueurs: "Solo", catJoueurs: ["Seul"], duree: "1 à 10 minutes", catDuree: ["5 min"], mono: "SA", art: 0, image: "/apps/la-spirale-asmr/entete.jpg", alt: "Spirale lumineuse en rotation sur fond noir, panneaux Couleurs, Effets, Sons doux et Ambiance" },
-  { title: "Poutine Panic — sers des poutines à toute vitesse", file: "/apps/poutine-panic/poutine-panic-v1.1.html", copy: "Jeu d'arcade gratuit : sers des poutines à toute vitesse avant la fin du service, en parties de 2 minutes.", tag: "Arcade · Service rapide", faits: "Parties de 2 minutes", duree: "Parties de 2 minutes", catDuree: ["5 min"], mono: "PP", art: 2, image: "/apps/poutine-panic/entete.jpg", alt: "Service de poutines : 3 commandes clients, assiette vide, barre d'ingrédients" },
+  { title: "Poutine Panic — sers des poutines à toute vitesse", file: "/apps/poutine-panic/poutine-panic-v1.1.html", copy: "Jeu d'arcade gratuit : sers des poutines à toute vitesse avant la fin du service, en parties de 2 minutes.", tag: "Arcade · Service rapide", faits: "Parties de 2 minutes", age: "8 ans et plus", catAge: ["6-8 ans", "9-12 ans", "Ados", "Adultes"], duree: "Parties de 2 minutes", catDuree: ["5 min"], mono: "PP", art: 2, image: "/apps/poutine-panic/entete.jpg", alt: "Service de poutines : 3 commandes clients, assiette vide, barre d'ingrédients" },
   { title: "Retromania — devine les prix d'époque", file: "/apps/retromania/retromania-v1.1.html", copy: "Jeu quiz gratuit et nostalgique : devine le prix d'époque d'objets d'hier à aujourd'hui — le plus proche sans dépasser gagne !", tag: "Quiz · Prix d'époque", faits: "10 manches · 322 objets · 20 secondes par objet", duree: "20 secondes par objet", mono: "RM", art: 6, image: "/apps/retromania/entete.jpg", alt: "Quiz des prix d'époque : le téléviseur 21 pouces, en 1956 au Canada, pavé numérique, mise 1,94 $" },
   { title: "Sirop Clicker — sirop d'érable", file: "/apps/sirop-clicker/sirop-clicker-v1.1.html", copy: "Jeu de clics gratuit et relaxant : clique pour produire du sirop d'érable au Temps des sucres, avec sauvegarde automatique.", tag: "Clics · Sirop d'érable", faits: "Sauvegarde automatique sur l'appareil", mono: "SC", art: 3, image: "/apps/sirop-clicker/entete.jpg", alt: "Érable roux enneigé, compteurs de gouttes, boutique du Temps des sucres" },
-  { title: "Mots de Chez Nous — mots cachés d'ici", file: "/apps/mots-de-chez-nous/mots-de-chez-nous-v1.0.html", copy: "Jeu de mots cachés gratuit : 665 mots d'ici à retrouver, définitions incluses, grilles de 6 à 10 mots.", tag: "Mots cachés · Mots d'ici", faits: "665 mots · grilles de 6 à 10 mots", mono: "MC", art: 5, image: "/apps/mots-de-chez-nous/entete.jpg", alt: "Mots cachés : grille 8 sur 8, liste LÉVIS, MAGANÉ, BROUE, CÈDRE, FORÊT, FLÛTE, chrono 0:03" },
+  { title: "Mots de Chez Nous — mots cachés d'ici", file: "/apps/mots-de-chez-nous/mots-de-chez-nous-v1.0.html", copy: "Jeu de mots cachés gratuit : 665 mots d'ici à retrouver, définitions incluses, grilles de 6 à 10 mots.", tag: "Mots cachés · Mots d'ici", faits: "665 mots · grilles de 6 à 10 mots", age: "8 ans et plus", catAge: ["6-8 ans", "9-12 ans", "Ados", "Adultes"], mono: "MC", art: 5, image: "/apps/mots-de-chez-nous/entete.jpg", alt: "Mots cachés : grille 8 sur 8, liste LÉVIS, MAGANÉ, BROUE, CÈDRE, FORÊT, FLÛTE, chrono 0:03" },
   { title: "Mémoire des Cantons — jeu de mémoire du Québec", file: "/apps/memoire-des-cantons/memoire-des-cantons-v1.0.html", copy: "Jeu de mémoire gratuit aux icônes du Québec : retourne les cartes et retrouve les paires d'ici.", tag: "Mémoire · Icônes du Québec", mono: "MÉ", art: 1, image: "/apps/memoire-des-cantons/entete.jpg", alt: "Grille mémoire 3 sur 4, cartes Bernache et Tuque retournées, compteurs Coups, Temps et Paires" },
   { title: "Tir de Boules de Neige — 50 niveaux", file: "/apps/tir-de-boules-de-neige/tir-de-boules-de-neige-v2.0.html", copy: "Jeu d'adresse gratuit : 50 niveaux de tir à la boule de neige, sauvegarde incluse.", tag: "Adresse · Tir et 50 niveaux", faits: "50 niveaux · sauvegarde incluse", mono: "TB", art: 0, image: "/apps/tir-de-boules-de-neige/entete.jpg", alt: "Scène d'hiver : bonhomme de neige, cible sur une branche, boules de neige" },
   { title: "Hockey 2 contre 2 — Sir H. Gepeto & Pixel", file: "/apps/hockey-hgpto/hockey-hgpto-v1.0.html", copy: "Jeu de sport gratuit : une partie de hockey 2 contre 2 de 2 minutes — toi et ton gardien contre Sir H. Gepeto et Pixel, la chatte gardienne. Attention à ses moments de distraction…", tag: "Sport · Hockey 2 contre 2", joueurs: "2 contre 2", duree: "2 minutes", catDuree: ["5 min"], mono: "H2", art: 7, image: "/apps/hockey-hgpto/entete.jpg", alt: "Patinoire vue de dessus, Sir H. Gepeto et Pixel en joueurs, palet, bouton TIR", imageRatio: "16:9" },
@@ -87,12 +93,12 @@ const GAMES: { title: string; file: string; copy: string; tag: string; faits?: s
   { title: "Le Bonhomme Pendu — mots à deviner", file: "/apps/le-bonhomme-pendu/le-bonhomme-pendu-v1.0.html", copy: "Jeu de mots gratuit à deviner : 673 mots, dont 100 québécois d'ici, définitions incluses, solo ou à 2 joueurs.", tag: "Mots · Mots à deviner", faits: "Solo ou 2 joueurs · 673 mots", joueurs: "Solo ou 2 joueurs", catJoueurs: ["Seul", "À 2"], mono: "BP", art: 6, image: "/apps/le-bonhomme-pendu/entete.jpg", alt: "Pendu en partie : cases « _ A _ _ E », clavier A à Z, scène « VIDANGES », erreurs 1 sur 10" },
   { title: "Montgolfière — grimpe entre les orages", file: "/apps/montgolfiere/montgolfiere-v1.0.html", copy: "Jeu d'adresse gratuit : grimpe toujours plus haut en montgolfière, entre les orages et les éclairs.", tag: "Adresse · Montgolfière et orages", mono: "MG", art: 2, image: "/apps/montgolfiere/entete.jpg", alt: "Montgolfière rayée rouge et verte en vol, ciel bleu nuageux, altitude 24 m" },
   { title: "Pop Ballons — 60 secondes de combos", file: "/apps/pop-ballons/pop-ballons-v1.0.html", copy: "Jeu de rapidité gratuit : 60 secondes, des combos, et une frénésie finale.", tag: "Rapidité · Ballons et combos", faits: "Parties de 60 secondes", duree: "Parties de 60 secondes", catDuree: ["5 min"], mono: "PB", art: 5, image: "/apps/pop-ballons/entete.jpg", alt: "Ballons colorés qui montent, ballon « 45 », ballons noirs à croix rouge" },
-  { title: "2 vérités, 1 mensonge", file: "/apps/2-verites-1-mensonge/2-verites-1-mensonge-v2.0.html", copy: "Jeu quiz et de déduction gratuit : 330 manches pour démasquer le mensonge — historique, inusité, cocasse.", tag: "Quiz · Vérités et mensonge", faits: "Pour les curieux de 7 à 107 ans · Histoire 110 · Insolite 110 · Cocasse 110 · Total 330", age: "7 à 107 ans", catAge: ["6-8 ans", "9-12 ans", "Ados", "Adultes"], mono: "2V", art: 7, image: "/apps/2-verites-1-mensonge/entete.jpg", alt: "Quiz : 3 affirmations sur Agnes Macphail, numéro 2 marquée mensonge, « Bravo, c'était bien le mensonge ! », score 1" },
-  { title: "Chat'attaque — tower defense de chats", file: "/apps/chat-attaque/chat-attaque-v1.2.html", copy: "Jeu de stratégie gratuit, tower defense avec des chats : 9 chats-tours défendent 50 croquettes, 12 cartes labyrinthe, 3 difficultés, solo et multijoueur local.", tag: "Stratégie · Tower defense de chats", faits: "Solo ou 2 joueurs local · 12 cartes · 3 difficultés", joueurs: "Solo ou 2 joueurs local", catJoueurs: ["Seul", "À 2"], mono: "CA", art: 2, image: "/apps/chat-attaque/entete.jpg", alt: "Tower defense : chemin sinueux, chats ennemis, gamelle « MIAM », « Tempête : Gros matou »", imageRatio: "16:9" },
-  { title: "NORD 2087 — La Ligne de Glace", file: "/apps/nord-2087/nord-2087-v1.1.html", copy: "Jeu de stratégie et de science-fiction gratuit : en 2087, dessine ton labyrinthe et défends le Cœur du réseau contre la Horde — douze vagues, une tempête qui peut tout changer.", tag: "Stratégie · Tower defense futuriste", faits: "Solo · 12 vagues", joueurs: "Solo", catJoueurs: ["Seul"], mono: "87", art: 7, image: "/apps/nord-2087/entete.jpg", alt: "Ligne de Glace : grille bleu nuit, trajectoire pointillée orange vers une cible rouge" },
+  { title: "2 vérités, 1 mensonge", file: "/apps/2-verites-1-mensonge/2-verites-1-mensonge-v2.0.html", copy: "Jeu quiz et de déduction gratuit : 330 manches pour démasquer le mensonge — historique, inusité, cocasse.", tag: "Quiz · Vérités et mensonge", faits: "Pour les curieux de 7 à 107 ans · Histoire 110 · Insolite 110 · Cocasse 110 · Total 330", age: "8 ans et plus", catAge: ["6-8 ans", "9-12 ans", "Ados", "Adultes"], mono: "2V", art: 7, image: "/apps/2-verites-1-mensonge/entete.jpg", alt: "Quiz : 3 affirmations sur Agnes Macphail, numéro 2 marquée mensonge, « Bravo, c'était bien le mensonge ! », score 1" },
+  { title: "Chat'attaque — tower defense de chats", file: "/apps/chat-attaque/chat-attaque-v1.2.html", copy: "Jeu de stratégie gratuit, tower defense avec des chats : 9 chats-tours défendent 50 croquettes, 12 cartes labyrinthe, 3 difficultés, solo et multijoueur local.", tag: "Stratégie · Tower defense de chats", faits: "Solo ou 2 joueurs local · 12 cartes · 3 difficultés", joueurs: "Solo ou 2 joueurs local", catJoueurs: ["Seul", "À 2"], duree: "Parties de 5 minutes", catDuree: ["5 min"], mono: "CA", art: 2, image: "/apps/chat-attaque/entete.jpg", alt: "Tower defense : chemin sinueux, chats ennemis, gamelle « MIAM », « Tempête : Gros matou »", imageRatio: "16:9" },
+  { title: "NORD 2087 — La Ligne de Glace", file: "/apps/nord-2087/nord-2087-v1.1.html", copy: "Jeu de stratégie et de science-fiction gratuit : en 2087, dessine ton labyrinthe et défends le Cœur du réseau contre la Horde — douze vagues, une tempête qui peut tout changer.", tag: "Stratégie · Tower defense futuriste", faits: "Solo · 12 vagues", joueurs: "Solo", catJoueurs: ["Seul"], duree: "Parties de 3 à 4 minutes", catDuree: ["5 min"], mono: "87", art: 7, image: "/apps/nord-2087/entete.jpg", alt: "Ligne de Glace : grille bleu nuit, trajectoire pointillée orange vers une cible rouge" },
   { title: "Chevalier du fleuve — stratégie et histoire vraie", file: "/apps/chevalier-du-fleuve/chevalier-du-fleuve-v2.0.html", copy: "Refais la campagne vraie d'Iberville : bâtis, lève ton armée, prends les forts, défends Québec.", tag: "Stratégie · Temps réel · Histoire vraie", faits: "12 ans et plus · Campagne : 10 histoires vraies, 1686-1706 · Libre : jouez sans fin, score à partager · Gratuit en entier — pierres précieuses gagnées en jouant", age: "12 ans et plus", catAge: ["Ados", "Adultes"], mono: "CF", art: 7, image: "/apps/chevalier-du-fleuve/entete.jpg", alt: "Carte stratégique verte, littoral, postes et unités, barre de ressources, panneau « Ordres », objectifs" },
   { title: "IGLOO — La guerre des igloos", file: "/apps/igloo/igloo-v1.0.html", copy: "Jeu de stratégie en arène gratuit : bataille de boules de neige — déploie tes cartes, défends ton igloo et fais tomber celui d'en face. Chaque bataille tire une règle surprise au hasard !", tag: "Stratégie · Bataille de boules de neige", faits: "10 batailles de ~3 min, une à la fois — reprenez où vous étiez", duree: "Parties d'environ 3 minutes", catDuree: ["5 min"], mono: "IG", art: 7, image: "/apps/igloo/entete.jpg", alt: "Arène verticale « IGLOO ENNEMI » et « TON IGLOO », bonhomme de neige au centre" },
-  { title: "Que vois-tu ? — jeu de perception", file: "/apps/que-vois-tu/que-vois-tu-v2.0.html", copy: "Jeu de perception gratuit, pour toute la famille : dis ce que tu vois en premier dans chaque image — il n'y a pas de mauvaise réponse.", tag: "Perception · Ce que tu vois d'abord", faits: "42 défis · 3 terrains : Jeunesse, Ado, Adulte", age: "Jeunesse, Ado, Adulte", catAge: ["Ados", "Adultes"], mono: "QV", art: 4, image: "/apps/que-vois-tu/entete.jpg", alt: "Prairie ensoleillée, 3 fleurs, papillon orange caché, consigne « Un papillon se cache dans le pré… »" },
+  { title: "Que vois-tu ? — jeu de perception", file: "/apps/que-vois-tu/que-vois-tu-v2.0.html", copy: "Jeu de perception gratuit, pour toute la famille : dis ce que tu vois en premier dans chaque image — il n'y a pas de mauvaise réponse.", tag: "Perception · Ce que tu vois d'abord", faits: "42 défis · 3 terrains : Jeunesse, Ado, Adulte", age: "8 ans et plus", catAge: ["6-8 ans", "9-12 ans", "Ados", "Adultes"], mono: "QV", art: 4, image: "/apps/que-vois-tu/entete.jpg", alt: "Prairie ensoleillée, 3 fleurs, papillon orange caché, consigne « Un papillon se cache dans le pré… »" },
   { title: "Tapinoue — aventure jeunesse", file: "/apps/tapinoue/tapinoue-v2.0.html", copy: "Jeu d'aventure jeunesse gratuit : les aventures de Tapinoue et de sa famille, en 4 tableaux qui se débloquent un à un — la rencontre, le terrier, le potager de M. Grincheux… et le renard qui rôde.", tag: "Aventure · Jeunesse en 4 tableaux", faits: "4 tableaux · progression sauvegardée", mono: "TP", art: 1, image: "/apps/tapinoue/entete.jpg", alt: "Lapin blanc dans son terrier à nettoyer, toiles d'araignée, épluchures, seau, consigne « 1. Un terrier propre », barre 0 %" },
   { title: "Ton chum frotte son char plus que toi !", file: "/apps/ton-chum-frotte-son-char/ton-chum-frotte-son-char-v2.0.html", copy: "Jeu ASMR gratuit : le vrai job d'esthétique automobile, du bout des doigts — choisis ton véhicule et frotte, roues, lavage, argile, cire, jusqu'à ce qu'il brille. Mets le son !", tag: "ASMR · Esthétique automobile", faits: "4 véhicules · 8 étapes du métier", mono: "TC", art: 2, image: "/apps/ton-chum-frotte-son-char/entete.jpg", alt: "Les 4 roues du char à frotter : avant gauche, avant droite" },
   { title: "Conception de molécules 3D", file: "/apps/conception-de-molecules-3d/conception-de-molecules-3d-v2.0.html", copy: "Jeu de sciences 3D gratuit : un labo pour explorer l'ADN et fabriquer des remèdes, avec des missions sur de vraies molécules (aspirine, caféine, insuline…), en 4 niveaux.", tag: "Sciences · Molécules et ADN", faits: "4 niveaux · d'enfant à très avancé", mono: "M3", art: 3, image: "/apps/conception-de-molecules-3d/entete.jpg", alt: "Labo « Crée ton remède générique », grilles d'atomes C, O, H et N, microbe du rhume, défi 1 sur 3" },
@@ -173,9 +179,10 @@ const JEUX_JOUABLES_TIRAGE = GAMES.filter((g) => !JEUX_EXCLUS_TIRAGE.has(g.file)
      « 20 secondes par objet » (Retromania) s'affichent tels quels mais
      ne donnent aucun palier : le nombre de joueurs humains et la durée
      de partie ne s'en déduisent pas.
-   Un jeu sans mention n'a aucun de ces champs : sa tuile affiche « — »
-   (liste dans workspace/lot-5-corrections-construction-18nov-2026/
-   jeux-sans-metadonnees.md, à compléter par HP). */
+   Un jeu sans mention n'a aucun de ces champs : sa tuile n'affiche pas le
+   champ (lot A Vérité, A-05, 4 déc. 2026 — plus jamais de « — » ; liste des
+   jeux sans métadonnées dans workspace/lot-5-corrections-construction-
+   18nov-2026/jeux-sans-metadonnees.md, à compléter par HP). */
 const VEDETTES: { titre: string; texte: string; jeu: GameEntry }[] = [
   {
     titre: "Chevalier du fleuve",
@@ -274,11 +281,18 @@ const STREAMER_LINK_STYLE: CSSProperties = {
   textUnderlineOffset: 3,
 };
 
+/* Lot A Vérité (4 déc. 2026), A-05 : les champs sans donnée ne s'affichent
+   pas — jamais de « — ». Si les trois champs sont vides, la ligne disparaît. */
 function LigneMeta({ jeu }: { jeu: GameEntry }) {
+  const parties = [
+    jeu.age ? `Âge : ${jeu.age}` : null,
+    jeu.joueurs ? `Joueurs : ${jeu.joueurs}` : null,
+    jeu.duree ? `Durée : ${jeu.duree}` : null,
+  ].filter((x): x is string => x !== null);
+  if (parties.length === 0) return null;
   return (
     <p style={{ fontSize: 13, lineHeight: 1.55, margin: 0, flex: "none" }}>
-      Âge : {jeu.age ?? "—"} · Joueurs : {jeu.joueurs ?? "—"} · Durée :{" "}
-      {jeu.duree ?? "—"}
+      {parties.join(" · ")}
     </p>
   );
 }
@@ -495,7 +509,7 @@ const TESTEURS = {
   lo: { nom: "Testeur vérifié", couleur: "#0F6CA8", fond: "rgba(15,108,168,.10)", rotation: 1.3 },
   oz: { nom: "Testeur vérifié", couleur: "#8A6D00", fond: "rgba(138,109,0,.10)", rotation: -0.5 },
   hp: { nom: "HP, le créateur", couleur: "#2456a6", fond: "rgba(36,86,166,.09)", rotation: -1 },
-  tous: { nom: "à compléter", couleur: "#221a12", fond: "rgba(34,26,18,.06)", rotation: 0 },
+  tous: { nom: "Tous nos testeurs", couleur: "#221a12", fond: "rgba(34,26,18,.06)", rotation: 0 },
 } as const;
 
 type CleTesteur = keyof typeof TESTEURS;
@@ -517,6 +531,13 @@ const APPROBATIONS: Record<string, CleTesteur[]> = {
   "fusion-sirop": ["hp"],
   "mots-de-chez-nous": ["hp"],
   "trio-des-elements": ["hp"],
+  /* A-04 volet 1 — décision 5 déc. 2026 (délégation HP) : « Cherche & Trouve —
+     La vraie vie » est approuvé à l'unanimité au registre du 22 oct. 2026
+     (« Tous ») ; il reçoit le tampon neutre « tous », sans nom ni couleur
+     inventés — la pastille affiche « Approuvé par un testeur », comme les
+     autres approbations. Le retirer de la liste aurait caché une
+     approbation prouvée. */
+  "cherche-trouve-la-vraie-vie": ["tous"],
 };
 
 /* Ordre d'affichage du bloc de preuve (celui du texte d'origine). */
@@ -547,7 +568,7 @@ function PastilleTampon({ cle, grand }: { cle: CleTesteur; grand?: boolean }) {
         cle === "hp"
           ? "Créateur : HP"
           : cle === "tous"
-          ? "Approuvé par : à compléter"
+          ? "Approuvé par tous nos testeurs"
           : "Approuvé par un testeur HP"
       }
       style={{
@@ -590,13 +611,22 @@ function PastilleTampon({ cle, grand }: { cle: CleTesteur; grand?: boolean }) {
 function RangeeTampons({ slug, grand }: { slug: string; grand?: boolean }) {
   const cles = APPROBATIONS[slug];
   if (!cles || cles.length === 0) return null;
+  /* A-04 volet 3 — décision 5 déc. 2026 (délégation HP) :
+     « Créateur : HP » n'est PAS un tampon d'approbation : mention en texte
+     simple, sans pastille, sans rotation, sans bordure de tampon. Les données
+     APPROBATIONS sont inchangées (source de vérité intacte). */
+  if (cles.length === 1 && cles[0] === "hp") {
+    return (
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 7, alignItems: "center" }}>
+        <span style={{ fontSize: 13, fontWeight: 800, color: "#2456a6" }}>
+          Créateur : HP
+        </span>
+      </div>
+    );
+  }
   return (
     <div
-      aria-label={
-        cles.length === 1 && cles[0] === "hp"
-          ? "Créateur : HP"
-          : "Approuvé par des testeurs HP"
-      }
+      aria-label="Approuvé par des testeurs HP"
       style={{ display: "flex", flexWrap: "wrap", gap: 7, alignItems: "center" }}
     >
       <PastilleTampon cle={cles[0]} grand={grand} />
@@ -1127,7 +1157,10 @@ function JeuxPage() {
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 9, justifyContent: "center", margin: "0 auto 30px", maxWidth: 680 }}>
             {(Object.keys(TESTEURS) as CleTesteur[])
-              .filter((c) => c !== "tous")
+              /* A-04 volet 3 — décision 5 déc. 2026 (délégation HP) : le créateur n'est pas
+                 un testeur approbateur — sa pastille sort de la légende
+                 « Approuvés par nos joueurs ». */
+              .filter((c) => c !== "tous" && c !== "hp")
               .map((c) => (
                 <PastilleTampon key={c} cle={c} grand />
               ))}
