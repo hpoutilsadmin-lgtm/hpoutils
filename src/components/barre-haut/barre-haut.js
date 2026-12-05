@@ -544,7 +544,7 @@
        vie., TikTok @hp2zl, YouTube @hp-2zl). */
     item("Cartes de souhaits", function () { window.location.href = "/cartes-de-souhaits"; });
     lien("Instagram — @hpoutils", "https://www.instagram.com/hpoutils/");
-    lien("Facebook — HP-Des outils pour la vraie vie.", "https://www.facebook.com/1186804767843963");
+    lien("Facebook — HP-Des outils pour la vraie vie.", "https://www.facebook.com/hpoutils/");
     lien("TikTok — @hp2zl", "https://www.tiktok.com/@hp2zl");
     lien("YouTube — @hp-2zl", "https://www.youtube.com/@hp-2zl");
     zonePanneau.appendChild(liste);

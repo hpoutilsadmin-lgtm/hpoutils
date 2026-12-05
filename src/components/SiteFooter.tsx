@@ -19,7 +19,7 @@ export function SiteFooter() {
           <img src="/images/hp-logo-clean.png" alt="HP" className="footer-logo" />
           <p>HP — Des outils pour la vraie vie. Comprendre. Agir. Transmettre.</p>
           <div className="socials">
-            <a href="https://www.facebook.com/1186804767843963" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
+            <a href="https://www.facebook.com/hpoutils/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
             <a href="https://www.instagram.com/hpoutils/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">◎</a>
             <a href="https://youtube.com/@hp-2zl" target="_blank" rel="noopener noreferrer" aria-label="YouTube">▶</a>
             <a href="https://www.tiktok.com/@hp2zl" target="_blank" rel="noopener noreferrer" aria-label="TikTok">♪</a>

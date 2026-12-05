@@ -27,7 +27,7 @@ const ORGANISATION_JSON_LD = {
       areaServed: ["Lanaudière", "Québec", "Canada"],
       sameAs: [
         "https://www.instagram.com/hpoutils/",
-        "https://www.facebook.com/1186804767843963",
+        "https://www.facebook.com/hpoutils/",
         "https://www.tiktok.com/@hp2zl",
         "https://youtube.com/@hp-2zl",
       ],

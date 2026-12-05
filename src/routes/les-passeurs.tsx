@@ -5,7 +5,7 @@ export const Route = createFileRoute("/les-passeurs")({
   head: () => ({
     ...createSeoHead({
       title: "Les Passeurs — l'accès au savoir pour 3 $ CAD par mois",
-      description: "Les Passeurs : l'accès au savoir pour 3 $ CAD par mois (28 $ CAD par an). Aucune taxe ajoutée. Inscription par courriel, aucun prélèvement sans confirmation.",
+      description: "Les Passeurs : pour 3 $ par mois, gardez les jeux, les recettes et les outils gratuits pour tout le monde. Inscription par courriel.",
       path: "/les-passeurs",
     }),
     scripts: [
@@ -88,7 +88,6 @@ function Page() {
           <h2>Juste : vous passez, et d'autres reçoivent.</h2>
           
           <h3>C'est 3 $ CAD / mois — ou 28 $ CAD / an. Les 16 savoirs choisis par HP — de lire à connaître ses droits — en feuilles à consulter au fur et à mesure de leur parution, 3 par trimestre au maximum.</h3>
-          <p className="strip-intro" style={{ marginTop: 4 }}>L'abonnement, c'est l'accès aux feuilles Passeurs, au fur et à mesure de leur parution — les outils gratuits d'HP restent gratuits pour tout le monde.</p>
           <p className="strip-intro" style={{ marginTop: 4 }}>Vous gardez l'accès aux feuilles Passeurs parues jusqu'à la fin de la période déjà payée, puis l'abonnement s'arrête. Le geste d'annulation est immédiat, effet à la fin de la période déjà payée, sans frais, sans relance. Aucun prélèvement automatique n'est pris sans votre confirmation préalable des détails par courriel. Pour annuler, utilisez le lien reçu dans le courriel de bienvenue. Courriel perdu ? Écrivez à la direction humaine — elle vous renvoie le lien. Si un problème survient, écrivez à la direction humaine : la direction humaine vous répond sous 3 jours ouvrables, lundi à vendredi. Information générale, pas un avis juridique.</p>
           <p className="strip-intro" style={{ marginTop: 4 }}>Aucune taxe ajoutée : petit fournisseur, la TPS et la TVQ ne sont pas perçues.</p>
           <p className="strip-intro" style={{ marginTop: 12, textAlign: "left", maxWidth: 640, margin: "12px auto 0" }}><strong>Les 16 savoirs :</strong> 1. Lire vite et comprendre ; 2. Écrire clairement ; 3. Parler et se faire comprendre, y compris devant un groupe ; 4. Math du quotidien ; 5. Finances personnelles ; 6. Pensée critique ; 7. Apprendre à apprendre ; 8. Santé de base ; 9. Gestion du stress et des émotions ; 10. Négociation et vente ; 11. Écoute et relations ; 12. Gestion du temps et de l'attention ; 13. Littératie numérique et IA ; 14. Cuisiner ; 15. Réparer et bricoler ; 16. Notions de droit.</p>
@@ -112,7 +111,7 @@ function Page() {
             <p style={{ lineHeight: 1.7, color: "#3a2a20" }}>
               Pour vous inscrire, <a href="mailto:hpoutils.admin@gmail.com?subject=Inscription%20Les%20Passeurs">écrivez à la direction humaine</a> en précisant la formule (3 $ / mois ou 28 $ / an) — la direction humaine vous répond sous 3 jours
               ouvrables avec les détails. Aucun paiement n'est demandé ici : la direction
-              vous confirme les détails avant tout prélèvement. Pour l'instant, l'inscription se fait par courriel. Et tout ce qui est gratuit sur HP Outils le reste.
+              vous confirme les détails avant tout prélèvement. Pour l'instant, l'inscription se fait par courriel.
             </p>
             <div className="lead-actions" style={{ marginTop: 16 }}>
               <a className="btn-primary" href="mailto:hpoutils.admin@gmail.com?subject=Inscription%20Les%20Passeurs">S'inscrire en écrivant à la direction</a>
