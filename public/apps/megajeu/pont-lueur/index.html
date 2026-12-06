@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF3E4">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E3A5F">
+<meta name="description" content="Pont Lueur d'étincelle — La fissure. Guide l'étincelle, attrape la clé, traverse la fissure et ouvre la porte. Gratuit, sans compte, sans envoi.">
+<meta property="og:title" content="Pont Lueur d'étincelle — La fissure · HP Outils">
+<meta property="og:description" content="Guide l'étincelle, attrape la clé, traverse la fissure et ouvre la porte. Bats mon score !">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hp-outils.com/">
+<!-- og:image : à brancher à l'URL réelle du portrait au dépôt (aucune URL inventée ici) -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Pont Lueur d'étincelle — La fissure · HP Outils">
+<meta name="twitter:description" content="Guide l'étincelle, attrape la clé, traverse la fissure et ouvre la porte. Bats mon score !">
+<link rel="canonical" href="https://www.hp-outils.com/">
+<title>Pont Lueur d'étincelle — La fissure · HP Outils</title>
+<style>
+:root{--or:#D9A860;--brun:#8A5A2B;--or2:#C9973F;--creme:#FAF3E4;--bleu:#1E3A5F;--rouge:#C0392B;
+--ease-out:cubic-bezier(0.23,1,0.32,1)}
+*{box-sizing:border-box}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bleu);color:var(--creme);min-height:100dvh}
+main{max-width:720px;margin:0 auto;padding:12px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+header.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header.top h1{font-size:20px;margin:0;flex:1;min-width:140px;line-height:1.2}
+button{min-height:48px;min-width:48px;padding:12px 16px;font-size:16px;line-height:1.2;border-radius:12px;border:2px solid var(--brun);background:var(--or);color:var(--bleu);font-weight:700;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform 140ms var(--ease-out),background-color 140ms var(--ease-out),opacity 140ms var(--ease-out)}
+button:active{transform:scale(0.97)}
+button.second{background:var(--creme);color:var(--bleu)}
+button:disabled{opacity:.45;cursor:default}
+@media (hover:hover) and (pointer:fine){button:hover{filter:brightness(1.06)}}
+a.retour{display:inline-flex;align-items:center;min-height:48px;padding:12px 16px;font-size:16px;font-weight:700;border-radius:12px;border:2px solid var(--brun);background:var(--creme);color:var(--bleu);text-decoration:none}
+a.retour:active{transform:scale(0.97)}
+.panneau{display:flex;gap:12px;align-items:center;background:var(--creme);color:var(--bleu);border:3px solid var(--brun);border-radius:14px;padding:10px 12px;margin:12px 0;box-shadow:0 3px 0 var(--brun)}
+.panneau img{width:64px;height:64px;border-radius:50%;border:3px solid var(--or2);background:var(--creme);flex:none}
+.panneau .bulle{font-size:16px;font-weight:700;line-height:1.35}
+.panneau .sous{font-size:13px;font-weight:400;margin-top:2px}
+.scores{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.puce{background:var(--creme);color:var(--bleu);border:2px solid var(--brun);border-radius:999px;padding:8px 12px;font-size:14px;font-weight:700;min-height:36px;display:inline-flex;align-items:center}
+#jeu{position:relative;margin:0 0 12px}
+canvas{width:100%;height:auto;display:block;background:var(--bleu);border:3px solid var(--brun);border-radius:14px;touch-action:none}
+#traversee{position:absolute;inset:0;display:none;align-items:center;justify-content:center;pointer-events:none}
+#traversee.on{display:flex}
+#traversee .eclat{width:34px;height:34px;border-radius:50%;background:var(--or);box-shadow:0 0 24px 8px var(--or);transition:transform 650ms var(--ease-out)}
+#traversee.aller .eclat{transform:translateX(38vw)}
+#traversee.retour .eclat{transform:translateX(-38vw)}
+.tremble{animation:sec 300ms var(--ease-out)}
+@keyframes sec{25%{transform:translateX(3px)}75%{transform:translateX(-3px)}}
+.barre{display:flex;gap:10px;flex-wrap:wrap}
+.voile{position:fixed;inset:0;z-index:10;display:none;flex-direction:column;gap:12px;align-items:center;justify-content:center;text-align:center;background:rgba(30,58,95,.96);padding:calc(16px + env(safe-area-inset-top)) 20px calc(16px + env(safe-area-inset-bottom));overflow-y:auto}
+.voile.on{display:flex}
+.voile h2{font-size:22px;margin:0}
+.voile p{font-size:16px;line-height:1.45;margin:0;max-width:420px}
+.voile .gros{font-size:20px;font-weight:700}
+.voile img{width:96px;height:96px;border-radius:50%;border:3px solid var(--or2)}
+.voile .rangee{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+footer{font-size:13px;line-height:1.5;opacity:.95;margin-top:12px}
+@media(min-width:768px){header.top h1{font-size:26px}main{max-width:760px}}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  #traversee .eclat{transition:none}
+}
+body.reduit .tremble{animation:none}
+body.reduit #traversee .eclat{transition:none}
+</style></head>
+<body><main>
+<header class="top">
+<a class="retour" href="../portail/index.html">← Retour au portail</a>
+<h1>Lueur d'étincelle — La fissure</h1>
+<button id="pause" class="second" type="button">Pause</button>
+</header>
+
+<div class="panneau">
+<img src="assets/gepeto.png" alt="Portrait peint de Sir H. Gepeto" width="64" height="64">
+<div><div class="bulle" id="bulle" aria-live="polite">Guide-moi au doigt.</div>
+<div class="sous" id="statut" aria-live="polite">Monde A · Clé : non · Traversées : 0</div></div>
+</div>
+
+<div class="scores" aria-live="polite">
+<span class="puce" id="score">Score : 0</span>
+<span class="puce" id="record">Record : 0</span>
+<span class="puce" id="progres">A · clé à trouver</span>
+</div>
+
+<div id="jeu">
+<canvas id="canvas" width="480" height="320" aria-label="Zone de jeu : guide l'étincelle au doigt"></canvas>
+<div id="traversee" aria-hidden="true"><span class="eclat"></span></div>
+
+<div class="voile on" id="accueil">
+<img src="assets/gepeto.png" alt="Portrait peint de Sir H. Gepeto" width="96" height="96">
+<h2>La fissure</h2>
+<p>Guide l'étincelle au doigt, attrape la clé, traverse la fissure et ouvre la porte de l'autre côté. Un pont, pas un tableau : il relie, il ne remplace pas le portail.</p>
+<p class="gros" id="accueil-record">Ton record : 0 point</p>
+<div class="rangee"><button id="jouer" type="button">Jouer</button></div>
+<p>Gratuit, sans compte, sans envoi. Ta sauvegarde reste sur ton appareil.</p>
+</div>
+
+<div class="voile" id="voile-pause">
+<h2>Pause — tu peux respirer.</h2>
+<p id="pause-raison">Le jeu est en pause. Rien ne bouge tant que tu ne reprends pas.</p>
+<div class="rangee">
+<button id="reprendre" type="button">Reprendre</button>
+<a class="retour" href="../portail/index.html">← Retour au portail</a>
+</div>
+</div>
+
+<div class="voile" id="bilan">
+<h2>Porte ouverte, bravo !</h2>
+<p class="gros" id="bilan-score">Score : 0 point</p>
+<p id="bilan-detail">—</p>
+<p id="bilan-record">—</p>
+<div class="rangee">
+<button id="partager" type="button">Partager — bats mon score</button>
+<button id="rejouer-bilan" class="second" type="button">Rejouer</button>
+<a class="retour" href="../portail/index.html">← Retour au portail</a>
+</div>
+<p id="partage-msg" aria-live="polite"></p>
+</div>
+</div>
+
+<div class="barre">
+<button id="traverser" type="button">Traverser la fissure</button>
+<button id="sauter" class="second" type="button">Sauter</button>
+<button id="son" class="second" type="button">Son : oui</button>
+<button id="mouvement" class="second" type="button">Mouvement : normal</button>
+<button id="rejouer" class="second" type="button">Rejouer</button>
+</div>
+<footer>Pont gratuit, sans compte, sans envoi de données. Sauvegarde locale seulement, clé « hp-pont » — ta progression n'est jamais effacée. Sir H. Gepeto est le gérant du site ; l'étincelle est un personnage de jeu seulement. Sauvegarde : <span id="taille">0</span> octet.</footer>
+</main>
+<script>
+// Pont Lueur d'étincelle — La fissure. Fini le 3 déc. 2026, à partir du fichier
+// ~/workspace/user/files/pont-1-fichier.html (9 122 o, SHA 7e412f19…), original intact.
+// Noyau maison, 0 dépendance, 0 requête externe. Sauvegarde locale seulement, clé hp-pont.
+const Pont={cle:"hp-pont",cleAncienne:"lueur-pont-v1",monde:"A",aCle:false,finiB:false,
+traversees:0,chutes:0,score:0,record:0,recordDebut:0,son:true,reduit:false,
+pause:false,joue:false,enCours:false,fini:false,debutPartie:0,ac:null,
+particules:[],ctx:null,cv:null,jeu:null,dernier:0,
+// --- sauvegarde hp-pont : visited.X / termine.X, jamais d'effacement ---
+etat(){return{visited:{A:this.visiteA,B:this.visiteB},termine:{A:this.aCle,B:this.finiB},
+monde:this.monde,aCle:this.aCle,traversees:this.traversees,chutes:this.chutes,
+score:this.score,record:this.record,debutPartie:this.debutPartie,son:this.son,reduit:this.reduit}},
+sauver(){try{const s=JSON.stringify(this.etat());localStorage.setItem(this.cle,s);
+document.getElementById("taille").textContent=s.length}catch(e){}},
+charger(){try{const s=JSON.parse(localStorage.getItem(this.cle)||"null");
+if(s){this.visiteA=!!(s.visited&&s.visited.A);this.visiteB=!!(s.visited&&s.visited.B);
+this.monde=s.monde||"A";this.aCle=!!s.aCle;this.finiB=!!s.termine&&!!s.termine.B;
+this.traversees=s.traversees||0;this.chutes=s.chutes||0;this.score=s.score||0;
+this.record=s.record||0;this.debutPartie=s.debutPartie||0;
+if(typeof s.son==="boolean")this.son=s.son;if(typeof s.reduit==="boolean")this.reduit=s.reduit;
+return}
+const a=JSON.parse(localStorage.getItem(this.cleAncienne)||"null"); // migration, ancienne clé lue, jamais effacée
+if(a){this.monde=a.monde||"A";this.aCle=!!a.aCle;this.finiB=!!a.finiB;
+this.traversees=a.traversees||0;this.visiteA=this.monde==="A"||this.aCle;this.visiteB=this.monde==="B"||this.finiB;
+this.sauver()}}catch(e){}},
+visiteA:false,visiteB:false,
+// --- sons WebAudio originaux, créés au premier geste, jamais en boucle ---
+audio(){if(!this.son)return;try{this.ac=this.ac||new (window.AudioContext||window.webkitAudioContext)();
+if(this.ac.state==="suspended")this.ac.resume()}catch(e){}},
+note(f,d,type,quand){if(!this.son||!this.ac)return;try{const t=this.ac.currentTime+(quand||0);
+const o=this.ac.createOscillator(),g=this.ac.createGain();o.type=type||"sine";o.frequency.value=f;
+g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+o.connect(g);g.connect(this.ac.destination);o.start(t);o.stop(t+d)}catch(e){}},
+sonTap(){this.audio();this.note(660,.18)},
+sonCle(){this.audio();this.note(880,.15);this.note(1320,.22,"sine",.12)},
+sonPorte(){this.audio();this.note(523,.18);this.note(659,.18,"sine",.12);this.note(784,.3,"sine",.24)},
+sonChute(){this.audio();if(!this.ac)return;try{const t=this.ac.currentTime;
+const o=this.ac.createOscillator(),g=this.ac.createGain();o.type="sine";
+o.frequency.setValueAtTime(660,t);o.frequency.exponentialRampToValueAtTime(110,t+.45);
+g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+.45);
+o.connect(g);g.connect(this.ac.destination);o.start(t);o.stop(t+.45)}catch(e){}},
+sonCraque(){this.audio();this.note(110,.16,"square");
+if(navigator.vibrate&&!this.reduit){try{navigator.vibrate(30)}catch(e){}}},
+// --- affichage ---
+afficher(){document.getElementById("statut").textContent="Monde "+this.monde+" · Clé : "+(this.aCle?"oui":"non")+" · Traversées : "+this.traversees;
+document.getElementById("score").textContent="Score : "+this.score;
+document.getElementById("record").textContent="Record : "+this.record;
+document.getElementById("progres").textContent=this.finiB?"Porte ouverte — pont traversé":(this.aCle?"A · clé en poche — traverse !":"A · clé à trouver");
+document.getElementById("bulle").textContent=this.jeu?this.jeu.bulle:"";
+document.getElementById("accueil-record").textContent="Ton record : "+this.record+" point"+(this.record>1?"s":"")},
+marquer(n){this.score+=n;if(this.score>this.record)this.record=this.score;this.sauver();this.afficher()},
+// --- cycle de vie ---
+demarrer(){this.charger();window.__pont=this; // poignée de test machine seulement, ne change pas le jeu
+this.cv=document.getElementById("canvas");this.ctx=this.cv.getContext("2d");
+this.recordDebut=this.record;
+if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)this.reduit=true;
+document.body.classList.toggle("reduit",this.reduit);
+document.getElementById("son").textContent=this.son?"Son : oui":"Son : non";
+document.getElementById("mouvement").textContent=this.reduit?"Mouvement : réduit":"Mouvement : normal";
+this.aller(this.monde,true);
+const b=(id,f)=>document.getElementById(id).addEventListener("click",()=>{f()});
+b("jouer",()=>{this.audio();this.sonTap();this.commencer()});
+b("son",()=>{this.son=!this.son;this.audio();if(this.son)this.sonTap();
+document.getElementById("son").textContent=this.son?"Son : oui":"Son : non";this.sauver()});
+b("mouvement",()=>{this.reduit=!this.reduit;document.body.classList.toggle("reduit",this.reduit);
+document.getElementById("mouvement").textContent=this.reduit?"Mouvement : réduit":"Mouvement : normal";this.sauver()});
+b("traverser",()=>{if(this.joue&&!this.pause)this.traverser(this.monde==="A"?"B":"A")});
+b("sauter",()=>{if(this.joue&&!this.pause&&this.jeu.sauter)this.jeu.sauter()});
+b("pause",()=>this.basculerPause());
+b("reprendre",()=>this.basculerPause());
+b("rejouer",()=>this.rejouer());b("rejouer-bilan",()=>this.rejouer());
+b("partager",()=>this.partager());
+this.cv.addEventListener("pointermove",e=>{if(this.joue&&!this.pause&&this.jeu.pointer)this.jeu.pointer(e)});
+this.cv.addEventListener("pointerdown",e=>{this.audio();if(this.joue&&!this.pause&&this.jeu.pointer)this.jeu.pointer(e)});
+addEventListener("keydown",e=>{if(e.key==="p"||e.key==="P"){this.basculerPause();return}
+if(this.joue&&!this.pause&&this.jeu.touche)this.jeu.touche(e.key)});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&this.joue&&!this.pause&&!this.fini)this.mettrePause(true)});
+requestAnimationFrame(t=>this.boucle(t));this.afficher()},
+commencer(){this.joue=true;this.fini=false;this.debutPartie=Date.now();this.recordDebut=this.record;
+document.getElementById("accueil").classList.remove("on");
+document.getElementById("bilan").classList.remove("on");this.sauver();this.afficher()},
+rejouer(){ // nouvelle traversée : la partie repart à zéro, l'historique (visited, termine, record) reste
+this.audio();this.sonTap();this.fini=false;this.joue=true;this.pause=false;
+this.monde="A";this.aCle=false;this.score=0;this.traversees=0;this.chutes=0;this.debutPartie=Date.now();
+document.getElementById("bilan").classList.remove("on");
+document.getElementById("voile-pause").classList.remove("on");
+document.getElementById("pause").textContent="Pause";
+this.aller("A");this.sauver();this.afficher()},
+basculerPause(){if(!this.joue||this.fini)return;this.pause?this.reprendre():this.mettrePause(false)},
+mettrePause(auto){this.pause=true;document.getElementById("pause").textContent="Reprendre";
+document.getElementById("pause-raison").textContent=auto?"Tu as changé d'onglet : le jeu s'est mis en pause tout seul. Rien n'a bougé.":"Le jeu est en pause. Rien ne bouge tant que tu ne reprends pas.";
+document.getElementById("voile-pause").classList.add("on")},
+reprendre(){this.pause=false;document.getElementById("pause").textContent="Pause";
+document.getElementById("voile-pause").classList.remove("on");this.dernier=performance.now()},
+aller(m,premier){this.monde=m;if(m==="A")this.visiteA=true;else this.visiteB=true;
+this.jeu=(m==="A"?JeuA:JeuB);this.jeu.demarrer(this);
+document.getElementById("sauter").style.display=m==="B"?"":"none";
+document.getElementById("sauter").disabled=m!=="B";
+if(!premier)this.afficher()},
+traverser(cible){if(this.enCours||!this.joue||this.pause)return;this.enCours=true;this.sonCraque();
+const o=document.getElementById("traversee");o.className="on "+(cible==="B"?"aller":"retour");
+document.getElementById("jeu").classList.toggle("tremble",!this.reduit);
+setTimeout(()=>{this.traversees++;this.marquer(5);this.aller(cible);this.sauver();
+o.className="";document.getElementById("jeu").classList.remove("tremble");
+this.enCours=false;this.afficher()},this.reduit?200:700)},
+terminer(){this.fini=true;this.joue=false;this.marquer(25);
+const sec=Math.max(0,Math.round((Date.now()-this.debutPartie)/1000));
+const mm=Math.floor(sec/60),ss=String(sec%60).padStart(2,"0");
+document.getElementById("bilan-score").textContent="Score : "+this.score+" point"+(this.score>1?"s":"");
+document.getElementById("bilan-detail").textContent="Temps : "+mm+":"+ss+" · Traversées : "+this.traversees+" · Chutes : "+this.chutes+" · Clé attrapée, porte ouverte.";
+document.getElementById("bilan-record").textContent=this.score>this.recordDebut?"Nouveau record ! Ton ancien record était de "+this.recordDebut+" point"+(this.recordDebut>1?"s":"")+".":"Record à battre : "+this.record+" points.";
+document.getElementById("bilan").classList.add("on");this.sauver();this.afficher()},
+partager(){const texte="J'ai traversé la fissure avec "+this.score+" points sur Lueur d'étincelle — La fissure ! Bats mon score ! — HP Outils";
+const msg=document.getElementById("partage-msg");
+if(navigator.share){navigator.share({title:"Lueur d'étincelle — La fissure",text:texte,url:"https://www.hp-outils.com/"}).then(()=>{msg.textContent="Partagé !"}).catch(()=>{msg.textContent="Partage annulé, rien n'a été envoyé."})}
+else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(texte).then(()=>{msg.textContent="Copié dans ton presse-papiers : colle-le où tu veux !"}).catch(()=>{msg.textContent="Copie impossible ici : "+texte})}
+else{msg.textContent=texte}},
+etincelle(x,y,r){const c=this.ctx;c.save();c.translate(x,y);
+c.shadowColor="#D9A860";c.shadowBlur=18;c.fillStyle="rgba(217,168,96,.35)";
+c.beginPath();c.ellipse(-14,-6,16,7,-.4,0,7);c.ellipse(14,-6,16,7,.4,0,7);c.fill();c.shadowBlur=0;
+c.fillStyle="#D9A860";c.beginPath();c.arc(0,0,r,0,7);c.fill();
+c.fillStyle="#1E3A5F";c.beginPath();c.arc(-4,-2,2.5,0,7);c.arc(4,-2,2.5,0,7);c.fill();c.restore()},
+fissure(x){const c=this.ctx;c.strokeStyle="#D9A860";c.lineWidth=3;c.beginPath();
+c.moveTo(x,20);c.lineTo(x-10,90);c.lineTo(x+8,160);c.lineTo(x-6,230);c.lineTo(x,300);c.stroke()},
+cleDessin(c,x,y){c.save();c.translate(x,y);c.strokeStyle="#D9A860";c.fillStyle="#D9A860";c.lineWidth=4;
+c.beginPath();c.arc(-6,0,7,0,7);c.stroke();c.beginPath();c.moveTo(0,0);c.lineTo(16,0);c.moveTo(11,0);c.lineTo(11,7);c.moveTo(16,0);c.lineTo(16,7);c.stroke();c.restore()},
+boucle(t){const dt=Math.min(.05,(t-this.dernier)/1000||0);this.dernier=t;
+if(this.joue&&!this.pause&&this.jeu.mettreAJour)this.jeu.mettreAJour(dt);
+this.ctx.clearRect(0,0,480,320);this.jeu.dessiner(this.ctx);
+if(this.joue)this.afficher();requestAnimationFrame(x=>this.boucle(x))}};
+</script><script>
+// Bidon A, jetable : guider au doigt, 1 clé. 3 fonctions seulement.
+const JeuA={x:60,y:160,tx:60,ty:160,cle:{x:300,y:120,prise:false},bulle:"Guide-moi au doigt.",
+demarrer(P){this.P=P;if(P.aCle)this.cle.prise=true;this.bulle=P.aCle?"Tu as déjà la clé. Traverse !":"Attrape la clé, puis traverse."},
+pointer(e){const r=Pont.cv.getBoundingClientRect();this.tx=(e.clientX-r.left)/r.width*480;this.ty=(e.clientY-r.top)/r.height*320},
+mettreAJour(dt){const dx=this.tx-this.x,dy=this.ty-this.y,d=Math.hypot(dx,dy);
+if(d>4){this.x+=dx/d*180*dt;this.y+=dy/d*180*dt}
+if(!this.cle.prise&&Math.hypot(this.x-this.cle.x,this.y-this.cle.y)<30){this.cle.prise=true;
+Pont.aCle=true;Pont.sonCle();Pont.marquer(10);Pont.sauver();this.bulle="Tu as la clé. Traverse !"}
+if(this.x>440){Pont.traverser("B")}},
+dessiner(c){c.fillStyle="#1E3A5F";c.fillRect(0,0,480,320);
+c.fillStyle="#8A5A2B";c.fillRect(0,260,480,60);
+if(!this.cle.prise)Pont.cleDessin(c,this.cle.x,this.cle.y);
+Pont.fissure(460);c.fillStyle="#FAF3E4";c.font="16px system-ui";c.fillText("Bidon A · guider",16,28);
+Pont.etincelle(this.x,this.y,16)}};
+</script><script>
+// Bidon B, jetable : plateforme, 1 bouton, 1 porte. 3 fonctions seulement.
+// Difficulté : une seule variable, la vitesse, qui monte à chaque traversée (+10, plafond 110).
+const JeuB={x:60,y:240,vx:0,vy:0,sol:false,bulle:"Saute avec le bouton.",
+demarrer(P){this.P=P;this.x=60;this.y=240;this.vy=0;
+this.vitesse=Math.min(110,55+10*Math.max(0,P.traversees-1));
+this.bulle=P.aCle?"La clé ouvre la porte. Saute le trou !":"La porte est fermée. Il te faut la clé."},
+sauter(){if(this.sol){this.vy=-420;this.sol=false;Pont.sonTap()}},
+touche(k){if(k===" "||k==="ArrowUp")this.sauter()},
+mettreAJour(dt){this.vy+=900*dt;this.x+=this.vitesse*dt;this.y+=this.vy*dt;
+const sols=[[0,280,300],[340,280,140],[170,205,150]];
+this.sol=false;for(const s of sols){if(this.x>=s[0]&&this.x<=s[0]+s[2]&&this.y>=s[1]-20&&this.y<=s[1]+10&&this.vy>=0){this.y=s[1]-16;this.vy=0;this.sol=true}}
+if(this.x<20)this.x=20;if(this.x>460)this.x=460;
+if(this.y>330){ // chute drôle dans le trou de la fissure
+this.P.chutes++;Pont.sonChute();this.x=60;this.y=240;this.vy=0;
+this.bulle="Plouf ! L'étincelle a pris un bain de fissure. On recommence !";Pont.sauver();return}
+const porteOuverte=this.P.aCle;
+if(this.x>410&&this.y>210){if(porteOuverte&&!this.P.finiB){this.P.finiB=true;Pont.sonPorte();Pont.sauver();this.bulle="Porte ouverte, bravo.";Pont.terminer()}
+else if(!porteOuverte){this.bulle="La porte est fermée. Traverse chercher la clé."}}
+if(this.x<40&&this.y>200){Pont.traverser("A")}},
+dessiner(c){c.fillStyle="#1E3A5F";c.fillRect(0,0,480,320);
+c.fillStyle="#8A5A2B";c.fillRect(0,280,300,40);c.fillRect(340,280,140,40);
+c.fillStyle="#C9973F";c.fillRect(170,205,150,16);
+const ouverte=this.P.aCle;c.fillStyle=ouverte?"#D9A860":"#C0392B";c.fillRect(420,220,40,60);
+c.fillStyle="#FAF3E4";c.font="16px system-ui";c.fillText("Bidon B · sauter",16,28);
+c.fillText(ouverte?"Porte ouverte":"Porte fermée",300,200);
+Pont.fissure(20);Pont.etincelle(this.x,this.y,16)}};
+</script>
+<script>Pont.demarrer();Pont.sauver();</script>
+</body></html>

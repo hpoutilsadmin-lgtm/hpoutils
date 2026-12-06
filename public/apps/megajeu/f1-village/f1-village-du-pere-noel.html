@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF3E4">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E3A5F">
+<title>F1 — Le village du père Noël | HP Outils</title>
+<meta name="description" content="Allume le village du père Noël : entre dans les maisons, aide les habitants, et allume le grand sapin. C'est la fin du voyage — il ne mène nulle part, il est chez toi pour les Fêtes.">
+<meta property="og:title" content="Le village du père Noël — Allume le village !">
+<meta property="og:description" content="6 maisons à allumer, le père Noël au bout du chemin. Bats mon score !">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Le village du père Noël — Allume le village !">
+<meta name="twitter:description" content="6 maisons à allumer, le père Noël au bout du chemin. Bats mon score !">
+<style>
+/* Palette fermée HP — rien d'autre : #D9A860 #8A5A2B #C9973F #FAF3E4 #1E3A5F #C0392B */
+:root{
+  --or:#D9A860; --bois:#8A5A2B; --or-fonce:#C9973F; --creme:#FAF3E4; --nuit:#1E3A5F; --rouge:#C0392B;
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+}
+*{box-sizing:border-box}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{margin:0;background:var(--nuit);color:var(--creme);font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.45}
+button,a,[role="button"]{touch-action:manipulation}
+button,[role="button"]{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button{font-family:inherit;cursor:pointer}
+#app{min-height:100dvh;display:flex;flex-direction:column}
+header{position:sticky;top:0;z-index:20;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:var(--bois);
+  border-bottom:4px solid var(--or-fonce)}
+header .titre{font-size:18px;font-weight:bold;color:var(--creme);margin:0}
+header .titre small{display:block;font-size:13px;font-weight:normal;color:var(--or)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;min-width:48px;
+  padding:10px 16px;border-radius:12px;border:3px solid var(--bois);background:var(--or);color:var(--nuit);
+  font-size:16px;font-weight:bold;text-decoration:none;
+  transition:transform 140ms var(--ease-out),opacity 140ms var(--ease-out),background-color 140ms ease}
+.btn:active{transform:scale(0.97)}
+.btn.secondaire{background:var(--creme);color:var(--bois)}
+.btn.rouge{background:var(--rouge);color:var(--creme);border-color:var(--rouge)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.petit{font-size:14px;padding:8px 12px}
+@media (hover:hover) and (pointer:fine){ .btn:hover{filter:brightness(1.06)} }
+#hud{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;font-size:15px}
+@media(max-width:480px){
+  header .titre{font-size:16px}
+  #hud .pill{padding:6px 8px;font-size:14px}
+  .btn{padding:10px 12px;font-size:15px}
+}
+#hud .pill{background:var(--nuit);border:2px solid var(--or);border-radius:999px;padding:6px 12px;white-space:nowrap}
+main{flex:1;padding:12px;max-width:1060px;width:100%;margin:0 auto}
+.ecran{display:none}
+.ecran.actif{display:block;animation:entree 220ms var(--ease-out)}
+@keyframes entree{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+h1{font-size:26px;margin:8px 0;color:var(--or)}
+h2{font-size:21px;margin:10px 0;color:var(--or)}
+p{margin:8px 0}
+.carte{background:var(--creme);color:var(--nuit);border:4px solid var(--bois);border-radius:16px;padding:16px;
+  box-shadow:0 4px 0 rgba(138,90,43,.55)}
+.carte p{color:var(--nuit)}
+.cadre-portrait{border:6px solid var(--bois);border-radius:14px;overflow:hidden;box-shadow:0 4px 0 rgba(138,90,43,.55);background:var(--creme)}
+.cadre-portrait img{display:block;width:100%;height:auto}
+.heros{min-height:100svh;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;text-align:center}
+.heros .cadre-portrait{max-width:300px;width:72%}
+.grille-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
+.record{font-size:15px;color:var(--or)}
+.record b{color:var(--creme)}
+/* ---- Village ---- */
+#village-scene{position:relative;border:4px solid var(--bois);border-radius:18px;overflow:hidden;
+  background:linear-gradient(180deg,var(--nuit) 0%,var(--nuit) 62%,var(--creme) 62%,var(--creme) 100%);
+  padding:14px 10px 18px;box-shadow:0 4px 0 rgba(138,90,43,.55)}
+#village-scene.allume{background:linear-gradient(180deg,#1E3A5F 0%,#1E3A5F 55%,#FAF3E4 55%,#FAF3E4 100%)}
+.lune{position:absolute;top:12px;right:16px;width:54px;height:54px;border-radius:50%;background:var(--or);
+  box-shadow:0 0 24px 6px rgba(217,168,96,.55)}
+.grille-maisons{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:64px}
+@media(min-width:768px){.grille-maisons{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1100px){.grille-maisons{grid-template-columns:repeat(3,1fr)}}
+.maison{position:relative;min-height:150px;border:3px solid var(--bois);border-radius:14px 14px 10px 10px;
+  background:var(--bois);color:var(--creme);padding:0;overflow:hidden;display:flex;flex-direction:column;
+  transition:transform 140ms var(--ease-out),box-shadow 200ms var(--ease-out)}
+.maison:active{transform:scale(0.97)}
+.maison .toit{height:34px;background:var(--creme);clip-path:polygon(0 100%,50% 0,100% 100%);margin:0 0 2px}
+.maison .corps{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px}
+.maison .nom{font-size:16px;font-weight:bold}
+.maison .etat{font-size:14px;color:var(--or)}
+.maison .fenetres{display:flex;gap:10px;margin-top:4px}
+.maison .fen{width:20px;height:26px;border:2px solid var(--nuit);background:var(--nuit);border-radius:4px}
+.maison.allumee{box-shadow:0 0 26px 4px rgba(217,168,96,.8)}
+.maison.allumee .fen{background:var(--or-fonce);box-shadow:0 0 12px 3px rgba(217,168,96,.9)}
+.maison.allumee .etat{color:var(--or-fonce)}
+.maison.verrouillee{opacity:.75}
+.maison.du-jour{outline:4px solid var(--rouge);outline-offset:2px}
+.maison .badge-jour{position:absolute;top:6px;left:6px;background:var(--rouge);color:var(--creme);
+  font-size:13px;font-weight:bold;border-radius:999px;padding:4px 8px;z-index:2}
+.maison.pere-noel{background:var(--rouge)}
+.maison.pere-noel .toit{background:var(--creme)}
+.maison.pere-noel .nom{color:var(--creme)}
+/* ---- Mission ---- */
+.barre-mission{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.barre-mission .temps{font-size:18px;font-weight:bold;background:var(--nuit);border:2px solid var(--or);
+  border-radius:999px;padding:6px 14px}
+.barre-mission .temps.urgent{border-color:var(--rouge);color:var(--or)}
+.flammes{font-size:18px;letter-spacing:2px}
+.plateau{display:grid;gap:10px;justify-content:center}
+.plateau.grille3{grid-template-columns:repeat(3,minmax(72px,110px))}
+.plateau.rangee{grid-template-columns:repeat(3,minmax(88px,150px))}
+@media(min-width:768px){.plateau.rangee{grid-template-columns:repeat(4,minmax(100px,160px))}}
+.case-mission{min-height:64px;min-width:64px;border:3px solid var(--bois);border-radius:12px;background:var(--creme);
+  color:var(--nuit);font-size:16px;font-weight:bold;display:flex;align-items:center;justify-content:center;text-align:center;
+  transition:transform 140ms var(--ease-out),background-color 140ms ease,opacity 140ms ease}
+.case-mission:active{transform:scale(0.97)}
+.case-mission:disabled{opacity:.55}
+.biscuit{width:44px;height:44px;border-radius:50%;background:var(--or);
+  background-image:radial-gradient(circle at 30% 30%,var(--bois) 4px,transparent 5px),
+  radial-gradient(circle at 65% 60%,var(--bois) 4px,transparent 5px),
+  radial-gradient(circle at 60% 25%,var(--bois) 3px,transparent 4px);
+  border:3px solid var(--bois)}
+.sapin-btn{flex-direction:column;font-size:14px}
+.sapin{width:0;height:0;border-left:26px solid transparent;border-right:26px solid transparent;
+  border-bottom:44px solid var(--nuit);position:relative;margin-bottom:4px}
+.sapin::after{content:"";position:absolute;left:-6px;top:44px;width:12px;height:12px;background:var(--bois)}
+.sapin-btn.soif .sapin{animation:secousse 200ms var(--ease-out) infinite alternate}
+@keyframes secousse{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.sapin-btn.soif{outline:4px solid var(--rouge);outline-offset:1px}
+.cloche{font-size:15px}
+.cloche.allumee{background:var(--or);box-shadow:0 0 18px 4px rgba(217,168,96,.85)}
+.enveloppe{font-size:15px}
+.enveloppe.rouge{background:var(--rouge);color:var(--creme);border-color:var(--rouge)}
+.enveloppe.bleue{background:var(--nuit);color:var(--creme);border-color:var(--nuit)}
+.etoile-btn{font-size:28px;line-height:1}
+.etoile-btn.allumee{background:var(--or);box-shadow:0 0 18px 5px rgba(217,168,96,.9)}
+.carte-memoire{font-size:15px}
+.carte-memoire.trouvee{background:var(--or-fonce);color:var(--creme)}
+.carte-memoire.montree{background:var(--or)}
+.grand-sapin{text-align:center;font-size:15px;margin:8px 0}
+.grand-sapin .sapin-grand{width:0;height:0;border-left:70px solid transparent;border-right:70px solid transparent;
+  border-bottom:130px solid var(--nuit);margin:0 auto;position:relative}
+.grand-sapin .sapin-grand::after{content:"";position:absolute;left:-14px;top:130px;width:28px;height:26px;background:var(--bois)}
+.grand-sapin.allume .sapin-grand{border-bottom-color:var(--or-fonce)}
+.grand-sapin.allume{color:var(--or)}
+.quip{font-style:italic;font-size:16px}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);
+  background:var(--bois);color:var(--creme);border:3px solid var(--or);border-radius:12px;padding:12px 18px;
+  font-size:16px;opacity:0;pointer-events:none;transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out);z-index:50}
+#toast.visible{opacity:1;transform:translateX(-50%) translateY(0)}
+#voile-pause{position:fixed;inset:0;background:rgba(30,58,95,.88);display:none;align-items:center;justify-content:center;z-index:40;padding:16px}
+#voile-pause.visible{display:flex}
+#voile-pause .carte{max-width:420px;width:100%;text-align:center}
+.flocons{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.flocon{position:absolute;top:-12px;width:10px;height:10px;border-radius:50%;background:var(--creme);opacity:.85;
+  animation:tombe linear infinite}
+@keyframes tombe{from{transform:translateY(-12px)}to{transform:translateY(420px)}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+footer{padding:12px;text-align:center;font-size:14px;color:var(--or);background:var(--nuit)}
+footer a{color:var(--or)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .flocon{display:none}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <div>
+    <p class="titre">Le village du père Noël<small>F1 · Les Méga Jeux HP</small></p>
+  </div>
+  <div id="hud" role="status" aria-label="Score et flammes">
+    <span class="pill" id="hud-score">Score : 0</span>
+    <span class="pill" id="hud-flammes" aria-label="Flammes restantes">🔥🔥🔥</span>
+    <button class="btn petit" id="btn-pause" type="button" aria-label="Mettre le jeu en pause">⏸ Pause</button>
+    <a class="btn petit secondaire" id="btn-portail" href="../portail/index.html">← Retour au portail</a>
+  </div>
+</header>
+<main>
+  <!-- ACCUEIL -->
+  <section class="ecran actif" id="ecran-accueil" aria-label="Accueil du village">
+    <div class="heros">
+      <div class="cadre-portrait"><img id="img-gepeto" src="data:image/jpeg;base64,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" alt="Portrait peint de Sir H. Gepeto, le robot d'atelier, avec sa tuque rouge"></div>
+      <h1>Le village du père Noël</h1>
+      <div class="carte" style="max-width:560px">
+        <p><b>Y fait frette, mais on allume le village pareil !</b></p>
+        <p>Le village dort dans le noir. Entre dans les maisons, aide les habitants avec tes doigts, et <b>chaque maison s'allume</b>. Quand les 6 maisons sont allumées, la maison du père Noël s'ouvre — et c'est lui qui t'attend.</p>
+        <p>Tu as <b>3 flammes</b>. Une mission ratée, une flamme s'éteint. Les 3 éteintes, la nuit tombe… mais les maisons déjà allumées restent allumées. Tu reviens, tu continues.</p>
+        <p>Ouvert toute la saison des Fêtes, dès novembre. Et quand le village est allumé : <b>c'est la fin du voyage. Il ne mène nulle part — il est chez toi.</b></p>
+        <p class="record" id="accueil-record">Aucun record encore — à toi de jouer !</p>
+        <p class="record" id="accueil-defi"></p>
+        <p class="record" id="accueil-progres"></p>
+      </div>
+      <div class="grille-actions">
+        <button class="btn rouge" id="btn-jouer" type="button">Allumer le village</button>
+        <a class="btn secondaire" href="../portail/index.html">← Retour au portail</a>
+      </div>
+      <p style="font-size:14px;color:var(--or)">6 maisons · 8 à 20 minutes · un seul score · TU joues, TU allumes</p>
+    </div>
+  </section>
+
+  <!-- VILLAGE -->
+  <section class="ecran" id="ecran-village" aria-label="Le village">
+    <h2>Allume le village</h2>
+    <p id="village-consigne">Touche une maison éteinte pour entrer et aider son habitant. <span id="village-defi"></span></p>
+    <div id="village-scene">
+      <div class="lune" aria-hidden="true"></div>
+      <div class="flocons" aria-hidden="true" id="flocons"></div>
+      <div class="grille-maisons" id="grille-maisons"></div>
+    </div>
+    <div class="grille-actions">
+      <button class="btn" id="btn-recommencer-visite" type="button">Recommencer une visite</button>
+      <a class="btn secondaire" href="../portail/index.html">← Retour au portail</a>
+    </div>
+  </section>
+
+  <!-- MISSION -->
+  <section class="ecran" id="ecran-mission" aria-label="Mission dans une maison">
+    <div class="barre-mission">
+      <button class="btn petit secondaire" id="btn-quitter-maison" type="button">← Sortir de la maison</button>
+      <span class="temps" id="mission-temps">—</span>
+      <span class="flammes" id="mission-flammes" aria-label="Flammes restantes">🔥🔥🔥</span>
+    </div>
+    <div class="carte">
+      <h2 id="mission-titre">Mission</h2>
+      <p id="mission-consigne"></p>
+      <p class="quip" id="mission-quip"></p>
+      <div id="mission-zone" aria-live="polite"></div>
+      <p id="mission-progres" style="font-size:15px"></p>
+    </div>
+  </section>
+
+  <!-- FINALE -->
+  <section class="ecran" id="ecran-finale" aria-label="La maison du père Noël">
+    <div class="heros">
+      <h1>Ho ho ho ! C'est toi !</h1>
+      <div class="carte" style="max-width:560px">
+        <p>Le père Noël t'attendait. Les 6 maisons sont allumées, il ne reste que le grand sapin du village.</p>
+        <p><b>Ta mission : allume ses 12 étoiles, une par une, avant qu'elles ne s'éteignent.</b> Touche chaque étoile qui s'allume. 3 étoiles manquées, et le sapin reste dans le noir — tu recommences, une flamme en moins.</p>
+      </div>
+      <div class="grille-actions">
+        <button class="btn rouge" id="btn-finale" type="button">Allumer le grand sapin</button>
+        <button class="btn secondaire" id="btn-finale-village" type="button">← Retour au village</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BILAN -->
+  <section class="ecran" id="ecran-bilan" aria-label="Bilan de ta visite">
+    <div class="heros">
+      <div class="grand-sapin" id="bilan-sapin" aria-hidden="true"><div class="sapin-grand"></div><p>✦ Le grand sapin ✦</p></div>
+      <h1 id="bilan-titre">Le village est allumé !</h1>
+      <div class="carte" style="max-width:560px;text-align:left">
+        <p id="bilan-score"></p>
+        <p id="bilan-temps"></p>
+        <p id="bilan-maisons"></p>
+        <p id="bilan-record"></p>
+        <p id="bilan-fin"></p>
+      </div>
+      <div class="grille-actions">
+        <button class="btn rouge" id="btn-partager" type="button">Partager — bats mon score !</button>
+        <button class="btn" id="btn-rejouer" type="button">Rejouer</button>
+        <a class="btn secondaire" href="../portail/index.html">← Retour au portail</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUIT TOMBÉE -->
+  <section class="ecran" id="ecran-nuit" aria-label="La nuit est tombée">
+    <div class="heros">
+      <h1>La nuit est tombée…</h1>
+      <div class="carte" style="max-width:560px">
+        <p id="nuit-texte">Tes 3 flammes se sont éteintes. Mais les maisons que tu as allumées restent allumées — elles t'attendent.</p>
+        <p id="nuit-score"></p>
+      </div>
+      <div class="grille-actions">
+        <button class="btn rouge" id="btn-nuit-rejouer" type="button">Revenir rallumer</button>
+        <a class="btn secondaire" href="../portail/index.html">← Retour au portail</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>HP Outils · Le village du père Noël · F1 · La direction humaine te répond sous 3 jours ouvrables.</footer>
+</div>
+
+<div id="voile-pause" role="dialog" aria-label="Pause">
+  <div class="carte">
+    <h2>Pause</h2>
+    <p>Le village t'attend, prends ton temps.</p>
+    <div class="grille-actions">
+      <button class="btn rouge" id="btn-reprendre" type="button">Reprendre</button>
+      <button class="btn" id="btn-pause-village" type="button">Retour au village</button>
+      <a class="btn secondaire" href="../portail/index.html">← Retour au portail</a>
+    </div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+<div class="sr-only" aria-live="polite" id="annonce"></div>
+<script>
+"use strict";
+/* ============================================================
+   F1 — LE VILLAGE DU PÈRE NOËL
+   Verbe : ALLUMER. Le village dort ; tu entres dans 6 maisons,
+   tu réussis une mission au doigt dans chacune, elle s'allume.
+   Les 6 allumées -> le père Noël -> le grand sapin (12 étoiles).
+   C'est la fin : le village ne mène nulle part.
+   Décisions d'HP, 17 nov. 2026 (6/6) : petites missions des
+   habitants ; on entre dans les maisons ; le père Noël y est ;
+   8-20 min ; ouvert toute la saison des Fêtes dès novembre ;
+   c'est la fin, il ne mène nulle part.
+   Un seul score. 3 flammes. Difficulté = une seule variable :
+   le temps des missions raccourcit à chaque maison allumée.
+   ============================================================ */
+var CLE="hp-pont";
+var MAISONS=[
+ {id:"boulangere",nom:"Maison de la Boulangère",hote:"la Boulangère",mission:"biscuits",
+  consigne:"Attrape les biscuits chauds avant qu'ils refroidissent ! Touche chaque biscuit qui sort du four.",
+  cible:8,quip:"« Mes biscuits, faut les attraper chauds, sinon ils filent ! »"},
+ {id:"menuisier",nom:"Maison du Menuisier",hote:"le Menuisier",mission:"ordre",
+  consigne:"Le Menuisier te montre ses outils dans l'ordre. Retiens-le, puis touche-les dans le même ordre.",
+  cible:3,quip:"« Un outil à sa place, pis le village tient debout ! »"},
+ {id:"couturiere",nom:"Maison de la Couturière",hote:"la Couturière",mission:"paires",
+  consigne:"Retrouve les 4 paires de boutons et de fils. Touche deux cartes : si elles vont ensemble, elles restent.",
+  cible:4,quip:"« Deux pareils, ça tient mieux qu'un tout seul ! »"},
+ {id:"facteur",nom:"Maison du Facteur",hote:"le Facteur",mission:"courrier",
+  consigne:"Trie le courrier : touche seulement les lettres ROUGES du père Noël. Les bleues, laisse-les passer !",
+  cible:10,quip:"« Une rouge, c'est pour le pôle Nord. Une bleue, touche pas ! »"},
+ {id:"jardinier",nom:"Maison du Jardinier",hote:"le Jardinier",mission:"sapins",
+  consigne:"Un sapin a soif à la fois : il tremble et il a soif écrit dessus. Touche-le pour l'arroser.",
+  cible:10,quip:"« Y a toujours un sapin qui a soif avant les autres ! »"},
+ {id:"chanteuse",nom:"Maison de la Chanteuse",hote:"la Chanteuse",mission:"melodie",
+  consigne:"Écoute la mélodie des cloches, puis rejoue-la en touchant les cloches dans le même ordre.",
+  cible:3,quip:"« Une cloche après l'autre, pis ça chante tout seul ! »"}
+];
+var QUIPS_ECHEC={
+ biscuits:"Oups ! Le biscuit a pris la poudre d'escampette… et la Boulangère rit aux éclats !",
+ ordre:"Oups ! Le marteau est tombé sur le pied du Menuisier — il rit, mais ça fait mal pareil !",
+ paires:"Oups ! Le fil s'est emmêlé partout — la Couturière te démêle en riant !",
+ courrier:"Oups ! Une lettre bleue est partie au pôle Nord par erreur — le Facteur court après en criant !",
+ sapins:"Oups ! Tu as arrosé le chat au lieu du sapin — il te regarde, tout trempé, pas content !",
+ melodie:"Oups ! La cloche a chanté faux — la Chanteuse rit et recommence du début !",
+ sapin:"Oups ! Une étoile s'est éteinte en riant — le père Noël dit : « On recommence, petit lutin ! »"
+};
+/* --- logique pure (testable en node, sans DOM) --- */
+function delaiMission(base, maisonsAllumees){
+  /* Une seule variable de difficulté : le temps raccourcit de 2 s
+     par maison déjà allumée, plancher 10 s. */
+  return Math.max(10, base - 2*maisonsAllumees);
+}
+function pointsMission(tempsRestant, fautes, defiJour){
+  var pts = 100 + 2*Math.max(0, Math.ceil(tempsRestant)) + (fautes===0 ? 25 : 0);
+  return defiJour ? pts*2 : pts;
+}
+function maisonDuJour(date){
+  /* Déterministe : jour de l'année modulo 6. */
+  var debut = new Date(date.getFullYear(),0,0);
+  var jour = Math.floor((date - debut)/86400000);
+  return MAISONS[jour % MAISONS.length].id;
+}
+function melanger(liste, alea){
+  var a = liste.slice();
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(alea()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function dureeEstimeeMinutes(){ return "8 à 20 minutes"; }
+var F1Logic={delaiMission:delaiMission,pointsMission:pointsMission,maisonDuJour:maisonDuJour,melanger:melanger,MAISONS:MAISONS};
+if(typeof window!=="undefined"){ window.F1Logic=F1Logic; }
+
+/* --- sauvegarde : clé hp-pont, jamais d'effacement --- */
+function chargerSauvegarde(){
+  try{
+    var brut = localStorage.getItem(CLE);
+    var s = brut ? JSON.parse(brut) : {};
+    if(!s.visited) s.visited={}; if(!s.termine) s.termine={};
+    if(!s.maisonsF1) s.maisonsF1=[]; if(!s.record) s.record={};
+    return s;
+  }catch(e){ return {visited:{},termine:{},maisonsF1:[],record:{}}; }
+}
+function sauverSauvegarde(s){
+  try{ localStorage.setItem(CLE, JSON.stringify(s)); }catch(e){}
+}
+function aujourdhuiISO(){
+  var d=new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+var sauv = (typeof localStorage!=="undefined") ? chargerSauvegarde() : {visited:{},termine:{},maisonsF1:[],record:{}};
+var defi = maisonDuJour(new Date());
+var defiFait = false;
+
+/* --- état de partie --- */
+var etat = {
+  ecran:"accueil", score:0, flammes:3, debutVisite:null,
+  mission:null, pause:false, partieTerminee:false
+};
+function maisonsAllumees(){ return sauv.maisonsF1.length; }
+function majHUD(){
+  var hs=document.getElementById("hud-score"); if(hs) hs.textContent="Score : "+etat.score;
+  var hf=document.getElementById("hud-flammes"); if(hf) hf.textContent="🔥".repeat(Math.max(0,etat.flammes))+"·".repeat(Math.max(0,3-etat.flammes));
+  var mf=document.getElementById("mission-flammes"); if(mf) mf.textContent="🔥".repeat(Math.max(0,etat.flammes))+"·".repeat(Math.max(0,3-etat.flammes));
+}
+function toast(msg){
+  var t=document.getElementById("toast"); if(!t) return;
+  t.textContent=msg; t.classList.add("visible");
+  clearTimeout(t._h); t._h=setTimeout(function(){ t.classList.remove("visible"); },2200);
+}
+function annoncer(msg){ var a=document.getElementById("annonce"); if(a) a.textContent=msg; }
+
+/* --- sons WebAudio originaux, créés au premier geste --- */
+var ctxAudio=null;
+function audio(){
+  if(!ctxAudio){
+    try{ ctxAudio=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return null; }
+  }
+  if(ctxAudio && ctxAudio.state==="suspended") ctxAudio.resume();
+  return ctxAudio;
+}
+function note(freq, duree, type, quand){
+  var c=audio(); if(!c) return;
+  var o=c.createOscillator(), g=c.createGain();
+  o.type=type||"sine"; o.frequency.value=freq;
+  var t=c.currentTime+(quand||0);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(0.18,t+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+(duree||0.18));
+  o.connect(g); g.connect(c.destination);
+  o.start(t); o.stop(t+(duree||0.18)+0.05);
+}
+function son(nom){
+  if(!ctxAudio) return;
+  if(nom==="tap") note(660,0.12,"triangle");
+  else if(nom==="bon") { note(523,0.12,"sine"); note(784,0.16,"sine",0.08); }
+  else if(nom==="faux") note(180,0.25,"sawtooth");
+  else if(nom==="allume") { note(523,0.15,"sine"); note(659,0.15,"sine",0.1); note(784,0.22,"sine",0.2); }
+  else if(nom==="cloche") note(880,0.3,"sine");
+}
+function tintementFinal(){
+  /* Le seul moment fort : la fanfare du grand sapin, une fois par partie. */
+  var seq=[523,659,784,1047,784,1047,1319];
+  for(var i=0;i<seq.length;i++) note(seq[i],0.28,"triangle",i*0.16);
+}
+
+/* --- navigation --- */
+function montrer(id){
+  var ecrans=document.querySelectorAll(".ecran");
+  for(var i=0;i<ecrans.length;i++) ecrans[i].classList.remove("actif");
+  var el=document.getElementById(id); if(el) el.classList.add("actif");
+  etat.ecran=id;
+  window.scrollTo(0,0);
+}
+function allerVillage(){
+  arreterMission();
+  rendreVillage();
+  montrer("ecran-village");
+  majHUD();
+}
+function commencerVisite(){
+  audio();
+  etat.score=0; etat.flammes=3; etat.debutVisite=Date.now(); etat.partieTerminee=false;
+  sauv.visited.F1=true; sauverSauvegarde(sauv);
+  allerVillage();
+  annoncer("Bienvenue dans le village. Choisis une maison éteinte.");
+}
+function rendreAccueil(){
+  var rec = sauv.record.F1;
+  var r=document.getElementById("accueil-record");
+  if(r) r.innerHTML = rec ? ("Record à battre : <b>"+rec+" points</b> — c'est toi qui l'as fait !") : "Aucun record encore — à toi de jouer !";
+  var dj=document.getElementById("accueil-defi");
+  var nomJour = null;
+  for(var i=0;i<MAISONS.length;i++) if(MAISONS[i].id===defi) nomJour=MAISONS[i].nom;
+  if(dj) dj.textContent = "Défi du jour : "+nomJour+" — points doublés aujourd'hui !";
+  var pr=document.getElementById("accueil-progres");
+  if(pr) pr.textContent = maisonsAllumees()>0
+    ? ("Maisons déjà allumées : "+maisonsAllumees()+" / 6 — elles restent allumées, tu continues où tu étais.")
+    : "Le village dort encore : 0 maison allumée sur 6.";
+}
+function rendreVillage(){
+  var g=document.getElementById("grille-maisons"); if(!g) return;
+  g.innerHTML="";
+  var scene=document.getElementById("village-scene");
+  if(scene) scene.classList.toggle("allume", maisonsAllumees()===6);
+  var vd=document.getElementById("village-defi");
+  var nomJour=null; for(var k=0;k<MAISONS.length;k++) if(MAISONS[k].id===defi) nomJour=MAISONS[k].nom;
+  if(vd) vd.textContent = "Défi du jour : "+nomJour+" (points doublés). Maisons allumées : "+maisonsAllumees()+" / 6.";
+  MAISONS.forEach(function(m){
+    var allumee = sauv.maisonsF1.indexOf(m.id)>=0;
+    var b=document.createElement("button");
+    b.type="button";
+    b.className="maison"+(allumee?" allumee":"")+(m.id===defi?" du-jour":"");
+    b.setAttribute("aria-label", m.nom+(allumee?" — allumée, bravo !":(m.id===defi?" — défi du jour, points doublés":" — éteinte, entre pour aider")));
+    b.innerHTML='<span class="toit" aria-hidden="true"></span><span class="corps"><span class="nom">'+m.nom+'</span>'+
+      '<span class="fenetres" aria-hidden="true"><span class="fen"></span><span class="fen"></span></span>'+
+      '<span class="etat">'+(allumee?"✦ Allumée ✦":(m.id===defi?"Défi du jour · entre !":"Éteinte · entre !"))+'</span></span>'+
+      (m.id===defi?'<span class="badge-jour">Défi du jour</span>':"");
+    b.addEventListener("click", function(){ audio(); entrerMaison(m.id); });
+    g.appendChild(b);
+  });
+  /* Maison du père Noël : verrouillée tant que les 6 ne sont pas allumées. */
+  var pn=document.createElement("button");
+  pn.type="button";
+  var ouvert = maisonsAllumees()===6;
+  pn.className="maison pere-noel"+(ouvert?" allumee":" verrouillee");
+  pn.setAttribute("aria-label", ouvert?"Maison du père Noël — il t'attend !":"Maison du père Noël — verrouillée, allume d'abord les 6 maisons");
+  pn.innerHTML='<span class="toit" aria-hidden="true"></span><span class="corps"><span class="nom">Maison du père Noël</span>'+
+    '<span class="fenetres" aria-hidden="true"><span class="fen"></span><span class="fen"></span></span>'+
+    '<span class="etat">'+(ouvert?"Ho ho ho ! Il t'attend !":"Verrouillée · "+maisonsAllumees()+" / 6 maisons")+'</span></span>';
+  pn.addEventListener("click", function(){
+    audio();
+    if(ouvert){ montrer("ecran-finale"); }
+    else { toast("La maison du père Noël est verrouillée. Allume d'abord les 6 maisons !"); son("faux"); }
+  });
+  g.appendChild(pn);
+  /* Flocons décoratifs (CSS seulement). */
+  var fl=document.getElementById("flocons");
+  if(fl && fl.children.length===0){
+    for(var f=0;f<10;f++){
+      var s=document.createElement("span"); s.className="flocon";
+      s.style.left=(5+f*9)+"%"; s.style.animationDuration=(6+ (f%4))+"s"; s.style.animationDelay=(f*0.7)+"s";
+      fl.appendChild(s);
+    }
+  }
+}
+
+/* --- moteur de mission --- */
+var timerMission=null, minuteurMission=null;
+function arreterMission(){
+  if(timerMission){ clearInterval(timerMission); timerMission=null; }
+  if(minuteurMission){ clearTimeout(minuteurMission); minuteurMission=null; }
+  etat.mission=null;
+}
+function demarrerChrono(secondes, onFin){
+  var t=document.getElementById("mission-temps");
+  var restante=secondes;
+  function afficher(){
+    if(t){ t.textContent="⏱ "+Math.ceil(restante)+" s"; t.classList.toggle("urgent", restante<=5); }
+    var p=document.getElementById("mission-progres");
+  }
+  afficher();
+  timerMission=setInterval(function(){
+    if(etat.pause) return;
+    restante-=0.1;
+    if(restante<=0){ restante=0; afficher(); arreterMission(); onFin(); }
+    else afficher();
+  },100);
+  return function(){ return restante; };
+}
+function entrerMaison(id){
+  var m=null;
+  for(var i=0;i<MAISONS.length;i++) if(MAISONS[i].id===id) m=MAISONS[i];
+  if(!m) return;
+  if(sauv.maisonsF1.indexOf(id)>=0){ toast("Cette maison est déjà allumée — bravo !"); return; }
+  arreterMission();
+  etat.mission={maison:m, fautes:0, reussis:0, enCours:true};
+  document.getElementById("mission-titre").textContent=m.nom;
+  document.getElementById("mission-consigne").textContent=m.consigne;
+  document.getElementById("mission-quip").textContent=m.quip;
+  document.getElementById("mission-progres").textContent="";
+  montrer("ecran-mission");
+  majHUD();
+  lancerMission(m);
+}
+function missionReussie(m, tempsRestant){
+  if(!etat.mission || !etat.mission.enCours) return;
+  etat.mission.enCours=false;
+  arreterMission();
+  var estDefi = (m.id===defi && !(sauv.defiF1 && sauv.defiF1.date===aujourdhuiISO() && sauv.defiF1.fait));
+  var f = (window._dernieresFautes||0);
+  var pts = pointsMission(tempsRestant||0, f, estDefi);
+  etat.score += pts;
+  if(sauv.maisonsF1.indexOf(m.id)<0) sauv.maisonsF1.push(m.id);
+  if(estDefi) sauv.defiF1={date:aujourdhuiISO(), fait:true};
+  sauverSauvegarde(sauv);
+  son("allume");
+  toast("✦ "+m.nom+" allumée ! +"+pts+" points ✦");
+  annoncer(m.nom+" allumée. "+pts+" points.");
+  if(maisonsAllumees()===6){
+    setTimeout(function(){ montrer("ecran-finale"); }, 900);
+  } else {
+    setTimeout(allerVillage, 900);
+  }
+  majHUD();
+}
+function missionRatee(m){
+  if(etat.mission && !etat.mission.enCours) return;
+  if(etat.mission) etat.mission.enCours=false;
+  arreterMission();
+  etat.flammes--;
+  son("faux");
+  majHUD();
+  var q = QUIPS_ECHEC[m.mission] || QUIPS_ECHEC[m.id] || "Oups ! On recommence en riant !";
+  document.getElementById("mission-titre").textContent="Oups !";
+  document.getElementById("mission-consigne").textContent=q;
+  document.getElementById("mission-quip").textContent="Il te reste "+Math.max(0,etat.flammes)+" flamme(s). La maison reste éteinte — tu peux réessayer.";
+  document.getElementById("mission-zone").innerHTML="";
+  document.getElementById("mission-progres").textContent="";
+  document.getElementById("mission-temps").textContent="—";
+  annoncer("Mission ratée. "+q);
+  if(etat.flammes<=0){
+    setTimeout(nuitTombee, 1800);
+  } else {
+    var z=document.getElementById("mission-zone");
+    var b=document.createElement("button"); b.type="button"; b.className="btn rouge";
+    if(m.id==="sapin"){
+      b.textContent="Réessayer le grand sapin";
+      b.addEventListener("click", function(){ montrer("ecran-mission"); lancerFinale(); });
+    } else {
+      b.textContent="Réessayer la maison";
+      b.addEventListener("click", function(){ entrerMaison(m.id); });
+    }
+    var b2=document.createElement("button"); b2.type="button"; b2.className="btn secondaire"; b2.textContent="Retour au village";
+    b2.addEventListener("click", allerVillage);
+    var wrap=document.createElement("div"); wrap.className="grille-actions";
+    wrap.appendChild(b); wrap.appendChild(b2); z.appendChild(wrap);
+  }
+}
+function nuitTombee(){
+  etat.partieTerminee=true;
+  document.getElementById("nuit-score").textContent="Ton score de cette visite ("+etat.score+" points) s'éteint avec les flammes — mais les maisons allumées ("+maisonsAllumees()+" / 6) restent allumées.";
+  montrer("ecran-nuit");
+}
+function faute(m){
+  etat.mission.fautes++;
+  window._dernieresFautes=etat.mission.fautes;
+  son("faux");
+  if(etat.mission.fautes>=3){ missionRatee(m); return true; }
+  toast("Oups ! Faute "+etat.mission.fautes+" / 3");
+  return false;
+}
+function progres(txt){ var p=document.getElementById("mission-progres"); if(p) p.textContent=txt; }
+
+/* --- les 6 missions --- */
+function lancerMission(m){
+  window._dernieresFautes=0;
+  var zone=document.getElementById("mission-zone");
+  zone.innerHTML="";
+  var base = m.mission==="melodie" ? 60 : (m.mission==="paires" ? 45 : (m.mission==="ordre" ? 60 : 30));
+  var duree = delaiMission(base, maisonsAllumees());
+  var lireTemps = demarrerChrono(duree, function(){ missionRatee(m); });
+  if(m.mission==="biscuits") missionBiscuits(m, zone, lireTemps);
+  else if(m.mission==="ordre") missionOrdre(m, zone, lireTemps);
+  else if(m.mission==="paires") missionPaires(m, zone, lireTemps);
+  else if(m.mission==="courrier") missionCourrier(m, zone, lireTemps);
+  else if(m.mission==="sapins") missionSapins(m, zone, lireTemps);
+  else if(m.mission==="melodie") missionMelodie(m, zone, lireTemps);
+}
+/* 1. Biscuits : attrape 8 biscuits qui sortent du four. */
+function missionBiscuits(m, zone, lireTemps){
+  var attrapes=0;
+  var grille=document.createElement("div"); grille.className="plateau grille3"; grille.id="plateau-biscuits";
+  var cases=[];
+  for(var i=0;i<9;i++){
+    var c=document.createElement("button"); c.type="button"; c.className="case-mission";
+    c.setAttribute("aria-label","Case "+(i+1));
+    (function(cell){
+      cell.addEventListener("click", function(){
+        if(!etat.mission||!etat.mission.enCours) return;
+        if(cell.querySelector(".biscuit")){
+          cell.innerHTML=""; attrapes++; son("bon");
+          progres("Biscuits attrapés : "+attrapes+" / "+m.cible);
+          if(attrapes>=m.cible) missionReussie(m, lireTemps());
+        } else { if(faute(m)) return; }
+      });
+    })(c);
+    cases.push(c); grille.appendChild(c);
+  }
+  zone.appendChild(grille);
+  progres("Biscuits attrapés : 0 / "+m.cible);
+  function pop(){
+    if(!etat.mission||!etat.mission.enCours) return;
+    var vides=cases.filter(function(c){ return !c.querySelector(".biscuit"); });
+    if(!vides.length) return;
+    var cell=vides[Math.floor(Math.random()*vides.length)];
+    var b=document.createElement("span"); b.className="biscuit"; b.setAttribute("aria-label","Biscuit chaud !");
+    cell.appendChild(b);
+    setTimeout(function(){ if(b.parentNode) b.parentNode.removeChild(b); }, 1300);
+    minuteurMission=setTimeout(pop, Math.max(500, 950-60*maisonsAllumees()));
+  }
+  pop();
+}
+/* 2. Ordre : retiens l'ordre des outils, puis touche-les dans l'ordre. */
+function missionOrdre(m, zone, lireTemps){
+  var outils=["Marteau","Scie","Clou","Rabot","Tournevis","Pince"];
+  var manches=0, sequence=[], etape=0;
+  var titre=document.createElement("p"); titre.id="ordre-phase"; titre.textContent="Regarde bien l'ordre…";
+  zone.appendChild(titre);
+  var grille=document.createElement("div"); grille.className="plateau rangee"; grille.id="plateau-outils";
+  zone.appendChild(grille);
+  function manche(){
+    manches++;
+    var n=3+manches; /* 4, puis 5, puis 6 outils */
+    sequence=melanger(outils, Math.random).slice(0,n);
+    etape=0;
+    titre.textContent="Manche "+manches+" / 3 — retiens cet ordre : "+sequence.join(" → ");
+    grille.innerHTML="";
+    sequence.forEach(function(nom){
+      var c=document.createElement("button"); c.type="button"; c.className="case-mission"; c.textContent=nom; c.disabled=true;
+      grille.appendChild(c);
+    });
+    progres("Manche "+manches+" / 3");
+    setTimeout(function(){
+      if(!etat.mission||!etat.mission.enCours) return;
+      titre.textContent="À toi ! Touche les outils dans le même ordre.";
+      var mel=melanger(sequence, Math.random);
+      grille.innerHTML="";
+      mel.forEach(function(nom){
+        var c=document.createElement("button"); c.type="button"; c.className="case-mission"; c.textContent=nom;
+        c.setAttribute("data-outil", nom);
+        c.addEventListener("click", function(){
+          if(!etat.mission||!etat.mission.enCours) return;
+          if(nom===sequence[etape]){
+            c.disabled=true; c.style.background="var(--or)"; etape++; son("bon");
+            if(etape>=sequence.length){
+              if(manches>=3){ missionReussie(m, lireTemps()); }
+              else setTimeout(manche, 500);
+            }
+          } else { if(faute(m)) return; }
+        });
+        grille.appendChild(c);
+      });
+    }, 2600);
+  }
+  manche();
+}
+/* 3. Paires : 4 paires à retrouver. */
+function missionPaires(m, zone, lireTemps){
+  var mots=["Fil rouge","Aiguille","Bouton","Ruban"];
+  var cartes=melanger(mots.concat(mots), Math.random);
+  var ouvertes=[], trouvees=0, bloque=false;
+  var grille=document.createElement("div"); grille.className="plateau rangee"; grille.id="plateau-paires";
+  cartes.forEach(function(mot){
+    var c=document.createElement("button"); c.type="button"; c.className="case-mission carte-memoire";
+    c.textContent="?"; c.setAttribute("data-mot", mot);
+    c.setAttribute("aria-label","Carte cachée");
+    c.addEventListener("click", function(){
+      if(!etat.mission||!etat.mission.enCours||bloque||c.classList.contains("trouvee")||ouvertes.indexOf(c)>=0) return;
+      c.textContent=mot; c.classList.add("montree"); son("tap");
+      ouvertes.push(c);
+      if(ouvertes.length===2){
+        bloque=true;
+        var a=ouvertes[0], b=ouvertes[1];
+        if(a.getAttribute("data-mot")===b.getAttribute("data-mot")){
+          setTimeout(function(){
+            a.classList.add("trouvee"); b.classList.add("trouvee");
+            a.disabled=true; b.disabled=true; ouvertes=[]; bloque=false;
+            trouvees++; son("bon");
+            progres("Paires trouvées : "+trouvees+" / "+m.cible);
+            if(trouvees>=m.cible) missionReussie(m, lireTemps());
+          }, 350);
+        } else {
+          setTimeout(function(){
+            a.textContent="?"; b.textContent="?";
+            a.classList.remove("montree"); b.classList.remove("montree");
+            ouvertes=[]; bloque=false; son("faux");
+          }, 700);
+        }
+      }
+    });
+    grille.appendChild(c);
+  });
+  zone.appendChild(grille);
+  progres("Paires trouvées : 0 / "+m.cible);
+}
+/* 4. Courrier : touche seulement les lettres rouges. */
+function missionCourrier(m, zone, lireTemps){
+  var rouges=0;
+  var grille=document.createElement("div"); grille.className="plateau rangee"; grille.id="plateau-courrier";
+  zone.appendChild(grille);
+  progres("Lettres rouges triées : 0 / "+m.cible);
+  function lettre(){
+    if(!etat.mission||!etat.mission.enCours) return;
+    grille.innerHTML="";
+    var estRouge = Math.random()<0.55;
+    var c=document.createElement("button"); c.type="button";
+    c.className="case-mission enveloppe "+(estRouge?"rouge":"bleue");
+    c.textContent=estRouge?"✉ Lettre rouge":"✉ Lettre bleue";
+    c.setAttribute("aria-label", estRouge?"Lettre rouge du père Noël":"Lettre bleue ordinaire");
+    var expiree=false;
+    var delai=setTimeout(function(){ expiree=true; lettre(); }, 1400);
+    c.addEventListener("click", function(){
+      if(!etat.mission||!etat.mission.enCours||expiree) return;
+      clearTimeout(delai);
+      if(estRouge){
+        rouges++; son("bon");
+        progres("Lettres rouges triées : "+rouges+" / "+m.cible);
+        if(rouges>=m.cible){ missionReussie(m, lireTemps()); return; }
+      } else { if(faute(m)) return; }
+      lettre();
+    });
+    grille.appendChild(c);
+  }
+  lettre();
+}
+/* 5. Sapins : arrose le sapin qui a soif. */
+function missionSapins(m, zone, lireTemps){
+  var arroses=0, soif=-1, delaiRound=null;
+  var grille=document.createElement("div"); grille.className="plateau rangee"; grille.id="plateau-sapins";
+  var boutons=[];
+  for(var i=0;i<6;i++){
+    (function(idx){
+      var c=document.createElement("button"); c.type="button"; c.className="case-mission sapin-btn";
+      c.innerHTML='<span class="sapin" aria-hidden="true"></span><span>Sapin '+(idx+1)+'</span>';
+      c.setAttribute("aria-label","Sapin "+(idx+1));
+      c.addEventListener("click", function(){
+        if(!etat.mission||!etat.mission.enCours) return;
+        if(idx===soif){
+          clearTimeout(delaiRound);
+          arroses++; son("bon");
+          progres("Sapins arrosés : "+arroses+" / "+m.cible);
+          if(arroses>=m.cible){ missionReussie(m, lireTemps()); return; }
+          tour();
+        } else { if(faute(m)) return; }
+      });
+      boutons.push(c); grille.appendChild(c);
+    })(i);
+  }
+  zone.appendChild(grille);
+  progres("Sapins arrosés : 0 / "+m.cible);
+  function tour(){
+    if(!etat.mission||!etat.mission.enCours) return;
+    boutons.forEach(function(b){ b.classList.remove("soif"); });
+    soif=Math.floor(Math.random()*6);
+    var b=boutons[soif];
+    b.classList.add("soif");
+    b.querySelector("span:last-child").textContent="Sapin "+(soif+1)+" — SOIF !";
+    annoncer("Le sapin "+(soif+1)+" a soif !");
+    delaiRound=setTimeout(function(){
+      if(!etat.mission||!etat.mission.enCours) return;
+      b.querySelector("span:last-child").textContent="Sapin "+(soif+1);
+      tour();
+    }, Math.max(1200, 2200-200*maisonsAllumees()));
+  }
+  tour();
+}
+/* 6. Mélodie : écoute, puis rejoue les cloches. */
+function missionMelodie(m, zone, lireTemps){
+  var notes=[
+    {nom:"Do", freq:523, coul:"var(--or)"},
+    {nom:"Ré", freq:587, coul:"var(--or-fonce)"},
+    {nom:"Mi", freq:659, coul:"var(--rouge)"},
+    {nom:"Fa", freq:698, coul:"var(--nuit)"}
+  ];
+  var manches=0, sequence=[], etape=0, enEcoute=false;
+  var titre=document.createElement("p"); titre.id="melodie-phase"; titre.textContent="Écoute bien…";
+  zone.appendChild(titre);
+  var grille=document.createElement("div"); grille.className="plateau rangee"; grille.id="plateau-cloches";
+  zone.appendChild(grille);
+  var boutons=notes.map(function(n){
+    var c=document.createElement("button"); c.type="button"; c.className="case-mission cloche";
+    c.textContent="🔔 "+n.nom; c.setAttribute("data-note", n.nom);
+    c.addEventListener("click", function(){
+      if(!etat.mission||!etat.mission.enCours||enEcoute) return;
+      jouerNote(n, c);
+      if(n.nom===sequence[etape]){
+        etape++;
+        if(etape>=sequence.length){
+          if(manches>=3){ missionReussie(m, lireTemps()); }
+          else setTimeout(manche, 600);
+        }
+      } else { if(faute(m)) return; }
+    });
+    grille.appendChild(c);
+    return c;
+  });
+  function jouerNote(n, el){
+    note(n.freq, 0.3, "sine"); son("cloche");
+    if(el){ el.classList.add("allumee"); setTimeout(function(){ el.classList.remove("allumee"); }, 600); }
+  }
+  function manche(){
+    manches++;
+    var n=2+manches; /* 3, puis 4, puis 5 notes */
+    sequence=[];
+    for(var i=0;i<n;i++) sequence.push(notes[Math.floor(Math.random()*notes.length)].nom);
+    etape=0; enEcoute=true;
+    titre.textContent="Manche "+manches+" / 3 — écoute la mélodie…";
+    progres("Manche "+manches+" / 3");
+    sequence.forEach(function(nom, idx){
+      setTimeout(function(){
+        if(!etat.mission||!etat.mission.enCours) return;
+        var k=-1; for(var j=0;j<notes.length;j++) if(notes[j].nom===nom) k=j;
+        if(k>=0) jouerNote(notes[k], boutons[k]);
+        if(idx===sequence.length-1){
+          setTimeout(function(){
+            if(!etat.mission||!etat.mission.enCours) return;
+            enEcoute=false;
+            titre.textContent="À toi ! Rejoue la mélodie.";
+            annoncer("À toi de rejouer la mélodie.");
+          }, 450);
+        }
+      }, 650*(idx+1));
+    });
+  }
+  manche();
+}
+
+/* --- finale : le grand sapin, 12 étoiles --- */
+var timerFinale=null;
+function lancerFinale(){
+  var m={id:"sapin", mission:"sapin"};
+  etat.mission={maison:m, fautes:0, reussis:0, enCours:true};
+  window._dernieresFautes=0;
+  var zone=document.getElementById("mission-zone");
+  zone.innerHTML="";
+  document.getElementById("mission-titre").textContent="Le grand sapin";
+  document.getElementById("mission-consigne").textContent="Touche chaque étoile qui s'allume, avant qu'elle ne s'éteigne. 12 étoiles à allumer !";
+  document.getElementById("mission-quip").textContent="« Ho ho ho ! Doucement, petit lutin, elles sont timides, mes étoiles ! » — le père Noël";
+  var duree=delaiMission(60, maisonsAllumees());
+  var lireTemps=demarrerChrono(duree, function(){ missionRatee(m); });
+  var sapin=document.createElement("div"); sapin.className="grand-sapin"; sapin.id="grand-sapin";
+  sapin.innerHTML='<div class="sapin-grand"></div><p>Le grand sapin attend ses étoiles…</p>';
+  zone.appendChild(sapin);
+  var grille=document.createElement("div"); grille.className="plateau grille3"; grille.id="plateau-etoiles";
+  var etoiles=[];
+  for(var i=0;i<12;i++){
+    var c=document.createElement("button"); c.type="button"; c.className="case-mission etoile-btn";
+    c.textContent="☆"; c.setAttribute("aria-label","Étoile "+(i+1));
+    etoiles.push(c); grille.appendChild(c);
+  }
+  zone.appendChild(grille);
+  progres("Étoiles allumées : 0 / 12");
+  var allumees=0, courante=-1, delaiEtoile=null;
+  function tour(){
+    if(!etat.mission||!etat.mission.enCours) return;
+    var restantes=etoiles.map(function(e,i){ return e.textContent==="☆"?i:-1; }).filter(function(i){ return i>=0; });
+    if(!restantes.length) return;
+    courante=restantes[Math.floor(Math.random()*restantes.length)];
+    var b=etoiles[courante];
+    b.textContent="★"; b.classList.add("allumee");
+    son("cloche");
+    delaiEtoile=setTimeout(function(){
+      if(!etat.mission||!etat.mission.enCours) return;
+      b.textContent="☆"; b.classList.remove("allumee");
+      etat.mission.fautes++; window._dernieresFautes=etat.mission.fautes;
+      son("faux");
+      if(etat.mission.fautes>=3){ missionRatee(m); return; }
+      toast("Étoile manquée ! Faute "+etat.mission.fautes+" / 3");
+      tour();
+    }, 1500);
+  }
+  etoiles.forEach(function(b, idx){
+    b.addEventListener("click", function(){
+      if(!etat.mission||!etat.mission.enCours) return;
+      if(idx===courante && b.textContent==="★"){
+        clearTimeout(delaiEtoile);
+        b.textContent="★"; b.classList.remove("allumee"); b.disabled=true; b.style.background="var(--or)";
+        allumees++; son("bon");
+        progres("Étoiles allumées : "+allumees+" / 12");
+        if(allumees>=12){
+          etat.mission.enCours=false;
+          arreterMission();
+          villageAllume(lireTemps());
+        } else tour();
+      } else { if(faute(m)) return; }
+    });
+  });
+  tour();
+}
+function villageAllume(tempsRestant){
+  /* LE moment fort : tout le village s'allume d'un coup. */
+  var f=window._dernieresFautes||0;
+  var pts=pointsMission(tempsRestant, f, false)+150; /* +150 : le grand sapin, compté dans le score */
+  etat.score+=pts;
+  sauv.termine.F1=true;
+  var precedent=sauv.record.F1||0;
+  var nouveauRecord = etat.score>precedent;
+  if(nouveauRecord) sauv.record.F1=etat.score;
+  sauverSauvegarde(sauv);
+  tintementFinal();
+  var scene=document.getElementById("village-scene");
+  document.body.classList.add("village-allume");
+  var dureeSec = etat.debutVisite ? Math.round((Date.now()-etat.debutVisite)/1000) : 0;
+  var minutes=Math.floor(dureeSec/60), secondes=dureeSec%60;
+  document.getElementById("bilan-titre").textContent="✦ Le village est allumé ! ✦";
+  document.getElementById("bilan-score").innerHTML="Ton score : <b>"+etat.score+" points</b> (dont +"+pts+" pour le grand sapin).";
+  document.getElementById("bilan-temps").textContent="Ta visite a duré "+minutes+" min "+secondes+" s (le village se joue en 8 à 20 minutes).";
+  document.getElementById("bilan-maisons").textContent="Maisons allumées : 6 / 6 — et le grand sapin brille pour tout le village.";
+  document.getElementById("bilan-record").textContent=nouveauRecord
+    ? "🎉 Nouveau record ! Ton meilleur score est maintenant "+etat.score+" points."
+    : "Record à battre : "+(sauv.record.F1||0)+" points. Ton score : "+etat.score+" points.";
+  document.getElementById("bilan-fin").textContent="C'est la fin du voyage. Le village est allumé, il ne mène nulle part — il est chez toi pour les Fêtes. Merci d'avoir joué, petit lutin !";
+  var bs=document.getElementById("bilan-sapin"); if(bs) bs.classList.add("allume");
+  majHUD();
+  montrer("ecran-bilan");
+  annoncer("Le village est allumé ! Bravo !");
+}
+
+/* --- partage --- */
+function textePartage(){
+  return "J'ai allumé tout le village du père Noël avec "+etat.score+" points ! Bats mon score, si t'es game ! — Le village du père Noël, HP Outils";
+}
+function partager(){
+  var texte=textePartage();
+  if(navigator.share){
+    navigator.share({title:"Le village du père Noël", text:texte}).catch(function(){});
+  } else if(navigator.clipboard){
+    navigator.clipboard.writeText(texte).then(function(){ toast("Ton défi est copié — colle-le où tu veux !"); });
+  } else {
+    toast(texte);
+  }
+}
+
+/* --- pause --- */
+function mettrePause(on){
+  etat.pause=on;
+  var v=document.getElementById("voile-pause");
+  if(v) v.classList.toggle("visible", on);
+}
+document.addEventListener("visibilitychange", function(){
+  if(document.hidden && (etat.ecran==="ecran-mission") && etat.mission && etat.mission.enCours) mettrePause(true);
+});
+document.addEventListener("pointerdown", function(){ audio(); }, {once:true});
+
+/* --- branchements --- */
+document.getElementById("btn-jouer").addEventListener("click", commencerVisite);
+document.getElementById("btn-recommencer-visite").addEventListener("click", function(){
+  audio(); commencerVisite();
+});
+document.getElementById("btn-quitter-maison").addEventListener("click", function(){
+  /* Sortir sans faute : la mission s'arrête, la maison reste éteinte, aucune flamme perdue. */
+  arreterMission(); allerVillage();
+});
+document.getElementById("btn-pause").addEventListener("click", function(){ mettrePause(true); });
+document.getElementById("btn-reprendre").addEventListener("click", function(){ mettrePause(false); });
+document.getElementById("btn-pause-village").addEventListener("click", function(){
+  mettrePause(false); arreterMission(); allerVillage();
+});
+document.getElementById("btn-finale").addEventListener("click", function(){
+  audio(); montrer("ecran-mission"); lancerFinale();
+});
+document.getElementById("btn-finale-village").addEventListener("click", allerVillage);
+document.getElementById("btn-partager").addEventListener("click", partager);
+document.getElementById("btn-rejouer").addEventListener("click", commencerVisite);
+document.getElementById("btn-nuit-rejouer").addEventListener("click", commencerVisite);
+
+/* --- init --- */
+rendreAccueil();
+majHUD();
+if(typeof window!=="undefined"){
+  window.__F1__={etat:etat, sauv:sauv, MAISONS:MAISONS, maisonDuJour:maisonDuJour,
+    delaiMission:delaiMission, pointsMission:pointsMission,
+    commencerVisite:commencerVisite, entrerMaison:entrerMaison, allerVillage:allerVillage,
+    lancerFinale:lancerFinale, partager:partager, textePartage:textePartage};
+}
+</script>
+</body>
+</html>

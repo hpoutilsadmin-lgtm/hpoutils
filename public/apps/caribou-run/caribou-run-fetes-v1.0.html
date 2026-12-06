@@ -6,14 +6,25 @@
      loups = obstacles, cadeaux = à ramasser (+points), déneigeuse reste avec
      lumières de Noël, meilleur score séparé (caribouRunFetesBest), nouveaux sons
      WebAudio, boutique / skins / fantôme repris tels quels. 100 % original :
-     canvas + WebAudio synthétisé, aucun asset externe ajouté. -->
+     canvas + WebAudio synthétisé, aucun asset externe ajouté.
+     FINITION 3 déc. 2026 (go HP) — copie de travail, l'original v1.0 (SHA 8c389064…)
+     est gardé intact dans source-originale-v1.0.html. Ajouts : sauvegarde hp-pont
+     (visited.B6 / termine.B6, fusion seulement), bouton natif « Retour au portail »
+     (en-tête + écran de fin, → ../portail/index.html), vrai bouton Pause (HUD +
+     touches P / Échap + pause auto onglet caché déjà là), record de points persisté
+     (caribouRunFetesBestPts), bouton Partager « bats mon score » (navigator.share +
+     repli presse-papiers), assets en chemins relatifs (assets/), estampille rouge
+     alignée sur la palette HP (#C0392B), :active des boutons d'icône à 0.97.
+     Beacon Cloudflare hérité CONSERVÉ tel quel (voir FICHE.md — hors-ligne strict
+     entaché, décision HP/site pour le retirer). Rien d'autre ne change : mécanique,
+     Défi et Moment (Étincelle, loup) préservés. -->
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Caribou Run — Édition des Fêtes : un endless runner québécois habillé de Noël. Saute les bancs de neige, évite les loups et ramasse les cadeaux."> />
+<meta name="description" content="Caribou Run — Édition des Fêtes : un endless runner québécois habillé de Noël. Saute les bancs de neige, évite les loups, ramasse les cadeaux et échappe à la déneigeuse illuminée!" />
 <link rel="icon" href="data:," />
-<title>Caribou Run — Édition des Fêtes</title>
+<title>Caribou Run — Édition des Fêtes v1.0</title>
 <!-- Polices systeme seulement : aucun chargement Google Fonts (lot nuit 1C, en attente de go). -->
 <style>
 :root{
@@ -80,15 +91,15 @@ body{
 }
 .score-box .dist{font-family:ui-rounded, 'Trebuchet MS', 'Segoe UI', Verdana, system-ui, sans-serif;font-weight:800;font-size:30px;line-height:1.05;font-variant-numeric:tabular-nums}
 .score-box .points{font-family:ui-rounded, 'Trebuchet MS', 'Segoe UI', Verdana, system-ui, sans-serif;font-weight:800;font-size:17px;line-height:1.15;color:#ffd76e;font-variant-numeric:tabular-nums;letter-spacing:.02em}
-.score-box .best{font-size:12px;font-weight:700;letter-spacing:.06em;opacity:.85;font-variant-numeric:tabular-nums}
+.score-box .best{font-size:12.5px;font-weight:700;letter-spacing:.06em;opacity:.85;font-variant-numeric:tabular-nums}
 .hud-left{display:flex;gap:8px;pointer-events:auto}
 .icon-btn{
-  width:48px;height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.2);
+  width:48px;height:48px;transition:transform .12s ease-out;border-radius:12px;border:1px solid rgba(255,255,255,.2);
   background:var(--hud-bg);backdrop-filter:blur(6px);color:#fff;cursor:pointer;
   display:flex;align-items:center;justify-content:center;padding:0;
 }
 .icon-btn svg{width:22px;height:22px}
-.icon-btn:active{transform:scale(.93)}
+.icon-btn:active{transform:scale(.97)}
 .toast{
   position:absolute;top:74px;left:50%;transform:translate(-50%,-12px);
   background:rgba(10,20,40,.72);backdrop-filter:blur(6px);color:#fff;
@@ -107,7 +118,7 @@ body{
   display:flex;align-items:center;justify-content:center;
   padding:16px;
   background:rgba(6,12,24,.42);backdrop-filter:blur(3px);
-  transition:opacity .3s ease;
+  transition:opacity .25s ease-out;
 }
 .overlay.hidden{opacity:0;pointer-events:none}
 .card{
@@ -122,7 +133,12 @@ body{
   color:var(--ink);
 }
 .game-title .run{color:var(--accent)}
-.estampille-fetes{display:inline-block;margin:8px 0 10px;padding:6px 16px;border:3px solid #D90429;border-radius:8px;color:#D90429;background:#FFF7F0;font-weight:800;font-size:18px;letter-spacing:.06em;text-transform:uppercase;transform:rotate(-3deg);box-shadow:0 2px 0 rgba(217,4,41,.25)}
+.estampille-fetes{display:inline-block;margin:8px 0 10px;padding:6px 16px;border:3px solid #C0392B;border-radius:8px;color:#C0392B;background:#FFF7F0;font-weight:800;font-size:18px;letter-spacing:.06em;text-transform:uppercase;transform:rotate(-3deg);box-shadow:0 2px 0 rgba(192,57,43,.25)}
+.btn-portail{margin-left:auto;display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border-radius:14px;background:#8A5A2B;color:#FAF3E4;font-weight:800;font-size:15px;text-decoration:none;border:2px solid #D9A860;box-shadow:0 3px 0 rgba(0,0,0,.25);transition:transform .12s ease-out,filter .12s ease;white-space:nowrap}
+@media (hover:hover) and (pointer:fine){.btn-portail:hover{filter:brightness(1.08)}}
+.btn-portail:active{transform:scale(.97)}
+#portalBtn2{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.over-pts.record{background:linear-gradient(180deg,#ffd76e,#f5a623);color:#4a2c00;border:none}
 .tagline{margin:0 0 18px;font-weight:700;color:var(--ink-soft);font-size:16px}
 .controls-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
 .ctrl{
@@ -155,7 +171,7 @@ body{
 /* ---- Édition des Fêtes : bandeau d'annonce des nouveautés ---- */
 .fetes-strip{background:linear-gradient(180deg,#1f5c46,#143d2e);color:#fff;border:1px solid rgba(255,215,110,.55);border-radius:14px;padding:12px 16px;font-size:15px;line-height:1.5;margin:0 0 14px}
 .fetes-strip b{color:#ffd76e;letter-spacing:.04em}
-.fineprint{margin:14px 0 0;font-size:12px;color:var(--ink-soft);font-weight:600}
+.fineprint{margin:14px 0 0;font-size:12.5px;color:var(--ink-soft);font-weight:600}
 .over-score{font-family:ui-rounded, 'Trebuchet MS', 'Segoe UI', Verdana, system-ui, sans-serif;font-weight:800;font-size:56px;line-height:1;margin:2px 0 0}
 .over-unit{font-size:22px;color:var(--ink-soft);font-weight:700}
 .over-best{
@@ -201,11 +217,27 @@ body{
 .shop-msg{min-height:22px;font-weight:700;font-size:14px;color:var(--accent);text-align:center;margin:0 0 10px;line-height:1.4}
 #closeShopBtn{width:100%}
 @media (max-width:560px){
+  .hp-entete{flex-wrap:wrap}
+  .btn-portail{font-size:13.5px;padding:10px 12px}
   .controls-grid{grid-template-columns:1fr}
   .card{padding:20px 18px}
   .score-box .dist{font-size:24px}
   .score-box .points{font-size:15px}
   .toast{font-size:13px;top:68px}
+  /* Optimisation 5 dec. 2026 (D7) : « C'est parti » au-dessus du pli a 360 px.
+     La carte d'accueil faisait 1 223 px de haut pour 404 px visibles, bouton a
+     1 197 px. On le remonte juste sous le slogan (ordre flex) + compactage ;
+     les consignes restent en dessous, deroulantes. */
+  #startOv .card{display:flex;flex-direction:column;padding:16px 14px}
+  #startOv .card .game-title{order:1;font-size:32px}
+  #startOv .card>div:nth-child(2){order:2}
+  #startOv .card .tagline{order:3;margin-bottom:10px}
+  #startOv .card #startBtn{order:4;margin:4px 0 14px}
+  #startOv .card .controls-grid{order:5}
+  #startOv .card .warn-strip{order:6}
+  #startOv .card .fetes-strip{order:7}
+  #startOv .card .menu-meta{order:8}
+  #startOv .card .fineprint{order:9}
 }
 @media (prefers-reduced-motion:reduce){
   .toast{transition:none}
@@ -221,13 +253,13 @@ body{
 .skin-card.active{border:2px solid var(--accent);padding:9px}
 .skin-prev{width:100%;height:auto;border-radius:10px;background:linear-gradient(180deg,#bcdcf5 0%,#eef4fb 65%,#f7f2e7 100%);display:block;margin-bottom:6px}
 .skin-card h4{margin:0 0 2px;font-family:ui-rounded, 'Trebuchet MS', 'Segoe UI', Verdana, system-ui, sans-serif;font-size:16px;letter-spacing:.02em}
-.skin-card p{margin:0 0 8px;font-size:12px;color:var(--ink-soft);font-weight:600;line-height:1.4;min-height:34px}
+.skin-card p{margin:0 0 8px;font-size:12.5px;color:var(--ink-soft);font-weight:600;line-height:1.4;min-height:34px}
 .skin-card .btn2{font-size:14px;padding:8px 14px;width:100%}
 .code-input{width:100%;font-size:14px;font-weight:700;padding:11px 13px;border-radius:12px;border:1px solid var(--card-border);background:rgba(127,168,210,.12);color:var(--ink);margin:4px 0 10px}
 .code-input.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;word-break:break-all}
 .fld-label{display:block;font-weight:800;font-size:13px;color:var(--ink-soft);margin:8px 0 0;text-align:left}
 .ghost-help{font-size:13px;color:var(--ink-soft);font-weight:600;line-height:1.5;margin:10px 0 0}
-.hp-entete{display:flex;align-items:center;gap:10px;padding:8px 14px;min-height:56px}
+.hp-entete{display:flex;align-items:center;gap:10px;padding:8px 14px;min-height:56px;flex:none} /* finition 3 dec. : jamais retreci par le body en colonne (sinon le bouton Retour, passe a la ligne a 360 px, deborde sous le jeu) */
 .hp-entete img{width:48px;height:48px;border-radius:50%;flex:none}
 .hp-entete .hp-entete-titre{font-weight:700;font-size:1.15rem}
 .hp-entete h1{flex:1;min-width:0}
@@ -244,10 +276,10 @@ body{
 <meta name="twitter:title" content="Caribou Run" />
 <meta name="twitter:description" content="Endless runner québécois, édition des Fêtes : loups, cadeaux et déneigeuse illuminée ! Jeu gratuit." />
 <meta name="twitter:image" content="https://www.hp-outils.com/images/share-hp.jpg" />
-<link rel="canonical" href="https://www.hp-outils.com/apps/caribou-run/caribou-run-fetes-v1.0.html" />
+<link rel="canonical" href="https://www.hp-outils.com/apps/caribou-run-fetes" />
 </head>
 <body>
-<header class="hp-entete"><img src="/hgpto/gepeto/tete-144.png" width="48" height="48" alt="Sir H. Gepeto"><span class="hp-entete-titre">Caribou Run</span></header>
+<header class="hp-entete"><img src="assets/tete-144.png" width="48" height="48" alt="Sir H. Gepeto"><span class="hp-entete-titre">Caribou Run</span><a class="btn-portail" href="/apps/megajeu/portail/index.html">← Retour au portail</a></header>
 <div class="game-wrap" id="wrap">
   <canvas id="game" aria-label="Caribou Run — Édition des Fêtes, jeu de course"></canvas>
   <div class="hud">
@@ -258,6 +290,10 @@ body{
       </button>
       <button class="icon-btn" id="restartBtn" aria-label="Recommencer la partie" title="Recommencer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+      </button>
+      <button class="icon-btn" id="pauseBtn" aria-label="Mettre en pause" title="Pause">
+        <svg id="pauseIco" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+        <svg id="playIco" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><path d="M8 5.5v13a1 1 0 0 0 1.53.85l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5z"/></svg>
       </button>
     </div>
     <div class="score-box">
@@ -289,6 +325,7 @@ body{
       <p class="fetes-strip"><b>LOUPS ET CADEAUX!</b><br/>Les loups rôdent sur la piste — saute par-dessus. Les cadeaux se ramassent : +points! Et la déneigeuse brille de mille lumières.</p>
       <div class="menu-meta">
         <span class="cone-pill"><svg class="cone-ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="14.5" rx="6.5" ry="7" fill="#7a4a22"/><path d="M5.5 9.5Q12 5 18.5 9.5 12 7.6 5.5 9.5" fill="#5c3416"/><path d="M6.8 13.5Q12 10.8 17.2 13.5M7.8 17Q12 15 16.2 17" stroke="#5c3416" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg> <span id="menuCones">0</span> pommes</span>
+        <span class="cone-pill">★ Record de points : <span id="menuBestPts">0</span>&nbsp;pts</span>
         <button class="btn2" id="shopBtn">Mes récompenses</button>
         <button class="btn2" id="ghostBtn">👻 Fantôme d’ami</button>
       </div>
@@ -307,10 +344,15 @@ body{
       <div class="over-score"><span id="overScore">0</span> <span class="over-unit">m</span></div>
       <div><span class="over-best" id="overBest">Meilleur : 0 m</span></div>
       <div><span class="over-pts">★ <span id="overPoints">0</span> pts</span></div>
+      <div><span class="over-pts" id="overBestPts">Record de points : 0 pts</span></div>
       <p class="over-msg" id="overMsg"></p>
       <p class="earned" id="overCones"></p>
       <div class="menu-meta">
         <button class="btn" id="againBtn">On recommence!</button>
+      </div>
+      <div class="menu-meta">
+        <button class="btn2" id="shareBtn">🏆 Partager — bats mon score</button>
+        <a class="btn2" id="portalBtn2" href="/apps/megajeu/portail/index.html">← Retour au portail</a>
       </div>
       <div class="menu-meta" id="exportWrap" style="display:none">
         <button class="btn2" id="exportGhostBtn">👻 Exporter mon fantôme</button>
@@ -405,6 +447,7 @@ const wrap=$('wrap'), distEl=$('dist'), bestEl=$('best'), pointsEl=$('points'), 
 const startOv=$('startOv'), overOv=$('overOv');
 const overScore=$('overScore'), overBest=$('overBest'), overMsg=$('overMsg');
 const startBtn=$('startBtn'), againBtn=$('againBtn'), muteBtn=$('muteBtn'), restartBtn=$('restartBtn');
+const pauseBtn=$('pauseBtn'), shareBtn=$('shareBtn'), menuBestPts=$('menuBestPts'), overBestPts=$('overBestPts');
 
 /* ============================== Audio (tiny synth) ============================== */
 let AC=null, muted=false;
@@ -505,6 +548,39 @@ let nextGap=420; // distance libre (px monde) avant le prochain obstacle
 // Fêtes (Q-B6-4) : clé de meilleur score SÉPARÉE — le record de l'édition ne mélange pas celui de l'original.
 try{ G.best=parseInt(window.localStorage.getItem('caribouRunFetesBest')||'0',10)||0; }catch(e){ G.best=0; }
 bestEl.textContent=G.best;
+// Finition 3 déc. 2026 : record de points persisté (les points affichés entrent dans un record, comme les mètres).
+let bestPts=0;
+try{ bestPts=parseInt(window.localStorage.getItem('caribouRunFetesBestPts')||'0',10)||0; }catch(e){ bestPts=0; }
+/* ---- Sauvegarde hp-pont : clé unique du Méga Jeux, fusion seulement, jamais d'effacement ----
+   Forme partagée avec B1/B2/B4 : {visited:{B6:{date,urlEntree}}, termine:{B6:{date}}}.
+   Un endless runner n'a pas de « fin » à débloquer : termine.B6 = une première course terminée. */
+const HP_PONT_CLE='hp-pont';
+function hpPontLire(){
+  try{ const v=JSON.parse(window.localStorage.getItem(HP_PONT_CLE)||'{}'); return (v&&typeof v==='object')?v:{}; }
+  catch(e){ return {}; }
+}
+function hpPontEcrire(patch){
+  try{
+    const base=hpPontLire(), out={}; let k;
+    for(k in base){ if(Object.prototype.hasOwnProperty.call(base,k)) out[k]=base[k]; }
+    if(patch.visited){
+      const v={};
+      if(base.visited&&typeof base.visited==='object') for(k in base.visited){ if(Object.prototype.hasOwnProperty.call(base.visited,k)) v[k]=base.visited[k]; }
+      for(k in patch.visited){ if(Object.prototype.hasOwnProperty.call(patch.visited,k)) v[k]=patch.visited[k]; }
+      out.visited=v;
+    }
+    if(patch.termine){
+      const tt={};
+      if(base.termine&&typeof base.termine==='object') for(k in base.termine){ if(Object.prototype.hasOwnProperty.call(base.termine,k)) tt[k]=base.termine[k]; }
+      for(k in patch.termine){ if(Object.prototype.hasOwnProperty.call(patch.termine,k)) tt[k]=patch.termine[k]; }
+      out.termine=tt;
+    }
+    window.localStorage.setItem(HP_PONT_CLE,JSON.stringify(out));
+  }catch(e){}
+}
+function hpPontDate(){ try{ return new Date().toISOString().slice(0,10); }catch(e){ return ''; } }
+function hpPontVisite(){ hpPontEcrire({visited:{B6:{date:hpPontDate(),urlEntree:'caribou-run-fetes.html'}}}); }
+function hpPontTermine(){ hpPontEcrire({termine:{B6:{date:hpPontDate()}}}); }
 
 /* ============================== Méta-progression (pommes de pin) ============================== */
 const CONES_PER_M=150; // 1 pomme de pin par tranche de 150 m
@@ -689,7 +765,7 @@ function pickType(){
   if(d>140) pool.push(['branch',2.2]);
   if(d>200) pool.push(['wolf',1.6]); // Fêtes : les loups rôdent (Q-B6-1)
   if(d>360) pool.push(['bigrock',1.3]);
-  if(d>320 && (G.distPx-G.plowWarnedFor)>4200) pool.push(['plow',1.15]);
+  if(d>600 && (G.distPx-G.plowWarnedFor)>4200) pool.push(['plow',1.15]); // Optimisation 5 dec. 2026 (D3b) : 1re deneigeuse retardee de 320 a 600 m — voir FICHES-OPTIMISATION-NOEL.md
   if(bio==='lake') pool.push(['ice',2.4]);          // plaques de glace glissantes
   else if(bio==='mountain') pool.push(['drift',1.8]); // congères géantes
   else if(bio==='village') pool.push(['fence',2.2]);  // clôtures de bois
@@ -1763,6 +1839,13 @@ function finishDeath(){
   const pts=pointsTotal();// les points seuls reçoivent le multiplicateur
   const isRecord=m>G.best;
   if(isRecord){ G.best=m; setBest(); sfx.jingle(); } // Fêtes : tintement de Noël pour un nouveau record
+  // Finition 3 déc. 2026 : les points ont leur record, persisté comme les mètres.
+  const isPtsRecord=pts>bestPts;
+  if(isPtsRecord){ bestPts=pts; try{ window.localStorage.setItem('caribouRunFetesBestPts',String(bestPts)); }catch(e){} }
+  overBestPts.textContent=isPtsRecord?('NOUVEAU RECORD DE POINTS : '+bestPts.toLocaleString('fr-CA')+' pts !'):('Record de points : '+bestPts.toLocaleString('fr-CA')+' pts');
+  overBestPts.classList.toggle('record',isPtsRecord);
+  menuBestPts.textContent=bestPts.toLocaleString('fr-CA');
+  hpPontTermine(); // une course terminée = B6 terminé (endless runner)
   const gain=Math.floor(m/CONES_PER_M);
   cones+=gain; saveMeta(); updateMenuCones();
   runUnlocks(m,gain,isRecord);
@@ -1819,7 +1902,7 @@ function renderShop(){
       +(maxed?'MAX':'<span class="cone-mini">'+CONE_SVG+'</span> '+cost)+'</button>'
       +'</div>';
   }).join('');
-  upsEl.querySelectorAll('.buy').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); buy(b.getAttribute('data-id')); }));
+  /* Finition 3 dec. 2026 (M3) : les ecouteurs .buy sont attaches EN FIN de renderShop, apres le innerHTML += ci-dessous qui recree les noeuds (avant, ils etaient detruits et les 4 ameliorations inachetables). */
   upsEl.innerHTML+='<h3 class="sec-title">\u{1f98c} La garde-robe du caribou</h3>'
     +'<p class="sec-tag">Le style, \u00e7a se m\u00e9rite. Ou \u00e7a se débloque en pommes de pin gagnées en courant.</p>'
     +'<div class="skin-grid">'+SKINS.map(skinCardHTML).join('')+'</div>';
@@ -1833,6 +1916,7 @@ function renderShop(){
   });
   upsEl.querySelectorAll('[data-wear]').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); wearSkin(b.getAttribute('data-wear')); }));
   upsEl.querySelectorAll('[data-buyskin]').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); buySkin(b.getAttribute('data-buyskin')); }));
+  upsEl.querySelectorAll('.buy').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); buy(b.getAttribute('data-id')); })); // M3 : apres tous les innerHTML, sur les noeuds finaux
 }
 function buy(id){
   const d=UP_DEFS.find(x=>x.id===id), lvl=UPS.levels[d.id], msg=$('shopMsg');
@@ -2100,7 +2184,7 @@ function copyText(t,done){
 
 /* ============================== Input ============================== */
 function doJump(){
-  if(G.paused){ G.paused=false; return; }
+  if(G.paused){ G.paused=false; updatePauseBtn(); return; }
   if(G.state===ST.READY){ startGame(); return; }
   if(G.state===ST.OVER){ if(performance.now()-G.overAt>900) restartGame(); return; }
   if(G.state!==ST.RUN) return;
@@ -2125,6 +2209,7 @@ function stopDuck(){ P.duck=false; recDuckEnd(); }
 
 window.addEventListener('keydown',e=>{
   ac();
+  if(e.code==='KeyP'||e.code==='Escape'){ if(!e.repeat) togglePause(); return; }
   if(e.code==='Space'||e.code==='ArrowUp'||e.code==='KeyW'){ e.preventDefault(); if(!e.repeat) doJump(); }
   else if(e.code==='ArrowDown'||e.code==='KeyS'){ e.preventDefault(); if(!e.repeat) startDuck(); }
 });
@@ -2170,9 +2255,47 @@ restartBtn.addEventListener('click',e=>{
   e.stopPropagation();
   if(G.state===ST.RUN||G.state===ST.DYING) restartGame();
 });
+/* ---- Finition 3 déc. 2026 : vraie pause (bouton + P / Échap) ---- */
+function updatePauseBtn(){
+  const p=G.paused;
+  $('pauseIco').style.display=p?'none':'';
+  $('playIco').style.display=p?'':'none';
+  pauseBtn.setAttribute('aria-label',p?'Reprendre la partie':'Mettre en pause');
+  pauseBtn.title=p?'Reprendre':'Pause';
+}
+function togglePause(){
+  if(G.state!==ST.RUN) return;
+  G.paused=!G.paused;
+  updatePauseBtn();
+  if(G.paused) showToast('Pause — touche pour continuer');
+  else sfx.select();
+}
+pauseBtn.addEventListener('click',e=>{ e.stopPropagation(); togglePause(); });
+/* ---- Finition 3 déc. 2026 : partage « bats mon score » ---- */
+function partagerScore(){
+  const m=distMReal(), pts=pointsTotal();
+  const texte='Bats mon score à Caribou Run — Édition des Fêtes : '+m+' m et '+pts.toLocaleString('fr-CA')+' pts ! Toi aussi, tu cours ?';
+  const url='https://www.hp-outils.com/apps/caribou-run-fetes';
+  const done=ok=>{ showToast(ok?'Score copié — colle-le où tu veux !':'Partage impossible ici — ton score : '+m+' m, '+pts.toLocaleString('fr-CA')+' pts.'); };
+  if(navigator.share){
+    navigator.share({title:'Caribou Run — Édition des Fêtes',text:texte,url:url})
+      .then(()=>{ showToast('Partagé — à ton ami de battre ça !'); })
+      .catch(()=>{ /* partage annulé par le joueur : silence, pas d'erreur */ });
+  } else if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(texte+' '+url).then(()=>done(true)).catch(()=>done(false));
+  } else {
+    try{
+      const ta=document.createElement('textarea'); ta.value=texte+' '+url;
+      ta.style.cssText='position:fixed;opacity:0'; document.body.appendChild(ta);
+      ta.select(); const ok=document.execCommand('copy'); document.body.removeChild(ta); done(ok);
+    }catch(e){ done(false); }
+  }
+}
+shareBtn.addEventListener('click',e=>{ e.stopPropagation(); partagerScore(); });
+$('portalBtn2').addEventListener('click',e=>{ e.stopPropagation(); /* le lien ../portail/index.html suit son cours */ });
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden && G.state===ST.RUN && !G.paused){
-    G.paused=true; showToast('Pause — touche pour continuer');
+    G.paused=true; updatePauseBtn(); showToast('Pause — touche pour continuer');
   }
 });
 
@@ -2516,7 +2639,7 @@ function frame(now){
 /* ============================== v1.1 : outils de test (console uniquement, invisibles dans le jeu) ============================== */
 window.__CRDBG={
   v:'1.1',
-  state(){ return {st:G.state,distM:Math.floor(G.distM),cones:cones,skin:skinId,py:Math.round(P.y),onG:P.onGround,ghost:!!ghost,ghostM:ghost?Math.floor(ghost.distM):-1,ghostDone:ghost?ghost.done:null}; },
+  state(){ return {st:G.state,distM:Math.floor(G.distM),paused:G.paused,cones:cones,skin:skinId,py:Math.round(P.y),onG:P.onGround,ghost:!!ghost,ghostM:ghost?Math.floor(ghost.distM):-1,ghostDone:ghost?ghost.done:null}; },
   die(){ die('rock'); },
   setDistM(m){ G.distPx=m*PX_M; G.distM=m; },
   addCones(n){ cones+=n; saveMeta(); updateMenuCones(); },
@@ -2529,6 +2652,8 @@ window.__CRDBG={
 
 /* ============================== Boot ============================== */
 loadMeta(); updateMenuCones(); loadGhostDefs(); refreshGhostChip();
+menuBestPts.textContent=bestPts.toLocaleString('fr-CA');
+hpPontVisite(); // B6 visité — fusion seulement, jamais d'effacement
 resize();
 seedSnow(); seedStars();
 G.wSpeed=170;
@@ -2538,14 +2663,14 @@ requestAnimationFrame(frame);
 <!-- ===== Barre de jeu HP — NE PAS ÉDITER À LA MAIN =====
      Retour / Pause / Partager. Source : src/components/barre-jeu/barre-jeu.js
      (régénérer le module : bun run build:barre) -->
-<script src="/barre/barre-jeu.js" defer></script>
+<script src="assets/barre-jeu.js" defer></script>
 <!-- ===== Fin barre de jeu HP ===== -->
 
 <!-- Mesure d'audience (Cloudflare Web Analytics, sans témoins) — vagues 0-1, 23 oct. 2026 -->
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "208bfc7b189846a98c30479f932e5762"}'></script>
+<!-- Optimisation 5 dec. 2026 (D3a) : beacon Cloudflare retire (requete externe sans fonction pour le joueur) ; analytics du site a rebrancher au depot si souhaite, jamais ici. -->
 <footer class="hp-pied" style="text-align:center;padding:24px 14px calc(86px + env(safe-area-inset-bottom,0px))">
 <p class="signature" style="margin:0 0 12px">🧰 HP — Des outils pour la vraie vie. Comprendre. Agir. Transmettre.</p>
-<p class="qr-pied" style="margin:0 0 12px"><img src="/images/qr-hp-outils.png" alt="Code QR — https://www.hp-outils.com/" width="96" height="96" style="background:#fff;padding:6px;border-radius:8px" /></p>
+<p class="qr-pied" style="margin:0 0 12px"><img src="assets/qr-hp-outils.png" alt="Code QR — https://www.hp-outils.com/" width="96" height="96" style="background:#fff;padding:6px;border-radius:8px" /></p>
 <p class="lien-canon" style="margin:0">👉 <a href="https://www.hp-outils.com/" style="display:inline-flex;min-height:48px;align-items:center">https://www.hp-outils.com/</a></p>
 </footer>
 </body>

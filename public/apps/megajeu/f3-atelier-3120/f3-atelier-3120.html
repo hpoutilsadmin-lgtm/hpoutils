@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>F3 — L'atelier de l'an 3120</title>
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF3E4">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E3A5F">
+<meta property="og:title" content="F3 — L'atelier de l'an 3120">
+<meta property="og:description" content="Tu es Turbo ! Tape les pops, assemble ton cadeau en un temps record — bats mon score !">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="F3 — L'atelier de l'an 3120">
+<meta name="twitter:description" content="Tu es Turbo ! Tape les pops, assemble ton cadeau en un temps record — bats mon score !">
+<style>
+  :root{
+    --bois-clair:#8A5A2B; --papier:#FAF3E4;
+    --or:#D9A860; --rouge:#C0392B; --creme:#FAF3E4;
+    --bleu-nuit:#07111b; --bleu-3120:#1E3A5F; --encre:#1E3A5F;
+    --ease-out:cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+  button,a,[role="button"]{touch-action:manipulation}
+  button,[role="button"]{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  body{margin:0;background:var(--bleu-nuit);color:var(--creme);
+    font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.5}
+  header{padding:12px 16px;background:#101c2b;border-bottom:2px solid var(--bois-clair)}
+  h1{font-size:26px;margin:8px 0 4px;font-family:"Trebuchet MS","Comic Sans MS","Chalkboard SE",sans-serif;letter-spacing:.5px}
+  h2{font-size:22px;margin:0 0 8px;font-family:"Trebuchet MS","Comic Sans MS","Chalkboard SE",sans-serif;letter-spacing:.5px}
+  h3{font-size:19px;margin:14px 0 6px;font-family:"Trebuchet MS","Comic Sans MS","Chalkboard SE",sans-serif}
+  p{margin:8px 0}
+  button{min-height:48px;min-width:48px;padding:12px 18px;font-size:18px;font-weight:700;
+    font-family:"Trebuchet MS","Comic Sans MS","Chalkboard SE",sans-serif;cursor:pointer;border-radius:12px;border:3px solid #000;
+    background:#8A5A2B;color:var(--creme);box-shadow:4px 4px 0 #000;
+    transition:transform 120ms var(--ease-out),box-shadow 120ms var(--ease-out)}
+  @media (hover:hover) and (pointer:fine){button:hover{filter:brightness(1.15)}}
+  button:active{transform:translate(2px,2px) scale(.97);box-shadow:2px 2px 0 #000}
+  button:focus-visible{outline:4px solid var(--or);outline-offset:3px}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  button.choix{display:block;width:100%;text-align:left;margin:6px 0}
+  button.choisi{border-color:#c0392b;box-shadow:4px 4px 0 #000,0 0 0 3px rgba(192,57,43,.55)}
+  .retour{background:#1E3A5F}
+  .son{background:#1e3a5f}
+  main{max-width:1100px;margin:0 auto;padding:12px 16px 40px}
+  .parole-gepeto{background:#1E3A5F;border:3px solid #000;border-radius:14px;box-shadow:4px 4px 0 #000;
+    padding:12px 16px;margin:12px 0;display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+  .gepeto-face{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #000;flex:none;background:#D9A860}
+  .parole-gepeto b{color:var(--or)}
+  .etiquette{display:inline-block;background:var(--rouge);color:#fff;border-radius:8px;
+    padding:2px 10px;font-size:15px;margin-right:6px;border:2px solid #000;box-shadow:2px 2px 0 #000;
+    font-family:"Trebuchet MS","Comic Sans MS",sans-serif;font-weight:700}
+  .etiquette.decembre{background:#1e3a5f}
+  .etiquette.duree{background:#8A5A2B}
+  .badge-son{float:right}
+  input,textarea{font-family:inherit;font-size:18px;color:var(--encre);
+    background:#FAF3E4;border:3px solid #000;border-radius:10px;padding:12px;width:100%}
+  input:focus-visible,textarea:focus-visible{outline:4px solid var(--or);outline-offset:2px}
+  label{font-size:18px;display:block;margin:10px 0 4px}
+  .compteur{font-size:15px;color:#D9A860}
+  /* --- Scène : l'atelier --- */
+  #atelier{position:relative;min-height:380px;
+    background:linear-gradient(180deg,#241407,#3a2415 55%,#1e3a5f 130%);
+    border:4px solid #000;border-radius:16px;box-shadow:8px 8px 0 #000;overflow:hidden;margin:12px 0}
+  .station{position:absolute;width:23%;min-height:84px;text-align:center;
+    background:#D9A860;color:#1E3A5F;border:3px solid #000;border-radius:12px;box-shadow:4px 4px 0 #000;
+    padding:8px;font-size:14px;font-weight:700;font-family:"Trebuchet MS","Comic Sans MS",sans-serif}
+  .station b{display:block;font-size:15px;color:inherit;margin-bottom:4px;overflow-wrap:break-word}
+  .station .desc{display:none}
+  .station.active{box-shadow:4px 4px 0 #000,0 0 0 4px #c0392b}
+  #station-choix{background:#D9A860;color:#1E3A5F}
+  #station-assembler{background:#C0392B;color:#FAF3E4}
+  #station-perso{background:#1E3A5F;color:#FAF3E4}
+  #station-emballage{background:#8A5A2B;color:#FAF3E4}
+  #station-choix{left:1%;bottom:6%}
+  #station-assembler{left:26%;bottom:6%}
+  #station-perso{left:51%;bottom:6%}
+  #station-emballage{left:76%;bottom:6%}
+  .chandelle{position:absolute;width:96px;text-align:center;font-size:15px;color:#D9A860}
+  .chandelle .flamme{font-size:44px;line-height:1;display:none}
+  .chandelle.allumee .flamme{display:block;animation:flamboie 1.2s ease-in-out infinite alternate}
+  .chandelle.allumee{filter:drop-shadow(0 0 18px rgba(217,168,96,.9))}
+  #chandelle-1{left:6%;top:6%}
+  #chandelle-2{left:44%;top:2%}
+  #chandelle-3{right:6%;top:6%}
+  @keyframes flamboie{from{transform:scale(1)}to{transform:scale(1.15) translateY(-2px)}}
+  #teleporteur{position:absolute;left:38%;top:30%;width:24%;min-height:96px;text-align:center;
+    border:3px dashed #000;border-radius:50%;padding:14px 8px;font-size:15px;color:#D9A860}
+  #teleporteur.actif{border-color:var(--or);color:var(--or)}
+  #apercu-cadeau{position:absolute;left:38%;top:30%;width:24%;min-height:96px;text-align:center;
+    background:var(--papier);color:var(--encre);border-radius:12px;border:3px solid #000;box-shadow:4px 4px 0 #000;
+    padding:10px;font-size:16px;display:none}
+  #apercu-cadeau.visible{display:block}
+  #apercu-cadeau.en-teleportation{animation:distorsion .9s ease-in-out}
+  @keyframes distorsion{
+    0%{opacity:1;transform:scale(1)}
+    35%{opacity:.25;transform:scale(1.18) skewX(8deg);filter:blur(2px) hue-rotate(40deg)}
+    65%{opacity:.25;transform:scale(.85) skewX(-8deg);filter:blur(2px) hue-rotate(-40deg)}
+    100%{opacity:1;transform:scale(1)}
+  }
+  #pixel-atelier{position:absolute;right:3%;top:34%;width:120px;text-align:center;font-size:15px}
+  #pixel-atelier .reveille{display:none}
+  #pixel-atelier.eveillee .reveille{display:inline}
+  #pixel-atelier.eveillee .dort{display:none}
+  /* --- Étincelle --- */
+  #etincelle{position:absolute;width:72px;height:72px;left:46%;top:6%;
+    transition:left 1s ease,top 1s ease;pointer-events:none;z-index:5}
+  #etincelle .halo{position:absolute;inset:0;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,214,107,.85) 0%,rgba(255,214,107,0) 70%)}
+  #etincelle .coeur{position:absolute;left:22px;top:22px;width:28px;height:28px;
+    background:var(--or);border-radius:50% 50% 50% 4px;transform:rotate(-45deg)}
+  #etincelle .ruban{position:absolute;left:40px;top:44px;width:26px;height:10px;
+    background:var(--rouge);border-radius:4px;transform:rotate(18deg)}
+  /* --- Turbo, le lutin robot (dessin 100 % original, CSS + SVG inline) --- */
+  #turbo{position:absolute;left:2%;top:30%;width:110px;text-align:center;z-index:4}
+  #bulle-lutin{background:var(--papier);color:var(--encre);border:3px solid #000;box-shadow:3px 3px 0 #000;
+    border-radius:12px;padding:6px 8px;font-size:13px;line-height:1.35;min-height:34px;margin-bottom:4px;
+    font-weight:700;font-family:"Trebuchet MS","Comic Sans MS",sans-serif}
+  .turbo-svg{width:100%;height:84px}
+  .nom-turbo{font-size:13px;color:var(--or)}
+  .bras{animation:agite-bras .6s ease-in-out infinite alternate;transform-box:fill-box}
+  .bras-g1,.bras-g2,.bras-g3{transform-origin:right center}
+  .bras-g4,.bras-g5,.bras-g6{transform-origin:left center}
+  @keyframes agite-bras{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+  /* --- Zone des pops (assemblage) — v3 : DANS la salle, autour de Turbo.
+     #zone-pops vit désormais dans #atelier (haut de la salle, 50 %) et ne
+     s'affiche que pendant l'assemblage (.en-assemblage). Fond transparent,
+     sans bordure : les pops flottent dans l'atelier, Turbo reste visible.
+     pointer-events:none sur la zone, auto sur les pops (boutons 56 px). */
+  #zone-pops{position:absolute;left:0;top:0;width:100%;height:50%;
+    background:transparent;border:0;border-radius:0;overflow:hidden;margin:0;
+    display:none;pointer-events:none;z-index:6}
+  #atelier.en-assemblage #zone-pops{display:block}
+  #zone-pops .pop{pointer-events:auto}
+  /* --- Bande d'assemblage (v3) : le cadeau en cours, DANS la salle. ---
+     Visible seulement pendant l'assemblage (.en-assemblage). Le cadeau
+     (📦 puis 🎁 à 10 pièces), son titre, les compteurs pièces/vitesse et
+     les 10 emplacements qui se remplissent un par un. Pendant l'assemblage
+     le téléporteur et l'aperçu s'effacent (le cadeau est sur l'établi) et
+     reviennent quand l'assemblage est terminé. */
+  #atelier.en-assemblage #teleporteur{display:none}
+  #atelier.en-assemblage #apercu-cadeau{display:none}
+  #bande-assemblage{position:absolute;left:22%;width:58%;bottom:calc(6% + 148px);
+    display:none;align-items:center;gap:8px;flex-wrap:wrap;
+    background:#1E3A5F;border:3px solid #000;border-radius:12px;box-shadow:4px 4px 0 #000;
+    padding:8px 10px;font-size:15px;color:var(--creme);z-index:7}
+  #atelier.en-assemblage #bande-assemblage{display:flex}
+  #bande-assemblage.termine{border-color:var(--or);box-shadow:0 0 0 3px rgba(255,214,107,.35)}
+  #cadeau-icone{font-size:30px;line-height:1}
+  #titre-cadeau-salle{font-size:15px;color:var(--or);overflow-wrap:break-word}
+  #compteur-salle{font-size:15px;color:var(--creme);white-space:nowrap}
+  #pieces-cadeau{display:flex;gap:3px;flex-wrap:wrap}
+  .piece-cadeau{width:24px;height:24px;display:inline-flex;align-items:center;
+    justify-content:center;font-size:18px;color:#D9A860}
+  .piece-cadeau.remplie{animation:piece-arrive .18s ease-out}
+  @keyframes piece-arrive{from{transform:scale(.4)}to{transform:scale(1)}}
+  .pop{position:absolute;width:56px;height:56px;min-width:56px;min-height:56px;
+    padding:0;font-size:30px;line-height:1;border-radius:50%;border:3px solid #000;
+    background:#8A5A2B;box-shadow:3px 3px 0 #000;animation:pop-arrive .18s ease-out}
+  @keyframes pop-arrive{from{transform:scale(.4)}to{transform:scale(1)}}
+  .compteurs-assemblage{font-size:18px}
+  .compteurs-assemblage b{color:#8A5A2B}
+  #panneau-assemblage.secousse{animation:secousse .2s ease-in-out}
+  #bande-assemblage.secousse{animation:secousse .2s ease-in-out}
+  @keyframes secousse{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  /* --- Panneaux des stations --- */
+  .panneau{background:var(--papier);color:var(--encre);border-radius:14px;
+    padding:16px;margin:12px 0;border:3px solid #000;box-shadow:6px 6px 0 #000}
+  .panneau h2{color:#8A5A2B}
+  .panneau .lutin{font-size:18px;margin:6px 0}
+  /* Phrase du but (v3) : lisible dès l'entrée, en TU. */
+  .panneau .but{font-size:19px;line-height:1.5;color:#8A5A2B;
+    border:2px solid var(--or);border-radius:12px;padding:10px 12px;background:#FAF3E4}
+  .panneau .lutin b{color:#8A5A2B}
+  .panneau button{background:#8A5A2B}
+  .panneau button.choisi{border-color:var(--rouge)}
+  .etape-cachee{display:none}
+  .grille{display:grid;gap:12px}
+  .fin{border:3px solid #000;border-radius:14px;box-shadow:6px 6px 0 #000;padding:16px;background:#1E3A5F;margin:12px 0}
+  .bon{background:var(--papier);color:var(--encre);border-radius:12px;padding:14px;margin:10px 0;
+    border:3px solid #000;box-shadow:4px 4px 0 #000;font-size:18px;line-height:1.7}
+  .bon b{color:#8A5A2B}
+  .note{font-size:16px;color:#D9A860}
+  /* Correctif D1 (23 nov. 2026, mis à jour finale 3 déc. 2026) : sur fond
+     crème des panneaux, le brun palette #8A5A2B donne 5,31:1 sur #FAF3E4
+     (titres, notes, compteurs) ; le doré palette #D9A860 donne 5,32:1 sur
+     #1E3A5F et 8,8:1 sur #07111b (notes sur fond sombre, section #fin). */
+  .panneau .note{color:#8A5A2B}
+  .panneau .compteur{color:#8A5A2B}
+  .statut{font-size:16px}
+  .alerte-decembre{background:#1e3a5f;border:3px solid #000;border-radius:12px;box-shadow:4px 4px 0 #000;
+    padding:10px 14px;margin:12px 0;font-size:17px}
+  /* Voile de pause (finale 3 déc. 2026) : couvre tout, 1 sortie = Reprendre. */
+  .pause-voile{position:fixed;inset:0;background:rgba(7,17,27,.82);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+  .pause-voile.etape-cachee{display:none}
+  .pause-carte{background:#FAF3E4;color:#1E3A5F;border:3px solid #000;border-radius:14px;box-shadow:6px 6px 0 #000;padding:20px;max-width:420px;text-align:center}
+  .pause-carte h2{color:#8A5A2B}
+  @media (min-width:768px){
+    .grille{grid-template-columns:1fr 1fr}
+    /* Correctif D3 (23 nov. 2026) : à 768–1199 px, la scène de 440 px
+       était trop courte pour Turbo (185,3 px de haut, bas à 870,3) alors
+       que les stations commencent à 857,5 — 12,8 px du nom « Turbo 🤖 »
+       masqués par la station 1. Scène allongée à 480 px, comme à
+       ≥ 1200 px : les stations sont ancrées en bas (bottom:6 %), elles
+       descendent donc de 40 px, alors que Turbo (top:22 %) ne descend
+       que de 8,8 px — écart net +31,2 px, nom entièrement dégagé
+       (~20 px de marge). Une seule valeur changée, rien d'autre ne
+       bouge ; 360/480/767 (bloc max-width:767px, 600 px) et ≥ 1200 px
+       (480 px déjà) sont inchangés. */
+    #atelier{min-height:480px}
+    .station{min-height:140px;font-size:16px;padding:10px}
+    .station b{font-size:17px}
+    .station .desc{display:inline}
+    #turbo{left:3%;top:22%;width:130px}
+    .turbo-svg{height:100px}
+    #bulle-lutin{font-size:14px}
+    /* Correctif v3, gardé en v4 : Turbo remonte à 18 % pendant
+       l'assemblage (marge ~18 px sous la station 1) ; la chandelle 1
+       (texte seul, ~51 px de bas) reste dégagée. */
+    #atelier.en-assemblage #turbo{top:18%}
+  }
+  @media (min-width:1200px){
+    body{font-size:19px}
+    #atelier{min-height:480px}
+    .grille{grid-template-columns:1.2fr 1fr}
+    #turbo{top:20%;width:145px}
+    .turbo-svg{height:110px}
+    /* Correctif v3 (suite) : même remontée à ≥ 1200 px (20 % → 16 %,
+       bas ~292 px, station 1 à 308 px). */
+    #atelier.en-assemblage #turbo{top:16%}
+  }
+  /* Correctif D2 (23 nov. 2026) : scène de l'atelier sur écrans étroits.
+     À 360 px la v2 chevauchait Turbo (nom masqué par la station 1), le
+     téléporteur (texte coupé, ellipse sur les stations 2 et 3) et coupait
+     les titres des stations en milieu de mot. La scène est allongée
+     (600 px) et ses éléments sont réétalés : chandelles écartées, Turbo
+     en haut à gauche, téléporteur centré en pilule sous Turbo, stations
+     en grille 2×2 en bas, titres entiers (jamais coupés en milieu de mot).
+     Les formats 768 et 1920 ne sont pas touchés (requête max-width:767px,
+     règles min-width:768px/1200px inchangées). */
+  @media (max-width:767px){
+    #atelier{min-height:600px}
+    .chandelle{width:84px;font-size:13px}
+    #chandelle-1{left:2%;top:3%}
+    #chandelle-2{left:calc(50% - 42px);top:1%}
+    #chandelle-3{left:auto;right:2%;top:3%}
+    #turbo{left:2%;top:19%;width:100px}
+    .turbo-svg{height:78px}
+    #teleporteur{left:calc(50% - 85px);top:47%;width:170px;min-height:0;
+      border-radius:24px;font-size:13px;padding:10px 12px}
+    #apercu-cadeau{left:calc(50% - 85px);top:47%;width:170px;min-height:0}
+    #pixel-atelier{right:2%;top:20%;width:110px;font-size:13px}
+    .station{width:47%;min-height:64px;font-size:14px}
+    .station b{font-size:15px;overflow-wrap:normal;word-break:normal}
+    #station-choix{left:2%;bottom:calc(4% + 72px)}
+    #station-assembler{left:51%;bottom:calc(4% + 72px)}
+    #station-perso{left:2%;bottom:4%}
+    #station-emballage{left:51%;bottom:4%}
+    /* Correctif v3 : bande d'assemblage sur toute la largeur, entre le
+       téléporteur (effacé pendant l'assemblage) et les stations ; Turbo remonté
+       à 14 % pendant l'assemblage. */
+    #bande-assemblage{left:4%;width:92%;bottom:166px;font-size:13px;padding:6px 8px}
+    #titre-cadeau-salle{font-size:13px}
+    #compteur-salle{font-size:13px}
+    #cadeau-icone{font-size:26px}
+    .piece-cadeau{width:22px;height:22px;font-size:16px}
+    #atelier.en-assemblage #turbo{top:14%}
+  }
+  /* --- Tableau de BD (v4) : cases franches, onomatopées, ombres dures. --- */
+  .onomatopee{position:absolute;left:50%;top:16%;z-index:8;display:none;
+    background:#D9A860;color:#C0392B;border:3px solid #000;border-radius:10px;
+    box-shadow:4px 4px 0 #000;padding:4px 12px;pointer-events:none;
+    font-family:"Trebuchet MS","Comic Sans MS","Chalkboard SE",sans-serif;
+    font-size:30px;font-weight:900;font-style:italic;letter-spacing:1px;
+    white-space:nowrap;
+    transform:translateX(-50%) rotate(-6deg)}
+  .onomatopee.visible{display:block;animation:cri-pop .25s ease-out}
+  @keyframes cri-pop{from{transform:translateX(-50%) rotate(-6deg) scale(.4)}to{transform:translateX(-50%) rotate(-6deg) scale(1)}}
+  /* Turbo : six bras mécaniques (v4). Délais décalés : ils ne bougent pas
+     en chœur. Pendant l'assemblage, seuls les bras « actifs » sont pleins :
+     2 au départ, un de plus par pièce, 6 à 10 pièces. */
+  .bras{transition:opacity .2s}
+  .bras-g1{animation-delay:-.05s}.bras-g2{animation-delay:-.2s}
+  .bras-g3{animation-delay:-.35s}.bras-g4{animation-delay:-.12s}
+  .bras-g5{animation-delay:-.28s}.bras-g6{animation-delay:-.42s}
+  #atelier.en-assemblage .bras{opacity:.35}
+  #atelier.en-assemblage .bras.actif{opacity:1}
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important}
+    #etincelle{transition:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <button class="retour" id="btn-retour" type="button">← Retour au portail</button>
+  <button class="son badge-son" id="btn-son" type="button" aria-pressed="true">🔊 Son</button>
+  <button class="son" id="btn-pause" type="button" aria-pressed="false" disabled>⏸ Pause</button>
+  <h1>F3 — L'atelier de l'an 3120</h1>
+  <p>L'atelier des cadeaux, an 3120.
+  <span class="etiquette">TU</span> Tu es Turbo !
+  <span class="etiquette decembre" id="badge-decembre">Décembre</span>
+  <span class="etiquette duree">3–5 min</span></p>
+  <p class="statut" id="chrono" role="status">⏱ 0 min 00 s</p>
+</header>
+
+<main>
+  <div class="alerte-decembre" id="alerte-decembre" role="status"></div>
+
+  <div class="parole-gepeto" role="status" aria-live="polite">
+    <img class="gepeto-face" src="data:image/png;base64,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" alt="Sir H. Gepeto, portrait peint" width="48" height="48">
+    <b>Sir H. Gepeto 🎩 :</b>
+    <span id="parole">Bienvenue ! Tu es Turbo. Choisis, assemble, emballe !</span>
+  </div>
+
+  <section class="panneau" id="panneau-entree" aria-label="Entrée de l'atelier">
+    <h2>L'atelier !</h2>
+    <p class="lutin"><b>Turbo 🤖 :</b> « Moi, c'est Turbo ! Tape les pops, j'assemble vite ! »</p>
+    <p class="but">Tu es Turbo. Tape les pops, assemble vite !</p>
+    <p class="note" id="record-entree" role="status"></p>
+    <button id="btn-jouer" type="button">Jouer</button>
+  </section>
+
+  <section aria-label="L'atelier">
+    <h2>L'atelier</h2>
+    <div id="atelier">
+      <div id="etincelle" aria-hidden="true"><span class="halo"></span><span class="coeur"></span><span class="ruban"></span></div>
+      <div id="turbo" aria-label="Turbo, le lutin robot">
+        <div id="bulle-lutin" role="status">BIP !</div>
+        <svg class="turbo-svg" viewBox="0 0 120 130" role="img" aria-label="Turbo, le lutin robot : tête ronde métallique, antenne avec étoile, petit corps, six bras mécaniques qui bougent">
+          <polygon points="60,0 62,4 67,4 63,7 65,12 60,9 55,12 57,7 53,4 58,4" fill="#D9A860" stroke="#C9973F" stroke-width="1"/>
+          <line x1="60" y1="12" x2="60" y2="18" stroke="#c0392b" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="60" cy="45" r="30" fill="#b8c4cc" stroke="#5f7080" stroke-width="3"/>
+          <circle cx="48" cy="42" r="6" fill="#000"/><circle cx="50" cy="40" r="2" fill="#fff"/>
+          <circle cx="72" cy="42" r="6" fill="#000"/><circle cx="74" cy="40" r="2" fill="#fff"/>
+          <path d="M48 56 Q60 66 72 56" stroke="#000" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="34" cy="52" r="4" fill="#D9A860"/><circle cx="86" cy="52" r="4" fill="#D9A860"/>
+          <g class="bras bras-g1"><polyline points="44,80 22,58 14,48" fill="none" stroke="#b8c4cc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="58" r="4" fill="#5f7080"/><circle cx="14" cy="48" r="5" fill="#D9A860"/><line x1="14" y1="48" x2="6" y2="42" stroke="#D9A860" stroke-width="3" stroke-linecap="round"/><line x1="14" y1="48" x2="8" y2="54" stroke="#D9A860" stroke-width="3" stroke-linecap="round"/></g>
+          <g class="bras bras-g2"><polyline points="42,88 24,74 16,70" fill="none" stroke="#b8c4cc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="74" r="4" fill="#5f7080"/><circle cx="16" cy="70" r="5" fill="#D9A860"/><line x1="16" y1="70" x2="8" y2="64" stroke="#D9A860" stroke-width="3" stroke-linecap="round"/><line x1="16" y1="70" x2="10" y2="76" stroke="#D9A860" stroke-width="3" stroke-linecap="round"/></g>
+          <g class="bras bras-g3"><polyline points="44,102 20,110 12,114" fill="none" stroke="#b8c4cc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="110" r="4" fill="#5f7080"/><circle cx="12" cy="114" r="5" fill="#D9A860"/><line x1="12" y1="114" x2="4" y2="110" stroke="#D9A860" stroke-width="3" stroke-linecap="round"/><line x1="12" y1="114" x2="6" y2="120" stroke="#D9A860" stroke-width="3" stroke-linecap="round"/></g>
+          <g class="bras bras-g4"><polyline points="76,80 98,58 106,48" fill="none" stroke="#b8c4cc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="98" cy="58" r="4" fill="#5f7080"/><circle cx="106" cy="48" r="5" fill="#D9A860"/><line x1="106" y1="48" x2="114" y2="42" stroke="#D9A860" stroke-width="3" stroke-linecap="round"/><line x1="106" y1="48" x2="112" y2="54" stroke="#D9A860" stroke-width="3" stroke-linecap="round"/></g>
+          <g class="bras bras-g5"><polyline points="78,88 96,74 104,70" fill="none" stroke="#b8c4cc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="96" cy="74" r="4" fill="#5f7080"/><circle cx="104" cy="70" r="5" fill="#D9A860"/><line x1="104" y1="70" x2="112" y2="64" stroke="#D9A860" stroke-width="3" stroke-linecap="round"/><line x1="104" y1="70" x2="110" y2="76" stroke="#D9A860" stroke-width="3" stroke-linecap="round"/></g>
+          <g class="bras bras-g6"><polyline points="76,102 100,110 108,114" fill="none" stroke="#b8c4cc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="100" cy="110" r="4" fill="#5f7080"/><circle cx="108" cy="114" r="5" fill="#D9A860"/><line x1="108" y1="114" x2="116" y2="110" stroke="#D9A860" stroke-width="3" stroke-linecap="round"/><line x1="108" y1="114" x2="114" y2="120" stroke="#D9A860" stroke-width="3" stroke-linecap="round"/></g>
+          <rect x="42" y="78" width="36" height="34" rx="10" fill="#1e3a5f" stroke="#5f7080" stroke-width="3"/>
+          <rect x="50" y="86" width="20" height="12" rx="4" fill="#D9A860"/>
+          <line x1="50" y1="112" x2="50" y2="124" stroke="#5f7080" stroke-width="5" stroke-linecap="round"/>
+          <line x1="70" y1="112" x2="70" y2="124" stroke="#5f7080" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <div class="nom-turbo">Turbo 🤖</div>
+      </div>
+      <div class="chandelle" id="chandelle-1"><span class="flamme" aria-hidden="true">🕯️</span><div>🕯️ 1</div></div>
+      <div class="chandelle" id="chandelle-2"><span class="flamme" aria-hidden="true">🕯️</span><div>🕯️ 2</div></div>
+      <div class="chandelle" id="chandelle-3"><span class="flamme" aria-hidden="true">🕯️</span><div>🕯️ 3</div></div>
+      <div id="teleporteur">🌀 Téléporteur</div>
+      <div id="apercu-cadeau" aria-live="polite"></div>
+      <div id="pixel-atelier" aria-label="Pixel">🐱 Pixel <span class="dort">😴</span><span class="reveille">😺</span></div>
+      <div id="zone-pops" aria-label="Zone des pièces qui passent"></div>
+      <div class="onomatopee" id="onomatopee" aria-hidden="true">VROUM !</div>
+      <div id="bande-assemblage" aria-label="Cadeau en cours d'assemblage">
+        <span id="cadeau-icone" aria-hidden="true">📦</span>
+        <span id="titre-cadeau-salle">Cadeau</span>
+        <span id="compteur-salle">0 / 10 · ×1.0</span>
+        <span id="pieces-cadeau" aria-hidden="true"><span class="piece-cadeau">○</span><span class="piece-cadeau">○</span><span class="piece-cadeau">○</span><span class="piece-cadeau">○</span><span class="piece-cadeau">○</span><span class="piece-cadeau">○</span><span class="piece-cadeau">○</span><span class="piece-cadeau">○</span><span class="piece-cadeau">○</span><span class="piece-cadeau">○</span></span>
+      </div>
+      <div class="station" id="station-choix"><b>1. Choisir</b><span class="desc">Scanner !</span></div>
+      <div class="station" id="station-assembler"><b>2. Assembler</b><span class="desc">Tape !</span></div>
+      <div class="station" id="station-perso"><b>3. Personnaliser</b><span class="desc">Matière + mot</span></div>
+      <div class="station" id="station-emballage"><b>4. Emballer</b><span class="desc">Papier + ruban</span></div>
+    </div>
+    <p class="statut" id="statut-atelier" role="status">Tape « Jouer » !</p>
+  </section>
+
+  <div class="pause-voile etape-cachee" id="voile-pause" role="dialog" aria-label="Pause">
+    <div class="pause-carte">
+      <h2>Pause</h2>
+      <p>Turbo souffle un peu. Rien ne bouge.</p>
+      <button id="btn-reprendre" type="button">▶ Reprendre</button>
+    </div>
+  </div>
+
+  <section class="panneau etape-cachee" id="panneau-choix" aria-label="Station 1 : choisir">
+    <h2>1. CHOISIR</h2>
+    <p class="lutin"><b>Turbo 🤖 :</b> « Choisis ton cadeau ! »</p>
+    <div id="cadeaux"></div>
+    <p class="note" id="description-cadeau" aria-live="polite">Scanner : choisis !</p>
+    <button id="btn-assembler" type="button" disabled>🔧 Assembler</button>
+  </section>
+
+  <section class="panneau etape-cachee" id="panneau-assemblage" aria-label="Station 2 : assembler">
+    <h2>2. ASSEMBLER</h2>
+    <p class="lutin"><b>Turbo 🤖 :</b> « Tape les pops ! 🔩 ⚙️ ⭐ »</p>
+    <p class="compteurs-assemblage"><b id="compteur-pieces">Pièces : 0 / 10</b><br><span id="jauge-vitesse">Vitesse : ×1.0</span></p>
+    <p class="note" id="bulle-panneau" aria-live="polite">BIP !</p>
+    <button id="btn-teleporter-assemblage" type="button" disabled>🌀 Téléporter</button>
+  </section>
+
+  <section class="panneau etape-cachee" id="panneau-perso" aria-label="Station 3 : personnaliser">
+    <h2>3. PERSONNALISER</h2>
+    <p class="lutin"><b>Turbo 🤖 :</b> « Peins, écris, nomme ! »</p>
+    <h3>Matière</h3>
+    <div id="matieres"></div>
+    <p class="note" id="note-souvenir" aria-live="polite"></p>
+    <h3>Ton mot</h3>
+    <div id="messages-prets"></div>
+    <label for="message-libre">Ton mot (120 max) :</label>
+    <textarea id="message-libre" rows="2" maxlength="120" placeholder="Ton petit mot…"></textarea>
+    <p class="compteur"><span id="compte-message">0</span> / 120</p>
+    <h3>Pour qui ?</h3>
+    <label for="destinataire">Pour qui ?</label>
+    <input id="destinataire" type="text" maxlength="20" placeholder="Son prénom…" autocomplete="off">
+    <button id="btn-teleporter-2" type="button" disabled>🌀 Téléporter</button>
+  </section>
+
+  <section class="panneau etape-cachee" id="panneau-emballage" aria-label="Station 4 : emballer">
+    <h2>4. EMBALLER</h2>
+    <p class="lutin"><b>Turbo 🤖 :</b> « Papier, ruban… lumière ! »</p>
+    <h3>Papier</h3>
+    <div id="papiers"></div>
+    <h3>Ruban</h3>
+    <div id="rubans"></div>
+    <h3>Chandelles</h3>
+    <button id="btn-chandelles" type="button" disabled>✨ Allumer</button>
+    <p class="statut" id="statut-chandelles" role="status">Chandelles : 0 / 3</p>
+    <button id="btn-sceller" type="button" disabled>🎁 Sceller</button>
+  </section>
+
+  <section id="fin" class="fin etape-cachee" aria-label="Fin du tableau">
+    <h2>Cadeau prêt !</h2>
+    <p><b>Gepeto :</b> « Il est prêt ! »</p>
+    <div class="bon" id="bon-remise" aria-live="polite"></div>
+    <p class="note" id="record-assemblage" role="status"></p>
+    <p class="note" id="bilan-fin" role="status"></p>
+    <h3>Remettre</h3>
+    <button id="btn-f2" type="button" disabled>📮 Facteur doux</button>
+    <button id="btn-exporter" type="button">📄 Exporter</button>
+    <button id="btn-partager" type="button">📣 Partager — bats mon score !</button>
+    <button id="btn-rejouer" type="button">🔄 Rejouer</button>
+  </section>
+
+  <p class="note">Sauvegarde : <code>hp-pont</code>, cet appareil seulement.</p>
+</main>
+
+<script>
+"use strict";
+/* F3 — L'atelier de l'an 3120, v4 BD (23 nov. 2026). Logique pure en haut
+   (testable en Node), branchement navigateur en bas (gardé par typeof document).
+   v4 = v3, sauf la mise en scène : BEAUCOUP MOINS DE TEXTE (verdict d'HP,
+   23 nov. 07 h 13 : trop de texte, pas un tableau) et UN TABLEAU DE BD
+   (cases aux contours noirs épais, ombres dures, onomatopées) ; Turbo gagne
+   SIX bras mécaniques qui assemblent plusieurs pièces à la fois. Les
+   fonctions pures (creerAssemblage, tapPop, raterPop, ticVitesse,
+   tempsAssemblage, lancerAssemblage, teleporter) sont INTACTES : seule
+   PHRASE_BUT change (plus courte), plus les textes courts des gags et des
+   réactions (données, pas des fonctions). Le cadeau prend forme sur
+   l'établi (10 emplacements, 📦 puis 🎁 à 10 pièces), comme en v3.
+   Style BD d'action seulement, personnage et visuels 100 % ORIGINAUX :
+   jamais de personnage ni d'œuvre existante copiés. Turbo reste Turbo,
+   le lutin robot de l'atelier.
+   FINALE 3 déc. 2026 (go d'HP) : retour direct ../portail/index.html, vraie pause
+   (bouton + auto quand l'onglet est caché), panne après 3 ratés d'affilée,
+   bilan + record à l'entrée et à la fin, bouton Partager « bats mon score »,
+   portrait peint de Gepeto (tete-pastille.png, SHA b26af210…), palette fermée
+   HP sur les stations et les surfaces, :active scale(.97). */
+
+
+/* --- Données --- */
+var CADEAUX = [
+  { id: "musique-aurores", titre: "Boîte à musique des aurores",
+    description: "Elle joue une mélodie douce quand on l'ouvre." },
+  { id: "lanterne-souvenir", titre: "Lanterne qui se souvient",
+    description: "Elle garde la lumière des beaux soirs." },
+  { id: "tasse-chaude", titre: "Tasse qui réchauffe les mains",
+    description: "Le chocolat chaud y reste chaud plus longtemps." },
+  { id: "casse-etoiles", titre: "Casse-tête des étoiles",
+    description: "Douze pièces, une constellation à reconstruire." },
+  { id: "echarpe-lumiere", titre: "Écharpe tissée de lumière",
+    description: "Tissée fil par fil, elle brille doucement le soir." },
+  { id: "carnet-idees", titre: "Carnet des idées",
+    description: "Des pages vides, prêtes pour les grandes idées." }
+];
+var MATIERES = [
+  { id: "bois-etoile", titre: "Bois d'étoile",
+    description: "Un bois venu d'une étoile filante, léger et chaud." },
+  { id: "cristal-givre", titre: "Cristal de givre",
+    description: "Un cristal froid comme la neige, clair comme la glace." },
+  { id: "cuivre-chantant", titre: "Cuivre chantant",
+    description: "Un cuivre qui chante doucement quand on le touche." }
+];
+/* 4e matière — SOUVENIR DE T1 (intégration sprint 21 nov. 2026, sur la copie
+   seulement) : le « Bois d'aurore » rapporté du tableau T1 (Le saut des
+   années 1990) est gardé dans la sauvegarde hp-pont, liste souvenirsF3,
+   entrée { id: "bois-aurore", nom: "Bois d'aurore", tableau: "T1" }.
+   Elle ne s'ajoute aux matières QUE si ce souvenir est présent : sans
+   voyage, les 3 matières de la v1 restent seules — le souvenir est un
+   bonus, jamais une obligation (brief voyage, 17 nov.). MATIERES reste à 3. */
+var MATIERE_BOIS_AURORE = { id: "bois-aurore", titre: "Bois d'aurore",
+  description: "Un bois couleur d'aurore, rapporté du voyage des années 1990 (T1)." };
+function aSouvenirBoisAurore(etat) {
+  if (!etat || !etat.souvenirsF3) return false;
+  for (var i = 0; i < etat.souvenirsF3.length; i++) {
+    if (etat.souvenirsF3[i] && etat.souvenirsF3[i].id === "bois-aurore") return true;
+  }
+  return false;
+}
+function matieresDisponibles(etat) {
+  var liste = MATIERES.slice();
+  if (aSouvenirBoisAurore(etat)) liste.push(MATIERE_BOIS_AURORE);
+  return liste;
+}
+function trouverMatiere(id) {
+  var m = trouver(MATIERES, id);
+  if (m) return m;
+  if (id === "bois-aurore") return MATIERE_BOIS_AURORE;
+  return null;
+}
+var MESSAGES_PRETS = [
+  { id: "joyeuses-fetes", texte: "Joyeuses Fêtes !" },
+  { id: "pour-toi", texte: "Pour toi, avec tout mon cœur." },
+  { id: "annee-douce", texte: "Que l'année soit douce comme un cadeau." }
+];
+var MESSAGE_DEFAUT = "Joyeuses Fêtes !";
+var DESTINATAIRE_DEFAUT = "Quelqu'un de spécial";
+var PAPIERS = [
+  { id: "aurore", titre: "Papier aurore",
+    description: "Des couleurs du ciel du matin." },
+  { id: "flocon", titre: "Papier flocon",
+    description: "Des flocons qui ne fondent jamais." },
+  { id: "foret", titre: "Papier forêt",
+    description: "Des sapins et des étoiles de bois." }
+];
+var RUBANS = [
+  { id: "dore", titre: "Ruban doré" },
+  { id: "rouge", titre: "Ruban rouge" },
+  { id: "bleu-nuit", titre: "Ruban bleu nuit" }
+];
+var NOMBRE_CHANDELLES = 3;
+var LIMITE_MESSAGE = 120;
+var LIMITE_PRENOM = 20;
+var ETAPES = ["entree", "choisir", "assembler", "personnaliser", "emballer", "chandelles", "sceller", "fini"];
+
+function creerPartie() {
+  return {
+    etape: "entree",
+    cadeau: null, matiere: null,
+    assemblage: null,
+    tempsAssemblageSecondes: null,
+    messagePret: null, messageLibre: "",
+    destinataire: "",
+    papier: null, ruban: null,
+    chandellesAllumees: 0,
+    teleportations: 0,
+    bon: null, termine: false,
+    debutMs: 0, finMs: 0
+  };
+}
+function refuser(raison) { return { ok: false, raison: raison }; }
+function trouver(liste, id) {
+  for (var i = 0; i < liste.length; i++) { if (liste[i].id === id) return liste[i]; }
+  return null;
+}
+
+/* --- Ouverture : tout décembre (décision d'HP). Hors décembre, avant-première
+   (le tableau reste jouable pour le test) — question ouverte pour HP : bloquer
+   ou laisser l'avant-première ? Mois JavaScript : 11 = décembre. --- */
+function etatOuverture(mois) {
+  if (mois === 11) {
+    return { etat: "ouvert",
+      libelle: "Ouvert tout décembre !" };
+  }
+  return { etat: "avant-premiere",
+    libelle: "Avant-première — ouvre en décembre." };
+}
+function dureeEstimee(debutMs, finMs) {
+  var secondes = Math.max(0, Math.floor((finMs - debutMs) / 1000));
+  var mn = Math.floor(secondes / 60);
+  var reste = secondes - mn * 60;
+  return mn + " min " + (reste < 10 ? "0" : "") + reste + " s";
+}
+function genererIdCadeau() {
+  var lettres = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  var code = "";
+  for (var i = 0; i < 6; i++) {
+    code += lettres.charAt(Math.floor(Math.random() * lettres.length));
+  }
+  return "F3-" + code;
+}
+
+/* --- Assemblage : les pops (logique v2 intacte, mise en scène v3 dans la salle). Le joueur EST Turbo : chaque tap sur une
+   pièce qui passe assemble plus vite. 10 pièces = cadeau assemblé.
+   Constantes exactes du design : vie d'un pop 2200 ms, spawn 900 ms / vitesse,
+   6 pops au plus, vitesse de 1.0 à 2.5. --- */
+var PIECES_CIBLE = 10;
+var POP_DUREE_MS = 2200;
+var POP_INTERVALLE_MS = 900;
+var POP_MAX = 6;
+var VITESSE_MIN = 1.0;
+var VITESSE_MAX = 2.5;
+var VITESSE_TAP = 0.15;
+var VITESSE_RATE = 0.3;
+var VITESSE_DECROISSANCE = 0.1;
+var GAGS_RATES = [
+  "VLAN ! Vis envolée !",
+  "CLAC ! Engrenage parti !",
+  "BOUM ! Pièce envolée !"
+];
+/* 3 ratés d'affilée = PANNE : le cadeau se démonte (échec drôle, finale 3 déc. 2026). */
+var PANNE_GAG = "PANNE ! Cadeau démonté !";
+var RATES_PANNE = 3;
+var REACTIONS_TAP = ["BIP !", "VROUM !", "CLAC !"];
+var EMOJIS_POPS = ["🔩", "⚙️", "⭐"];
+/* Phrase du but (v3) : en TU, sur l'écran d'entrée et dans la bulle de Turbo
+   au début de l'assemblage. Verdict d'HP, 23 nov. 06 h 40. */
+var PHRASE_BUT = "Tu es Turbo. Tape les pops, assemble vite !";
+function arrondirVitesse(v) { return Math.round(v * 100) / 100; }
+function creerAssemblage() {
+  return { pieces: 0, vitesse: 1.0, termine: false,
+    debutMs: 0, finMs: 0, popsTapes: 0, popsRates: 0,
+    ratesConsecutifs: 0, pannes: 0 };
+}
+function reactionTap(assemblage) {
+  return REACTIONS_TAP[assemblage.popsTapes % REACTIONS_TAP.length];
+}
+function gagAuHasard() {
+  return GAGS_RATES[Math.floor(Math.random() * GAGS_RATES.length)];
+}
+function tapPop(assemblage, maintenantMs) {
+  if (!assemblage || assemblage.termine) return refuser("assemble-termine");
+  assemblage.pieces += 1;
+  assemblage.popsTapes += 1;
+  assemblage.ratesConsecutifs = 0;
+  assemblage.vitesse = Math.min(VITESSE_MAX, arrondirVitesse(assemblage.vitesse + VITESSE_TAP));
+  if (assemblage.pieces >= PIECES_CIBLE) {
+    assemblage.termine = true;
+    assemblage.finMs = maintenantMs || 0;
+  }
+  return { ok: true, pieces: assemblage.pieces, vitesse: assemblage.vitesse,
+    termine: assemblage.termine, reaction: reactionTap(assemblage) };
+}
+function raterPop(assemblage) {
+  if (!assemblage || assemblage.termine) return refuser("assemble-termine");
+  assemblage.popsRates += 1;
+  assemblage.ratesConsecutifs += 1;
+  if (assemblage.ratesConsecutifs >= RATES_PANNE) {
+    assemblage.pieces = 0;
+    assemblage.vitesse = VITESSE_MIN;
+    assemblage.ratesConsecutifs = 0;
+    assemblage.pannes += 1;
+    return { ok: true, pieces: 0, vitesse: VITESSE_MIN, gag: PANNE_GAG, panne: true };
+  }
+  assemblage.pieces = Math.max(0, assemblage.pieces - 1);
+  assemblage.vitesse = Math.max(VITESSE_MIN, arrondirVitesse(assemblage.vitesse - VITESSE_RATE));
+  return { ok: true, pieces: assemblage.pieces, vitesse: assemblage.vitesse, gag: gagAuHasard(), panne: false };
+}
+function ticVitesse(assemblage, secondes) {
+  if (!assemblage || assemblage.termine) return assemblage ? assemblage.vitesse : VITESSE_MIN;
+  assemblage.vitesse = Math.max(VITESSE_MIN,
+    arrondirVitesse(assemblage.vitesse - VITESSE_DECROISSANCE * secondes));
+  return assemblage.vitesse;
+}
+function tempsAssemblage(assemblage) {
+  if (!assemblage || !assemblage.termine || !assemblage.debutMs || !assemblage.finMs) return null;
+  return Math.max(0, Math.round((assemblage.finMs - assemblage.debutMs) / 1000));
+}
+function lancerAssemblage(partie) {
+  if (partie.termine) return refuser("termine");
+  if (partie.etape !== "choisir") return refuser("pas-etape-choisir");
+  if (!partie.cadeau) return refuser("cadeau-non-choisi");
+  partie.assemblage = creerAssemblage();
+  partie.etape = "assembler";
+  return { ok: true };
+}
+
+/* --- Actions, dans l'ordre. Chacune refuse si l'étape n'est pas la bonne. --- */
+function choisirCadeau(partie, cadeauId) {
+  if (partie.termine) return refuser("termine");
+  if (partie.etape !== "choisir") return refuser("pas-etape-choisir");
+  if (!trouver(CADEAUX, cadeauId)) return refuser("cadeau-inconnu");
+  partie.cadeau = cadeauId;
+  return { ok: true };
+}
+/* La téléportation (an 3120 : le cadeau se déplace tout seul, avec distorsion)
+   fait passer d'une station à la suivante. */
+function teleporter(partie, destination) {
+  if (partie.termine) return refuser("termine");
+  if (destination === "personnaliser" && partie.etape === "assembler" &&
+      partie.assemblage && partie.assemblage.termine) {
+    partie.etape = "personnaliser";
+    partie.teleportations += 1;
+    partie.tempsAssemblageSecondes = tempsAssemblage(partie.assemblage);
+    return { ok: true, destination: destination };
+  }
+  if (destination === "emballer" && partie.etape === "personnaliser" && partie.matiere) {
+    partie.etape = "emballer";
+    partie.teleportations += 1;
+    return { ok: true, destination: destination };
+  }
+  return refuser("teleportation-impossible");
+}
+function choisirMatiere(partie, matiereId, etat) {
+  if (partie.termine) return refuser("termine");
+  if (partie.etape !== "personnaliser") return refuser("pas-etape-personnaliser");
+  if (matiereId === "bois-aurore" && !aSouvenirBoisAurore(etat)) return refuser("matiere-non-debloquee");
+  if (!trouverMatiere(matiereId)) return refuser("matiere-inconnue");
+  partie.matiere = matiereId;
+  return { ok: true };
+}
+function choisirMessagePret(partie, messageId) {
+  if (partie.termine) return refuser("termine");
+  if (partie.etape !== "personnaliser") return refuser("pas-etape-personnaliser");
+  if (!trouver(MESSAGES_PRETS, messageId)) return refuser("message-inconnu");
+  partie.messagePret = messageId;
+  partie.messageLibre = "";
+  return { ok: true };
+}
+function choisirMessageLibre(partie, texte) {
+  if (partie.termine) return refuser("termine");
+  if (partie.etape !== "personnaliser") return refuser("pas-etape-personnaliser");
+  var propre = (texte || "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+  if (propre.length > LIMITE_MESSAGE) return refuser("message-trop-long");
+  partie.messageLibre = propre;
+  if (propre) partie.messagePret = null;
+  return { ok: true, longueur: propre.length };
+}
+function nommerDestinataire(partie, nom) {
+  if (partie.termine) return refuser("termine");
+  if (partie.etape !== "personnaliser") return refuser("pas-etape-personnaliser");
+  var propre = (nom || "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+  if (propre.length > LIMITE_PRENOM) return refuser("prenom-trop-long");
+  partie.destinataire = propre;
+  return { ok: true };
+}
+function messageFinal(partie) {
+  if (partie.messageLibre) return partie.messageLibre;
+  if (partie.messagePret) {
+    var m = trouver(MESSAGES_PRETS, partie.messagePret);
+    if (m) return m.texte;
+  }
+  return MESSAGE_DEFAUT;
+}
+function destinataireFinal(partie) {
+  return partie.destinataire ? partie.destinataire : DESTINATAIRE_DEFAUT;
+}
+function choisirPapier(partie, papierId) {
+  if (partie.termine) return refuser("termine");
+  if (partie.etape !== "emballer") return refuser("pas-etape-emballer");
+  if (!trouver(PAPIERS, papierId)) return refuser("papier-inconnu");
+  partie.papier = papierId;
+  return { ok: true };
+}
+function choisirRuban(partie, rubanId) {
+  if (partie.termine) return refuser("termine");
+  if (partie.etape !== "emballer") return refuser("pas-etape-emballer");
+  if (!trouver(RUBANS, rubanId)) return refuser("ruban-inconnu");
+  partie.ruban = rubanId;
+  return { ok: true };
+}
+/* Étincelle allume TOUTES les chandelles de la fabrique (mots d'HP).
+   Un seul geste du joueur : demander à Étincelle. */
+function allumerChandelles(partie) {
+  if (partie.termine) return refuser("termine");
+  if (partie.etape !== "emballer") return refuser("pas-etape-emballer");
+  if (!partie.papier || !partie.ruban) return refuser("emballage-incomplet");
+  partie.chandellesAllumees = NOMBRE_CHANDELLES;
+  partie.etape = "chandelles";
+  return { ok: true, chandelles: NOMBRE_CHANDELLES };
+}
+function scellerCadeau(partie) {
+  if (partie.termine) return refuser("termine");
+  if (partie.etape !== "chandelles") return refuser("pas-etape-chandelles");
+  if (partie.chandellesAllumees < NOMBRE_CHANDELLES) return refuser("chandelles-eteintes");
+  var cadeau = trouver(CADEAUX, partie.cadeau);
+  var matiere = trouverMatiere(partie.matiere);
+  var papier = trouver(PAPIERS, partie.papier);
+  var ruban = trouver(RUBANS, partie.ruban);
+  partie.bon = {
+    id: genererIdCadeau(),
+    tempsAssemblage: (partie.tempsAssemblageSecondes == null)
+      ? tempsAssemblage(partie.assemblage) : partie.tempsAssemblageSecondes,
+    cadeau: cadeau ? cadeau.titre : "",
+    matiere: matiere ? matiere.titre : "",
+    message: messageFinal(partie),
+    destinataire: destinataireFinal(partie),
+    papier: papier ? papier.titre : "",
+    ruban: ruban ? ruban.titre : "",
+    date: horodatage(),
+    statut: "gardé dans l'atelier — en attente de F2"
+  };
+  partie.termine = true;
+  partie.etape = "fini";
+  return { ok: true, bon: partie.bon };
+}
+/* --- POINT D'EXTENSION F2 (documenté, non construit) ---
+   Quand le bureau du Facteur doux (F2) existera, la remise appellera
+   remettreAF2(bon) avec le bon de remise ci-dessus : le cadeau accompagnera
+   alors la carte par courriel, comme décidé par HP. Aujourd'hui F2 n'existe
+   pas : la fonction refuse honnêtement, sans simuler un envoi réel. */
+function remettreAF2(partie) {
+  if (!partie.termine || !partie.bon) return refuser("cadeau-non-pret");
+  return refuser("f2-non-construit");
+}
+function texteBon(bon) {
+  if (!bon) return "";
+  return "Bon de remise — L'atelier de l'an 3120\n" +
+    "Identifiant : " + bon.id + "\n" +
+    "Cadeau : " + bon.cadeau + " (" + bon.matiere + ")\n" +
+    "Message : " + bon.message + "\n" +
+    "Pour : " + bon.destinataire + "\n" +
+    "Emballage : " + bon.papier + ", " + bon.ruban + "\n" +
+    (bon.tempsAssemblage != null ? "Assemblé en " + bon.tempsAssemblage + " s\n" : "") +
+    "Fait le : " + bon.date + "\n" +
+    "Statut : " + bon.statut + "\n" +
+    "Ce bon accompagne la carte du Facteur doux (F2) quand le bureau ouvrira.";
+}
+
+/* --- Sauvegarde : clé unique hp-pont, fusion, jamais d'effacement. --- */
+var CLE_SAUVEGARDE = "hp-pont";
+function horodatage() {
+  try { return new Date().toISOString(); } catch (e) { return "sans-date"; }
+}
+function fusionnerVisite(etat, urlEntree) {
+  var base = (etat && typeof etat === "object") ? etat : {};
+  var visited = {};
+  var k;
+  if (base.visited) { for (k in base.visited) visited[k] = base.visited[k]; }
+  visited.F3 = { date: horodatage(), urlEntree: urlEntree || "" };
+  var sortie = {};
+  for (k in base) sortie[k] = base[k];
+  sortie.visited = visited;
+  return sortie;
+}
+function fusionnerTermine(etat) {
+  var base = (etat && typeof etat === "object") ? etat : {};
+  var termine = {};
+  var k;
+  if (base.termine) { for (k in base.termine) termine[k] = base.termine[k]; }
+  termine.F3 = { date: horodatage() };
+  var sortie = {};
+  for (k in base) sortie[k] = base[k];
+  sortie.termine = termine;
+  return sortie;
+}
+function fusionnerCadeau(etat, bon) {
+  var base = (etat && typeof etat === "object") ? etat : {};
+  var cadeaux = [];
+  var k;
+  if (base.cadeauxF3) { for (var i = 0; i < base.cadeauxF3.length; i++) cadeaux.push(base.cadeauxF3[i]); }
+  cadeaux.push(bon);
+  var sortie = {};
+  for (k in base) sortie[k] = base[k];
+  sortie.cadeauxF3 = cadeaux;
+  return sortie;
+}
+/* Meilleur temps d'assemblage : fusion, jamais d'effacement. Ne garde que le
+   plus petit temps (secondes), avec sa date. */
+function fusionnerMeilleurTemps(etat, secondes) {
+  var base = (etat && typeof etat === "object") ? etat : {};
+  if (secondes == null) return base;
+  var k;
+  var meilleur = base.meilleurTempsAssemblageF3;
+  if (meilleur && typeof meilleur.secondes === "number" && meilleur.secondes <= secondes) {
+    return base;
+  }
+  var sortie = {};
+  for (k in base) sortie[k] = base[k];
+  sortie.meilleurTempsAssemblageF3 = { secondes: secondes, date: horodatage() };
+  return sortie;
+}
+function lireEtatSauvegarde(stockage) {
+  try {
+    var brut = stockage.getItem(CLE_SAUVEGARDE);
+    if (!brut) return {};
+    return JSON.parse(brut) || {};
+  } catch (e) { return {}; }
+}
+function ecrireEtatSauvegarde(stockage, etat) {
+  try { stockage.setItem(CLE_SAUVEGARDE, JSON.stringify(etat)); return true; }
+  catch (e) { return false; }
+}
+
+/* --- Navigateur : branchement DOM, sons WebAudio, mouvements. --- */
+if (typeof document !== "undefined") {
+  document.addEventListener("DOMContentLoaded", function () {
+    var partie = creerPartie();
+    /* Le chrono de visite démarre quand Turbo tape sur « Jouer ». */
+    var mouvementReduit = false;
+    try {
+      mouvementReduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    } catch (e) { mouvementReduit = false; }
+
+    /* Sauvegarde d'ouverture : fusion visited.F3, jamais d'effacement. */
+    try {
+      var etat0 = lireEtatSauvegarde(window.localStorage);
+      ecrireEtatSauvegarde(window.localStorage, fusionnerVisite(etat0, window.location.href));
+    } catch (e) { /* sauvegarde jamais bloquante */ }
+    /* État du pont relu pour les souvenirs (Bois d'aurore, T1) : jamais bloquant. */
+    var etatPont = {};
+    try { etatPont = lireEtatSauvegarde(window.localStorage); } catch (e) { etatPont = {}; }
+
+    /* Ouverture décembre / avant-première. */
+    var mois = 0;
+    try { mois = new Date().getMonth(); } catch (e) { mois = 0; }
+    var ouverture = etatOuverture(mois);
+    document.getElementById("alerte-decembre").textContent = ouverture.libelle;
+    document.getElementById("badge-decembre").textContent =
+      ouverture.etat === "ouvert" ? "Décembre" : "Avant-première";
+    /* Record à battre, visible dès l'entrée (finale 3 déc. 2026). */
+    (function afficherRecordEntree() {
+      var rec = etatPont.meilleurTempsAssemblageF3;
+      var nb = etatPont.cadeauxF3 ? etatPont.cadeauxF3.length : 0;
+      var txt = "";
+      if (rec && typeof rec.secondes === "number") txt += "🏆 Ton record : " + rec.secondes + " s — bats-le !";
+      if (nb > 0) txt += (txt ? " " : "") + nb + (nb > 1 ? " cadeaux" : " cadeau") + " sur 6.";
+      document.getElementById("record-entree").textContent = txt;
+    })();
+
+    var elParole = document.getElementById("parole");
+    var elEtincelle = document.getElementById("etincelle");
+    var elApercu = document.getElementById("apercu-cadeau");
+    var elStatut = document.getElementById("statut-atelier");
+    var elChrono = document.getElementById("chrono");
+    function dire(texte) { elParole.textContent = texte; }
+    function placerEtincelle(gauche, haut) {
+      elEtincelle.style.left = gauche; elEtincelle.style.top = haut;
+    }
+    function activerStation(id) {
+      var ids = ["station-choix", "station-assembler", "station-perso", "station-emballage"];
+      for (var i = 0; i < ids.length; i++) {
+        document.getElementById(ids[i]).classList.toggle("active", ids[i] === id);
+      }
+    }
+    activerStation("station-choix");
+
+    /* Écran d'entrée : Turbo se présente, le joueur tape sur « Jouer ». */
+    document.getElementById("btn-jouer").addEventListener("click", function () {
+      partie.debutMs = Date.now();
+      document.getElementById("btn-pause").disabled = false;
+      partie.etape = "choisir";
+      document.getElementById("panneau-entree").classList.add("etape-cachee");
+      document.getElementById("panneau-choix").classList.remove("etape-cachee");
+      document.getElementById("panneau-choix").scrollIntoView({ behavior: mouvementReduit ? "auto" : "smooth", block: "start" });
+      bip(660, 0.15, "sine", 0.12);
+      dire("Turbo est prêt ! Choisis !");
+      elStatut.textContent = "1/4 · Choisis !";
+    });
+
+    /* Chrono doux : information seulement, jamais une pression. */
+    setInterval(function () {
+      if (partie.termine || !partie.debutMs || enPause) return;
+      elChrono.textContent = "⏱ " + dureeEstimee(partie.debutMs, Date.now());
+    }, 1000);
+
+    /* Sons WebAudio originaux, créés au premier geste de l'utilisateur. */
+    var ctxAudio = null;
+    var sonActif = true;
+    function audio() {
+      if (!sonActif) return null;
+      try {
+        if (!ctxAudio) ctxAudio = new (window.AudioContext || window.webkitAudioContext)();
+        if (ctxAudio.state === "suspended") ctxAudio.resume();
+        return ctxAudio;
+      } catch (e) { return null; }
+    }
+    function bip(frequence, duree, type, volume) {
+      var ac = audio(); if (!ac) return;
+      try {
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.type = type || "sine"; o.frequency.value = frequence;
+        g.gain.setValueAtTime(volume || 0.12, ac.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + duree);
+        o.connect(g); g.connect(ac.destination);
+        o.start(); o.stop(ac.currentTime + duree);
+      } catch (e) { /* son jamais bloquant */ }
+    }
+    function tintement() { bip(523, 0.25, "sine", 0.12); setTimeout(function () { bip(659, 0.25, "sine", 0.12); }, 160); setTimeout(function () { bip(784, 0.4, "sine", 0.12); }, 320); }
+    function teleportSon() { bip(880, 0.2, "triangle", 0.1); setTimeout(function () { bip(1320, 0.3, "triangle", 0.1); }, 180); }
+    document.getElementById("btn-son").addEventListener("click", function () {
+      sonActif = !sonActif;
+      this.textContent = sonActif ? "🔊 Son" : "🔇 Son";
+      this.setAttribute("aria-pressed", sonActif ? "true" : "false");
+    });
+
+    /* --- Pause réelle (finale 3 déc. 2026) : bouton + pause auto quand
+       l'onglet est caché. Les pops sont gelés (temps restant gardé), la
+       descente de vitesse et le chrono s'arrêtent, et le temps de pause ne
+       compte ni dans le chrono ni dans le temps d'assemblage. --- */
+    var enPause = false;
+    var pauseDebutMs = 0;
+    var popsGeles = [];
+    var elVoilePause = document.getElementById("voile-pause");
+    var elBtnPause = document.getElementById("btn-pause");
+    function demarrerDecroissance() {
+      if (delaiDecroissance) clearInterval(delaiDecroissance);
+      delaiDecroissance = setInterval(function () {
+        if (!assemblageActif || !partie.assemblage || partie.assemblage.termine) return;
+        if (Date.now() - dernierTapMs >= 1000) {
+          ticVitesse(partie.assemblage, 1);
+          majCompteurs();
+        }
+      }, 1000);
+    }
+    function mettrePause() {
+      if (enPause || !partie.debutMs || partie.termine) return;
+      enPause = true;
+      pauseDebutMs = Date.now();
+      assemblageActif = false;
+      if (delaiDecroissance) { clearInterval(delaiDecroissance); delaiDecroissance = null; }
+      popsGeles = [];
+      for (var i = 0; i < popsEnCours.length; i++) {
+        var fiche = popsEnCours[i];
+        clearTimeout(fiche.expireId);
+        fiche.resteMs = Math.max(0, fiche.finMs - pauseDebutMs);
+        popsGeles.push(fiche);
+      }
+      elVoilePause.classList.remove("etape-cachee");
+      elBtnPause.textContent = "▶ Reprendre";
+      elBtnPause.setAttribute("aria-pressed", "true");
+    }
+    function reprendre() {
+      if (!enPause) return;
+      var dureePause = Date.now() - pauseDebutMs;
+      enPause = false;
+      partie.debutMs += dureePause;
+      if (partie.assemblage) partie.assemblage.debutMs += dureePause;
+      dernierTapMs = Date.now();
+      popsGeles.forEach(function (fiche) {
+        fiche.finMs = Date.now() + fiche.resteMs;
+        fiche.expireId = setTimeout(function () {
+          retirerFiche(fiche);
+          expirerPop(fiche.bouton, partie.assemblage);
+        }, fiche.resteMs);
+      });
+      popsGeles = [];
+      elVoilePause.classList.add("etape-cachee");
+      elBtnPause.textContent = "⏸ Pause";
+      elBtnPause.setAttribute("aria-pressed", "false");
+      if (partie.etape === "assembler" && partie.assemblage && !partie.assemblage.termine) {
+        assemblageActif = true;
+        planifierPop();
+        demarrerDecroissance();
+      }
+    }
+    elBtnPause.addEventListener("click", function () {
+      if (enPause) reprendre(); else mettrePause();
+    });
+    document.getElementById("btn-reprendre").addEventListener("click", reprendre);
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) mettrePause();
+    });
+
+    /* Retour au portail : lien direct, en 1 tap (finale 3 déc. 2026). */
+    document.getElementById("btn-retour").addEventListener("click", function () {
+      window.location.href = "../portail/index.html";
+    });
+
+    /* --- Station 1 : choisir --- */
+    var elCadeaux = document.getElementById("cadeaux");
+    var elDesc = document.getElementById("description-cadeau");
+    var elBtnAssembler = document.getElementById("btn-assembler");
+    CADEAUX.forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "choix"; b.dataset.cadeau = c.id;
+      b.textContent = "🎁 " + c.titre;
+      b.addEventListener("click", function () {
+        var r = choisirCadeau(partie, c.id);
+        if (!r.ok) return;
+        bip(660, 0.15, "sine", 0.12);
+        var boutons = elCadeaux.querySelectorAll("button");
+        for (var i = 0; i < boutons.length; i++) boutons[i].classList.toggle("choisi", boutons[i] === b);
+        elDesc.textContent = "🔍 " + c.description;
+        elBtnAssembler.disabled = false;
+        elApercu.textContent = "🎁 " + c.titre;
+        elApercu.classList.add("visible");
+        dire("Choisi : " + c.titre + " !");
+        elStatut.textContent = "1/4 · Assemble !";
+      });
+      elCadeaux.appendChild(b);
+    });
+
+    /* --- Téléportations --- */
+    function animerTeleportation(suivant) {
+      teleportSon();
+      elApercu.classList.add("en-teleportation");
+      setTimeout(function () {
+        elApercu.classList.remove("en-teleportation");
+        suivant();
+      }, mouvementReduit ? 0 : 900);
+    }
+    /* --- Station 2 : assembler (le cœur de la v3 : UNE SEULE SALLE) --- */
+    var elAtelier = document.getElementById("atelier");
+    var elZonePops = document.getElementById("zone-pops");
+    var elCompteurPieces = document.getElementById("compteur-pieces");
+    var elJaugeVitesse = document.getElementById("jauge-vitesse");
+    var elBulleLutin = document.getElementById("bulle-lutin");
+    var elBullePanneau = document.getElementById("bulle-panneau");
+    var elTelAssemblage = document.getElementById("btn-teleporter-assemblage");
+    var elPanneauAssemblage = document.getElementById("panneau-assemblage");
+    var elBande = document.getElementById("bande-assemblage");
+    var elCompteurSalle = document.getElementById("compteur-salle");
+    var elPiecesCadeau = document.getElementById("pieces-cadeau");
+    var elIconeCadeau = document.getElementById("cadeau-icone");
+    var elTitreCadeauSalle = document.getElementById("titre-cadeau-salle");
+    var brasTurbo = document.querySelectorAll("#turbo .bras");
+    var assemblageActif = false;
+    var dernierTapMs = 0;
+    var popsVivants = 0;
+    var popsEnCours = [];
+    var numeroPop = 0;
+    var delaiDecroissance = null;
+    var elCri = document.getElementById("onomatopee");
+    function bulleLutin(texte) {
+      elBulleLutin.textContent = texte;
+      elBullePanneau.textContent = texte;
+    }
+    /* v4 — onomatopée BD dans la salle : le cri remplace la phrase. */
+    function criBD(texte) {
+      if (!elCri) return;
+      elCri.textContent = texte;
+      elCri.classList.remove("visible");
+      void elCri.offsetWidth;
+      elCri.classList.add("visible");
+    }
+    /* Le cadeau prend forme sur l'établi, dans la salle : les 10
+       emplacements se remplissent un par un (🔩 ⚙️ ⭐ en rotation, comme les
+       pops) ; un pop raté vide le dernier emplacement ; à 10 pièces la
+       boîte 📦 devient le cadeau 🎁. Lecture directe de l'état pur. */
+    function majCadeauEnCours() {
+      var a = partie.assemblage;
+      if (!a) return;
+      var cases = elPiecesCadeau.querySelectorAll(".piece-cadeau");
+      for (var i = 0; i < cases.length; i++) {
+        if (i < a.pieces) {
+          cases[i].textContent = EMOJIS_POPS[i % EMOJIS_POPS.length];
+          cases[i].classList.add("remplie");
+        } else {
+          cases[i].textContent = "○";
+          cases[i].classList.remove("remplie");
+        }
+      }
+      elIconeCadeau.textContent = a.termine ? "🎁" : "📦";
+      elBande.classList.toggle("termine", a.termine);
+      if (a.termine) {
+        elCompteurSalle.textContent = "🎁 !";
+      } else {
+        elCompteurSalle.textContent = a.pieces + " / " + PIECES_CIBLE +
+          " · ×" + a.vitesse.toFixed(1);
+      }
+    }
+    function majCompteurs() {
+      var a = partie.assemblage;
+      if (!a) return;
+      elCompteurPieces.textContent = "Pièces : " + a.pieces + " / " + PIECES_CIBLE;
+      elJaugeVitesse.textContent = "Vitesse : ×" + a.vitesse.toFixed(1);
+      var duree = (0.6 / a.vitesse).toFixed(2) + "s";
+      for (var i = 0; i < brasTurbo.length; i++) brasTurbo[i].style.animationDuration = duree;
+      /* v4 — six bras : 2 actifs au départ, un de plus par pièce, 6 à 10. */
+      var brasActifs = a.termine ? brasTurbo.length : Math.max(2, Math.min(brasTurbo.length, a.pieces));
+      for (var j = 0; j < brasTurbo.length; j++) brasTurbo[j].classList.toggle("actif", j < brasActifs);
+      majCadeauEnCours();
+    }
+    function secousse() {
+      if (mouvementReduit) return;
+      elPanneauAssemblage.classList.remove("secousse");
+      elBande.classList.remove("secousse");
+      void elPanneauAssemblage.offsetWidth;
+      elPanneauAssemblage.classList.add("secousse");
+      elBande.classList.add("secousse");
+      setTimeout(function () {
+        elPanneauAssemblage.classList.remove("secousse");
+        elBande.classList.remove("secousse");
+      }, 220);
+    }
+    function retirerFiche(fiche) {
+      var i = popsEnCours.indexOf(fiche);
+      if (i !== -1) popsEnCours.splice(i, 1);
+    }
+    /* Un pop qui expire : raté (ou PANNE après 3 ratés d'affilée). */
+    function expirerPop(b, a) {
+      if (!b.parentNode) return;
+      b.remove();
+      popsVivants -= 1;
+      var r = raterPop(a);
+      if (!r.ok) return;
+      bip(160, 0.25, "sawtooth", 0.1);
+      bulleLutin(r.gag);
+      criBD(r.panne ? "PANNE !" : "RATÉ !");
+      secousse();
+      majCompteurs();
+    }
+    function creerPop() {
+      var a = partie.assemblage;
+      if (!a || a.termine || popsVivants >= POP_MAX) return;
+      var emoji = EMOJIS_POPS[numeroPop % EMOJIS_POPS.length];
+      numeroPop += 1;
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "pop";
+      b.textContent = emoji;
+      b.setAttribute("aria-label", "Pièce à assembler");
+      var largeur = Math.max(56, elZonePops.clientWidth - 56);
+      var hauteur = Math.max(56, elZonePops.clientHeight - 56);
+      b.style.left = Math.floor(Math.random() * largeur) + "px";
+      b.style.top = Math.floor(Math.random() * hauteur) + "px";
+      popsVivants += 1;
+      var fiche = { bouton: b, finMs: Date.now() + POP_DUREE_MS,
+        resteMs: POP_DUREE_MS, expireId: 0 };
+      fiche.expireId = setTimeout(function () {
+        retirerFiche(fiche);
+        expirerPop(b, a);
+      }, POP_DUREE_MS);
+      popsEnCours.push(fiche);
+      b.addEventListener("click", function () {
+        clearTimeout(fiche.expireId);
+        retirerFiche(fiche);
+        if (!b.parentNode) return;
+        b.remove();
+        popsVivants -= 1;
+        dernierTapMs = Date.now();
+        var r = tapPop(a, Date.now());
+        if (!r.ok) return;
+        bip(880, 0.12, "sine", 0.12);
+        bulleLutin(r.reaction);
+        criBD(r.reaction);
+        majCompteurs();
+        if (r.termine) finirAssemblage();
+      });
+      elZonePops.appendChild(b);
+    }
+    function planifierPop() {
+      if (!assemblageActif || !partie.assemblage || partie.assemblage.termine) return;
+      creerPop();
+      setTimeout(planifierPop, Math.round(POP_INTERVALLE_MS / partie.assemblage.vitesse));
+    }
+    function finirAssemblage() {
+      assemblageActif = false;
+      if (delaiDecroissance) { clearInterval(delaiDecroissance); delaiDecroissance = null; }
+      var secondes = tempsAssemblage(partie.assemblage);
+      tintement();
+      bulleLutin("🎁 " + secondes + " s !");
+      criBD("🎁 !");
+      /* La salle redevient complète : téléporteur et aperçu reviennent,
+         la bande garde le cadeau terminé (« Assemblé en X s »). */
+      elAtelier.classList.remove("en-assemblage");
+      elCompteurSalle.textContent = "🎁 " + secondes + " s !";
+      elTelAssemblage.disabled = false;
+      dire("Assemblé en " + secondes + " s ! Téléporte !");
+      elStatut.textContent = "2/4 · Assemblé ! Téléporte !";
+      elPanneauAssemblage.scrollIntoView({ behavior: mouvementReduit ? "auto" : "smooth", block: "start" });
+    }
+    elBtnAssembler.addEventListener("click", function () {
+      var r = lancerAssemblage(partie);
+      if (!r.ok) return;
+      elBtnAssembler.disabled = true;
+      partie.assemblage.debutMs = Date.now();
+      dernierTapMs = Date.now();
+      assemblageActif = true;
+      /* v3 — UNE SEULE SALLE : la scène reste visible, Turbo reste dans
+         l'atelier, les pops sont dans la salle, le cadeau prend forme sur
+         l'établi. On fait défiler la SALLE (pas le panneau) à l'écran. */
+      var cadeauChoisi = trouver(CADEAUX, partie.cadeau);
+      elTitreCadeauSalle.textContent = cadeauChoisi ? cadeauChoisi.titre : "Cadeau en cours";
+      elAtelier.classList.add("en-assemblage");
+      majCompteurs();
+      bulleLutin(PHRASE_BUT);
+      criBD("VROUM !");
+      elPanneauAssemblage.classList.remove("etape-cachee");
+      elAtelier.scrollIntoView({ behavior: mouvementReduit ? "auto" : "smooth", block: "start" });
+      activerStation("station-assembler");
+      dire("Tape les pops !");
+      elStatut.textContent = "2/4 · Tape les pops !";
+      planifierPop();
+      demarrerDecroissance();
+    });
+    elTelAssemblage.addEventListener("click", function () {
+      var r = teleporter(partie, "personnaliser");
+      if (!r.ok) return;
+      animerTeleportation(function () {
+        document.getElementById("panneau-perso").classList.remove("etape-cachee");
+        document.getElementById("panneau-perso").scrollIntoView({ behavior: mouvementReduit ? "auto" : "smooth", block: "start" });
+        placerEtincelle("46%", "30%");
+        activerStation("station-perso");
+        dire("Assemblé en " + partie.tempsAssemblageSecondes + " s ! Personnalise !");
+        elStatut.textContent = "3/4 · Personnalise !";
+      });
+    });
+
+    /* --- Station 2 : personnaliser --- */
+    var elMatieres = document.getElementById("matieres");
+    var elTel2 = document.getElementById("btn-teleporter-2");
+    /* 4 matières si le souvenir de T1 est présent, sinon les 3 de la v1. */
+    matieresDisponibles(etatPont).forEach(function (m) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "choix"; b.dataset.matiere = m.id;
+      b.textContent = "✨ " + m.titre;
+      b.addEventListener("click", function () {
+        var r = choisirMatiere(partie, m.id, etatPont);
+        if (!r.ok) return;
+        bip(660, 0.15, "sine", 0.12);
+        var boutons = elMatieres.querySelectorAll("button");
+        for (var i = 0; i < boutons.length; i++) boutons[i].classList.toggle("choisi", boutons[i] === b);
+        elTel2.disabled = false;
+        dire("Peint : " + m.titre + " !");
+      });
+      elMatieres.appendChild(b);
+    });
+    document.getElementById("note-souvenir").textContent = aSouvenirBoisAurore(etatPont)
+      ? "✨ Bois d'aurore débloqué (T1) !"
+      : "T1 terminé = 4e matière !";
+    var elMessages = document.getElementById("messages-prets");
+    MESSAGES_PRETS.forEach(function (m) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "choix"; b.dataset.message = m.id;
+      b.textContent = "💌 « " + m.texte + " »";
+      b.addEventListener("click", function () {
+        var r = choisirMessagePret(partie, m.id);
+        if (!r.ok) return;
+        bip(660, 0.15, "sine", 0.12);
+        var boutons = elMessages.querySelectorAll("button");
+        for (var i = 0; i < boutons.length; i++) boutons[i].classList.toggle("choisi", boutons[i] === b);
+        document.getElementById("message-libre").value = "";
+        document.getElementById("compte-message").textContent = "0";
+      });
+      elMessages.appendChild(b);
+    });
+    var elMessageLibre = document.getElementById("message-libre");
+    elMessageLibre.addEventListener("input", function () {
+      var r = choisirMessageLibre(partie, elMessageLibre.value);
+      document.getElementById("compte-message").textContent = String(elMessageLibre.value.length);
+      if (r.ok && elMessageLibre.value.replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "")) {
+        var boutons = elMessages.querySelectorAll("button");
+        for (var i = 0; i < boutons.length; i++) boutons[i].classList.remove("choisi");
+      }
+    });
+    document.getElementById("destinataire").addEventListener("input", function () {
+      nommerDestinataire(partie, this.value);
+    });
+    elTel2.addEventListener("click", function () {
+      var r = teleporter(partie, "emballer");
+      if (!r.ok) return;
+      animerTeleportation(function () {
+        document.getElementById("panneau-emballage").classList.remove("etape-cachee");
+        document.getElementById("panneau-emballage").scrollIntoView({ behavior: mouvementReduit ? "auto" : "smooth", block: "start" });
+        placerEtincelle("46%", "55%");
+        activerStation("station-emballage");
+        dire("Emballe !");
+        elStatut.textContent = "4/4 · Emballe !";
+      });
+    });
+
+    /* --- Station 3 : emballer --- */
+    var elPapiers = document.getElementById("papiers");
+    var elRubans = document.getElementById("rubans");
+    var elBtnChandelles = document.getElementById("btn-chandelles");
+    var elBtnSceller = document.getElementById("btn-sceller");
+    function verifierEmballage() {
+      elBtnChandelles.disabled = !(partie.papier && partie.ruban);
+    }
+    PAPIERS.forEach(function (p) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "choix"; b.dataset.papier = p.id;
+      b.textContent = "🎀 " + p.titre;
+      b.addEventListener("click", function () {
+        var r = choisirPapier(partie, p.id);
+        if (!r.ok) return;
+        bip(660, 0.15, "sine", 0.12);
+        var boutons = elPapiers.querySelectorAll("button");
+        for (var i = 0; i < boutons.length; i++) boutons[i].classList.toggle("choisi", boutons[i] === b);
+        verifierEmballage();
+      });
+      elPapiers.appendChild(b);
+    });
+    RUBANS.forEach(function (r0) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "choix"; b.dataset.ruban = r0.id;
+      b.textContent = "🎀 " + r0.titre;
+      b.addEventListener("click", function () {
+        var r = choisirRuban(partie, r0.id);
+        if (!r.ok) return;
+        bip(660, 0.15, "sine", 0.12);
+        var boutons = elRubans.querySelectorAll("button");
+        for (var i = 0; i < boutons.length; i++) boutons[i].classList.toggle("choisi", boutons[i] === b);
+        verifierEmballage();
+      });
+      elRubans.appendChild(b);
+    });
+    elBtnChandelles.addEventListener("click", function () {
+      var r = allumerChandelles(partie);
+      if (!r.ok) return;
+      tintement();
+      var delais = mouvementReduit ? [0, 0, 0] : [0, 450, 900];
+      for (var i = 1; i <= NOMBRE_CHANDELLES; i++) {
+        (function (n, delai) {
+          setTimeout(function () {
+            document.getElementById("chandelle-" + n).classList.add("allumee");
+            document.getElementById("statut-chandelles").textContent = "Chandelles : " + n + " / 3";
+            placerEtincelle(n === 1 ? "8%" : (n === 2 ? "46%" : "84%"), "2%");
+            if (n === NOMBRE_CHANDELLES) {
+              elBtnSceller.disabled = false;
+              document.getElementById("pixel-atelier").classList.add("eveillee");
+              dire("✨ 3 chandelles ! Scelle !");
+            }
+          }, delai);
+        })(i, delais[i - 1]);
+      }
+    });
+    elBtnSceller.addEventListener("click", function () {
+      partie.finMs = Date.now();
+      var r = scellerCadeau(partie);
+      if (!r.ok) return;
+      tintement();
+      var estRecord = false;
+      try {
+        var etat = lireEtatSauvegarde(window.localStorage);
+        etat = fusionnerCadeau(etat, r.bon);
+        etat = fusionnerTermine(etat);
+        etat = fusionnerMeilleurTemps(etat, r.bon.tempsAssemblage);
+        ecrireEtatSauvegarde(window.localStorage, etat);
+        estRecord = !!(etat.meilleurTempsAssemblageF3 &&
+          r.bon.tempsAssemblage != null &&
+          etat.meilleurTempsAssemblageF3.secondes === r.bon.tempsAssemblage);
+      } catch (e) { /* sauvegarde jamais bloquante */ }
+      var bon = r.bon;
+      document.getElementById("bon-remise").innerHTML =
+        "<b>Bon de remise — " + bon.id + "</b><br>" +
+        "🎁 Cadeau : " + bon.cadeau + " (" + bon.matiere + ")<br>" +
+        "💌 Message : « " + bon.message + " »<br>" +
+        "👤 Pour : " + bon.destinataire + "<br>" +
+        "🎀 Emballage : " + bon.papier + ", " + bon.ruban + "<br>" +
+        (bon.tempsAssemblage != null ? "🔧 Assemblé en " + bon.tempsAssemblage + " s<br>" : "") +
+        "⏱️ Fait en " + dureeEstimee(partie.debutMs, partie.finMs) + "<br>" +
+        "📌 Statut : " + bon.statut;
+      var etatFin = (typeof etat !== "undefined" && etat) ? etat : null;
+      var recordSecondes = (etatFin && etatFin.meilleurTempsAssemblageF3)
+        ? etatFin.meilleurTempsAssemblageF3.secondes : null;
+      var nbCadeaux = (etatFin && etatFin.cadeauxF3) ? etatFin.cadeauxF3.length : 1;
+      document.getElementById("record-assemblage").textContent =
+        estRecord ? "🏆 Record !" : (recordSecondes != null ? "Record à battre : " + recordSecondes + " s" : "");
+      document.getElementById("bilan-fin").textContent =
+        "Bilan : assemblé en " + (bon.tempsAssemblage != null ? bon.tempsAssemblage : "?") + " s · " +
+        partie.assemblage.popsTapes + " pops tapés, " + partie.assemblage.popsRates +
+        (partie.assemblage.popsRates > 1 ? " ratés" : " raté") +
+        (partie.assemblage.pannes > 0 ? ", " + partie.assemblage.pannes + " panne" + (partie.assemblage.pannes > 1 ? "s" : "") : "") +
+        " · fait en " + dureeEstimee(partie.debutMs, partie.finMs) +
+        " · " + nbCadeaux + (nbCadeaux > 1 ? " cadeaux" : " cadeau") + " sur 6.";
+      document.getElementById("fin").classList.remove("etape-cachee");
+      document.getElementById("fin").scrollIntoView({ behavior: mouvementReduit ? "auto" : "smooth", block: "start" });
+      elChrono.textContent = "⏱ " + dureeEstimee(partie.debutMs, partie.finMs) + ".";
+      elStatut.textContent = "🎁 Scellé !";
+      dire("Il est prêt ! 🎁");
+    });
+
+    /* --- Remise à F2 : point d'extension, pas encore construit. --- */
+    document.getElementById("btn-f2").addEventListener("click", function () {
+      var r = remettreAF2(partie);
+      if (!r.ok) {
+        dire("F2 pas encore construit.");
+      }
+    });
+    document.getElementById("btn-exporter").addEventListener("click", function () {
+      if (!partie.bon) return;
+      try {
+        var blob = new Blob([texteBon(partie.bon)], { type: "text/plain;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url; a.download = "bon-de-remise-" + partie.bon.id + ".txt";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      } catch (e) { /* export jamais bloquant */ }
+    });
+    /* --- Partager (finale 3 déc. 2026) : défi en TU, score réel. --- */
+    document.getElementById("btn-partager").addEventListener("click", function () {
+      if (!partie.bon) return;
+      var textePartage = "J'ai assemblé « " + partie.bon.cadeau + " » en " + partie.bon.tempsAssemblage + " s dans L'atelier de l'an 3120 — bats mon score !";
+      var urlPartage = window.location.href;
+      function direCopie(ok) { dire(ok ? "Copié ! Colle-le où tu veux !" : "Copie impossible ici."); }
+      if (navigator.share) {
+        navigator.share({ title: "F3 — L'atelier de l'an 3120", text: textePartage, url: urlPartage })
+          .catch(function () { /* refus du partage = silence, jamais bloquant */ });
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textePartage + " " + urlPartage)
+          .then(function () { direCopie(true); }, function () { direCopie(false); });
+      } else {
+        direCopie(false);
+      }
+    });
+    document.getElementById("btn-rejouer").addEventListener("click", function () {
+      window.location.reload();
+    });
+  });
+}
+</script>
+</body>
+</html>

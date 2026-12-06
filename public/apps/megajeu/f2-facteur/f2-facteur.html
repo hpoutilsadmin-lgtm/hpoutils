@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF3E4">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E3A5F">
+<meta name="description" content="F2 — Le Bureau du Facteur Doux. Trie le courrier, écris des cartes de fête, garde ta collection. Méga Jeux : L'Étincelle.">
+<meta property="og:title" content="F2 — Le Bureau du Facteur Doux">
+<meta property="og:description" content="Trie le courrier du Facteur Doux, écris des cartes de fête et bats ton score. Méga Jeux HP.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="F2 — Le Bureau du Facteur Doux">
+<meta name="twitter:description" content="Trie le courrier, écris des cartes, bats mon score !">
+<title>F2 — Le Bureau du Facteur Doux — Méga Jeux</title>
+<style>
+/* Palette fermée HP : #D9A860 #8A5A2B #C9973F #FAF3E4 #1E3A5F #C0392B — rien d'autre. */
+:root{
+  --or:#D9A860; --brun:#8A5A2B; --orfonce:#C9973F; --creme:#FAF3E4;
+  --bleu:#1E3A5F; --rouge:#C0392B;
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+}
+*{box-sizing:border-box}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{
+  margin:0;min-height:100dvh;background:var(--creme);color:var(--bleu);
+  font-family:Georgia,"Times New Roman",serif;font-size:16px;line-height:1.5;
+}
+h1{font-size:26px;line-height:1.2;margin:.2em 0}
+h2{font-size:21px;margin:.4em 0}
+h3{font-size:17px;margin:.4em 0}
+p{font-size:15px;margin:.5em 0}
+small,.note{font-size:13px}
+button,a,[role="button"]{touch-action:manipulation}
+button,[role="button"]{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+input,textarea,select{font-size:16px}
+button{
+  font-family:inherit;font-size:16px;min-height:48px;min-width:48px;
+  padding:12px 18px;border-radius:14px;border:3px solid var(--brun);
+  background:var(--or);color:var(--bleu);cursor:pointer;font-weight:bold;
+  transition:transform 140ms var(--ease-out),opacity 140ms var(--ease-out),background 140ms ease;
+}
+button:active{transform:scale(0.97)}
+button:disabled{opacity:.55;cursor:not-allowed}
+button.secondaire{background:var(--creme);border-color:var(--orfonce)}
+button.danger{background:var(--rouge);color:var(--creme);border-color:var(--rouge)}
+button.bleu{background:var(--bleu);color:var(--creme);border-color:var(--bleu)}
+@media (hover:hover) and (pointer:fine){
+  button:hover{filter:brightness(1.06)}
+}
+:focus-visible{outline:3px solid var(--rouge);outline-offset:2px}
+.barre-haut{
+  position:sticky;top:0;z-index:20;display:flex;gap:8px;align-items:center;
+  padding:calc(8px + env(safe-area-inset-top)) 10px 8px;
+  background:var(--bleu);color:var(--creme);flex-wrap:wrap;
+}
+.barre-haut .titre{font-weight:bold;font-size:16px;flex:1;min-width:120px}
+.barre-haut a.retour{
+  display:inline-flex;align-items:center;min-height:48px;padding:10px 14px;
+  border-radius:14px;background:var(--or);color:var(--bleu);font-weight:bold;
+  text-decoration:none;font-size:15px;border:3px solid var(--brun);
+}
+.barre-haut a.retour:active{transform:scale(0.97)}
+.puce{
+  background:var(--or);color:var(--bleu);border-radius:999px;padding:8px 12px;
+  font-size:14px;font-weight:bold;white-space:nowrap;
+}
+.icone-btn{background:var(--creme);color:var(--bleu);border-color:var(--orfonce);padding:12px}
+main{max-width:920px;margin:0 auto;padding:12px 12px calc(24px + env(safe-area-inset-bottom))}
+section.ecran{display:none}
+section.ecran.actif{display:block;animation:entree 220ms var(--ease-out)}
+@keyframes entree{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.heros{
+  min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;gap:10px;padding:18px 8px;
+  background:radial-gradient(ellipse at 30% 20%,var(--or) 0%,var(--creme) 55%,var(--creme) 100%);
+  border:3px solid var(--brun);border-radius:18px;
+}
+.portrait{
+  width:min(280px,72vw);height:auto;border-radius:18px;border:4px solid var(--brun);
+  box-shadow:0 6px 0 var(--brun),0 12px 24px rgba(30,58,95,.35);background:var(--or);
+}
+.bois{
+  background:linear-gradient(160deg,var(--or) 0%,var(--orfonce) 45%,var(--or) 70%,var(--brun) 100%);
+  border:3px solid var(--brun);border-radius:16px;padding:14px;
+  box-shadow:inset 0 2px 0 rgba(250,243,228,.6),inset 0 -3px 0 rgba(138,90,43,.45),0 4px 0 var(--brun);
+}
+.grille-boutons{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.grille-boutons button{flex:1 1 220px;max-width:320px}
+.bandeau{
+  background:var(--bleu);color:var(--creme);border-radius:14px;padding:12px 14px;
+  border:3px solid var(--brun);text-align:left;
+}
+.bandeau b{color:var(--or)}
+/* --- Le tri --- */
+.aire-jeu{display:flex;flex-direction:column;gap:12px}
+.infos-jeu{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chute{
+  position:relative;min-height:230px;border:3px solid var(--brun);border-radius:16px;
+  background:linear-gradient(180deg,var(--creme),var(--or));overflow:hidden;
+  display:flex;align-items:center;justify-content:center;padding:10px;
+}
+.lettre-courante{
+  width:min(320px,86%);background:var(--creme);border:3px solid var(--brun);border-radius:10px;
+  padding:14px;text-align:center;box-shadow:0 5px 0 var(--brun);
+  transition:transform 180ms var(--ease-out),opacity 180ms var(--ease-out);
+}
+.lettre-courante.nouvelle{animation:arrivee 240ms var(--ease-out)}
+@keyframes arrivee{from{opacity:0;transform:translateY(-14px) scale(0.95)}to{opacity:1;transform:none}}
+.lettre-courante .motif{font-size:44px;line-height:1}
+.lettre-courante .dest{font-size:18px;font-weight:bold;margin-top:6px}
+.lettre-courante .timbre{
+  display:inline-block;margin-top:8px;padding:4px 10px;border:2px dashed var(--rouge);
+  color:var(--rouge);font-weight:bold;font-size:14px;border-radius:6px;transform:rotate(-3deg);
+}
+.barre-temps{height:14px;border:2px solid var(--brun);border-radius:999px;overflow:hidden;background:var(--creme)}
+.barre-temps i{display:block;height:100%;background:var(--rouge);width:100%}
+.boites{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:700px){.boites{grid-template-columns:repeat(4,1fr)}}
+.boite{
+  display:flex;flex-direction:column;align-items:center;gap:4px;min-height:96px;
+  background:var(--bleu);color:var(--creme);border-color:var(--brun);
+}
+.boite .picto{font-size:34px;line-height:1}
+.boite .nom{font-size:15px}
+.boite.bonne{outline:4px solid var(--or);outline-offset:2px}
+.boite.mauvaise{outline:4px solid var(--rouge);outline-offset:2px}
+.gain{
+  position:absolute;left:50%;top:18px;transform:translateX(-50%);
+  font-size:26px;font-weight:bold;color:var(--rouge);pointer-events:none;
+  animation:monte 700ms var(--ease-out) forwards;
+}
+@keyframes monte{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-34px)}}
+.parole-gepeto{
+  background:var(--creme);border:3px solid var(--brun);border-radius:14px;padding:10px 14px;
+  font-style:italic;font-size:16px;min-height:56px;
+}
+.parole-gepeto b{font-style:normal;color:var(--brun)}
+/* --- Atelier de cartes --- */
+.choix-cartes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:700px){.choix-cartes{grid-template-columns:repeat(3,1fr)}}
+.carte-choix{
+  padding:8px;background:var(--creme);border:3px solid var(--brun);border-radius:14px;
+  display:flex;flex-direction:column;gap:6px;align-items:center;
+}
+.carte-choix[aria-pressed="true"]{outline:4px solid var(--rouge);outline-offset:2px;background:var(--or)}
+.carte-choix svg{width:100%;height:auto;border-radius:8px;border:2px solid var(--orfonce)}
+.carte-choix span{font-size:15px;font-weight:bold}
+label{display:block;font-weight:bold;font-size:15px;margin:12px 0 4px}
+input[type="text"],input[type="email"],textarea{
+  width:100%;padding:12px;border:3px solid var(--brun);border-radius:12px;
+  background:var(--creme);color:var(--bleu);font-family:inherit;
+}
+textarea{min-height:110px;resize:vertical}
+.apercu-carte{
+  margin-top:12px;border:3px solid var(--brun);border-radius:14px;overflow:hidden;background:var(--creme);
+}
+.apercu-carte svg{width:100%;height:auto;display:block}
+.apercu-carte .msg{padding:12px 16px;font-size:16px;white-space:pre-wrap}
+.apercu-carte .sign{padding:0 16px 14px;font-size:14px;color:var(--brun)}
+/* --- Collection --- */
+.item-collection{
+  border:3px solid var(--brun);border-radius:14px;padding:12px;margin:10px 0;background:var(--creme);
+}
+.item-collection .meta{font-size:13px;color:var(--brun)}
+.item-collection .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.item-collection .actions button{min-height:48px;flex:1 1 140px}
+.etat-vide{border:3px dashed var(--orfonce);border-radius:14px;padding:16px;text-align:center}
+/* --- Envoi (module à brancher, désactivé honnêtement) --- */
+.module-brancher{
+  border:4px solid var(--rouge);border-radius:16px;padding:14px;background:var(--creme);
+}
+.module-brancher .etiquette{
+  display:inline-block;background:var(--rouge);color:var(--creme);font-weight:bold;
+  padding:6px 12px;border-radius:999px;font-size:14px;
+}
+/* --- Pont Courrier --- */
+.scene-pont{border:3px solid var(--brun);border-radius:16px;background:linear-gradient(180deg,var(--bleu),var(--or));overflow:hidden}
+.scene-pont svg{width:100%;height:auto;display:block}
+/* --- Fin de partie / pause --- */
+.voile{
+  position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;
+  background:rgba(30,58,95,.82);padding:16px;
+}
+.voile.actif{display:flex}
+.panneau{
+  background:var(--creme);border:4px solid var(--brun);border-radius:18px;padding:20px;
+  max-width:520px;width:100%;text-align:center;max-height:92dvh;overflow:auto;
+  animation:entree 240ms var(--ease-out);
+}
+.panneau .gros-score{font-size:44px;font-weight:bold;color:var(--rouge)}
+.panneau table{margin:10px auto;font-size:15px;text-align:left}
+.panneau td{padding:3px 10px}
+.grille-toast{
+  position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  z-index:50;background:var(--bleu);color:var(--creme);padding:12px 18px;border-radius:999px;
+  font-size:15px;display:none;max-width:92vw;text-align:center;border:3px solid var(--or);
+}
+.grille-toast.actif{display:block;animation:entree 200ms var(--ease-out)}
+.pied{font-size:13px;text-align:center;color:var(--brun);margin-top:18px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  .gain{animation:none;opacity:0}
+}
+</style>
+</head>
+<body>
+<header class="barre-haut">
+  <a class="retour" href="../portail/index.html" id="btn-portail-haut">← Retour au portail</a>
+  <span class="titre">F2 · Le Bureau du Facteur Doux</span>
+  <span class="puce" id="puce-score">Score : 0</span>
+  <span class="puce" id="puce-record">Record : 0</span>
+  <button class="icone-btn" id="btn-son" type="button" aria-pressed="true" title="Son : oui ou non">🔔 Son</button>
+  <button class="icone-btn" id="btn-pause" type="button" title="Pause">⏸ Pause</button>
+</header>
+
+<main>
+<!-- ============ ACCUEIL ============ -->
+<section class="ecran actif" id="ecran-accueil" aria-label="Accueil du bureau">
+  <div class="heros">
+    <canvas class="portrait" id="portrait-gepeto" width="560" height="560" role="img" aria-label="Portrait peint de Sir H. Gepeto, le facteur doux, en tuque bleue"></canvas>
+    <h1>Le Bureau du Facteur Doux</h1>
+    <p><b>Bonjour, facteur !</b> Ici, c'est toi qui trie le courrier, qui écris les cartes de fête et qui gardes ta collection. Gepeto tient le bureau, Étincelle vole avec les lettres, et Pixel dort sur les timbres.</p>
+    <div class="bandeau" id="bandeau-defi">Défi du jour : —</div>
+    <div class="bandeau">Ton record de tournée : <b id="accueil-record">0</b> points. <span id="accueil-collection">Ta collection : 0 carte.</span></div>
+    <div class="grille-boutons">
+      <button type="button" id="btn-jouer">📮 Commencer la tournée</button>
+      <button type="button" class="secondaire" id="btn-atelier">✉️ Écrire une carte</button>
+      <button type="button" class="secondaire" id="btn-collection">🗂 Ma collection</button>
+      <button type="button" class="secondaire" id="btn-pont">💌 Voir le pont Courrier</button>
+    </div>
+    <p class="note">Ouvert en tout temps. Ta progression est gardée sur cet appareil seulement (clé <code>hp-pont</code>). Rien ne part tout seul, jamais.</p>
+  </div>
+</section>
+
+<!-- ============ LE TRI (JEU) ============ -->
+<section class="ecran" id="ecran-jeu" aria-label="La tournée du facteur">
+  <div class="aire-jeu">
+    <h2>La tournée du Facteur Doux</h2>
+    <p>Une lettre arrive. <b>Tu la glisses dans la bonne boîte avant que le temps soit écoulé.</b> Trois lettres égarées, et la tournée s'arrête. Plus tu livres vite, plus les lettres arrivent vite.</p>
+    <div class="infos-jeu">
+      <span class="puce" id="jeu-score">Score : 0</span>
+      <span class="puce" id="jeu-serie">Série : 0</span>
+      <span class="puce" id="jeu-niveau">Niveau 1 · lettre : 4,2 s</span>
+      <span class="puce" id="jeu-egarees">Égarées : 0 / 3</span>
+    </div>
+    <div class="chute" id="chute">
+      <div class="lettre-courante" id="lettre-courante" aria-live="polite"></div>
+    </div>
+    <div class="barre-temps" aria-hidden="true"><i id="barre-temps"></i></div>
+    <div class="boites" id="boites" role="group" aria-label="Boîtes aux lettres"></div>
+    <p class="parole-gepeto" id="parole-gepeto" aria-live="polite"><b>Gepeto :</b> « Prends ton temps pour la première. Après, ça va rouler tout seul ! »</p>
+    <div class="grille-boutons">
+      <button type="button" class="danger" id="btn-arreter">Arrêter la tournée</button>
+      <button type="button" class="secondaire" id="btn-accueil-jeu">Retour à l'accueil du bureau</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ATELIER DE CARTES ============ -->
+<section class="ecran" id="ecran-atelier" aria-label="Écrire une carte">
+  <h2>Écrire une carte de fête</h2>
+  <p>Choisis une illustration, écris ton message, dis à qui tu l'envoies. <b>La carte reste dans ta collection, sur ton appareil.</b> Tes messages ne nous regardent pas : ils ne quittent jamais ton appareil tant que l'envoi n'est pas branché.</p>
+  <h3>1. Ton illustration</h3>
+  <div class="choix-cartes" id="choix-cartes" role="group" aria-label="Illustrations de cartes"></div>
+  <h3>2. Ton message</h3>
+  <label for="champ-message">Ton message (facultatif)</label>
+  <textarea id="champ-message" maxlength="500" placeholder="Ex. : Joyeux Noël ! Que ton année soit douce comme du sirop d'érable."></textarea>
+  <label for="champ-destinataire">Pour qui ? (prénom ou nom)</label>
+  <input type="text" id="champ-destinataire" maxlength="80" autocomplete="off" placeholder="Ex. : Mamie">
+  <label for="champ-courriel">Son courriel (pour l'envoi, quand il sera branché)</label>
+  <input type="email" id="champ-courriel" autocomplete="off" placeholder="Ex. : mamie@exemple.ca">
+  <p class="note">Le courriel sert seulement à préparer l'envoi. Il reste dans ta collection, sur ton appareil. Aucun envoi ne part d'ici pour l'instant — voir la section « Envoi » plus bas.</p>
+  <div class="grille-boutons" style="margin-top:12px">
+    <button type="button" id="btn-garder">🗂 Garder dans ma collection</button>
+    <button type="button" class="secondaire" id="btn-file-envoi">📬 Mettre dans la file d'envoi</button>
+    <button type="button" class="secondaire" id="btn-apercu">👀 Voir l'aperçu</button>
+  </div>
+  <div class="apercu-carte" id="apercu-carte" hidden></div>
+  <div class="grille-boutons" style="margin-top:12px">
+    <button type="button" class="secondaire" id="btn-accueil-atelier">← Retour à l'accueil du bureau</button>
+  </div>
+</section>
+
+<!-- ============ COLLECTION ============ -->
+<section class="ecran" id="ecran-collection" aria-label="Ma collection de cartes">
+  <h2>Ma collection</h2>
+  <p>Tes cartes sont gardées sur cet appareil, dans la clé <code>hp-pont</code>. Tu peux les exporter et les garder pour toujours.</p>
+  <div class="grille-boutons">
+    <button type="button" id="btn-exporter-tout">⬇ Exporter toute ma collection</button>
+    <button type="button" class="secondaire" id="btn-nouvelle-carte">✉️ Écrire une nouvelle carte</button>
+  </div>
+  <div id="liste-collection" style="margin-top:12px"></div>
+  <h3>La lettre de B3</h3>
+  <div id="panneau-b3" class="bois"></div>
+  <h3>Les bons de F3</h3>
+  <div id="panneau-f3" class="bois"></div>
+  <h3>La file d'envoi</h3>
+  <div id="panneau-file" class="bois"></div>
+  <div class="grille-boutons" style="margin-top:12px">
+    <button type="button" class="secondaire" id="btn-accueil-collection">← Retour à l'accueil du bureau</button>
+  </div>
+</section>
+
+<!-- ============ ENVOI : MODULE À BRANCHER ============ -->
+<section class="ecran" id="ecran-envoi" aria-label="Envoi par courriel">
+  <h2>Envoyer une carte par courriel</h2>
+  <div class="module-brancher">
+    <span class="etiquette">À BRANCHER — PAS ENCORE FONCTIONNEL</span>
+    <p><b>L'envoi par courriel n'est pas branché.</b> Le bouton ci-dessous est désactivé pour de vrai : il ne fait rien, il ne simule rien, et aucune carte ne part.</p>
+    <p>Tes cartes attendent dans ta collection et dans ta file d'envoi, sur ton appareil. Quand le service d'envoi sera choisi et branché, elles pourront partir pour de vrai, tout de suite, sans vérification — comme HP l'a décidé le 17 novembre 2026.</p>
+    <button type="button" id="btn-envoyer-reel" disabled aria-disabled="true">📧 Envoyer ma carte par courriel</button>
+    <p class="note">Pourquoi c'est désactivé ? Il faut d'abord choisir le service d'envoi et le plafond anti-spam. Ce sont deux décisions d'HP, écrites dans la fiche du jeu. Rien ne sera simulé en attendant.</p>
+  </div>
+  <div class="grille-boutons" style="margin-top:12px">
+    <button type="button" class="secondaire" id="btn-accueil-envoi">← Retour à l'accueil du bureau</button>
+  </div>
+</section>
+
+<!-- ============ PONT COURRIER ============ -->
+<section class="ecran" id="ecran-pont" aria-label="Le pont Courrier">
+  <h2>Le pont Courrier</h2>
+  <p><b>Décision d'HP, 17 novembre 2026 :</b> « une lettre emporte Étincelle en enveloppe géante jusqu'au bureau ». C'est ce pont qui relie le village du père Noël (F1) au bureau du Facteur Doux (F2). Durée : 3,8 secondes, comme les autres ponts du voyage.</p>
+  <div class="scene-pont">
+    <svg id="svg-pont" viewBox="0 0 360 520" role="img" aria-label="Le pont Courrier : une enveloppe géante emporte Étincelle du village jusqu'au bureau">
+      <path d="M95 100C95 180 120 220 180 250C240 280 265 330 265 420" fill="none" stroke="#D9A860" stroke-width="6" stroke-dasharray="12 10"/>
+      <circle cx="95" cy="100" r="16" fill="#C9973F" stroke="#8A5A2B" stroke-width="3"/>
+      <text x="95" y="106" text-anchor="middle" font-size="15" fill="#1E3A5F" font-weight="bold">F1</text>
+      <circle cx="265" cy="420" r="16" fill="#C9973F" stroke="#8A5A2B" stroke-width="3"/>
+      <text x="265" y="426" text-anchor="middle" font-size="15" fill="#1E3A5F" font-weight="bold">F2</text>
+      <text x="180" y="40" text-anchor="middle" font-size="17" fill="#FAF3E4" font-weight="bold">Le pont Courrier — 3,8 s</text>
+      <g id="enveloppe-geante" transform="translate(95 100)">
+        <g transform="translate(-52 -34)">
+          <rect x="0" y="0" width="104" height="68" rx="6" fill="#FAF3E4" stroke="#8A5A2B" stroke-width="4"/>
+          <path d="M4 6 L52 40 L100 6" fill="none" stroke="#8A5A2B" stroke-width="4"/>
+          <circle cx="52" cy="34" r="10" fill="#C0392B"/>
+          <circle cx="52" cy="-14" r="9" fill="#D9A860" stroke="#C0392B" stroke-width="3"/>
+          <path d="M52 -23 L52 -5 M43 -14 L61 -14" stroke="#C0392B" stroke-width="3"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <p class="note" id="etat-pont">L'enveloppe attend au village (F1). Appuie pour traverser.</p>
+  <div class="grille-boutons" style="margin-top:12px">
+    <button type="button" id="btn-traverser">💌 Traverser le pont Courrier (F1 → F2)</button>
+    <button type="button" class="secondaire" id="btn-traverser-retour">↩ Retourner au village (F2 → F1)</button>
+    <button type="button" class="secondaire" id="btn-accueil-pont">← Retour à l'accueil du bureau</button>
+  </div>
+</section>
+</main>
+
+<!-- ============ FIN DE PARTIE ============ -->
+<div class="voile" id="voile-fin" role="dialog" aria-modal="true" aria-labelledby="titre-fin">
+  <div class="panneau">
+    <h2 id="titre-fin">Fin de la tournée</h2>
+    <p class="gros-score" id="fin-score">0</p>
+    <p id="fin-message">Belle tournée !</p>
+    <table>
+      <tr><td>Lettres livrées</td><td id="fin-livrees">0</td></tr>
+      <tr><td>Lettres égarées</td><td id="fin-egarees">0</td></tr>
+      <tr><td>Plus longue série</td><td id="fin-serie">0</td></tr>
+      <tr><td>Niveau atteint</td><td id="fin-niveau">1</td></tr>
+      <tr><td>Record</td><td id="fin-record">0</td></tr>
+    </table>
+    <p id="fin-nouveau-record" hidden><b>🎉 Nouveau record !</b></p>
+    <div class="grille-boutons">
+      <button type="button" id="btn-partager">📣 Partager — bats mon score !</button>
+      <button type="button" id="btn-rejouer">🔁 Rejouer</button>
+      <button type="button" class="secondaire" id="btn-fin-accueil">Retour à l'accueil du bureau</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PAUSE ============ -->
+<div class="voile" id="voile-pause" role="dialog" aria-modal="true" aria-labelledby="titre-pause">
+  <div class="panneau">
+    <h2 id="titre-pause">Pause</h2>
+    <p>Le courrier attend sagement. Rien ne bouge pendant la pause.</p>
+    <div class="grille-boutons">
+      <button type="button" id="btn-reprendre">▶ Reprendre</button>
+      <button type="button" class="secondaire" id="btn-pause-accueil">Retour à l'accueil du bureau</button>
+      <button type="button" class="secondaire" id="btn-pause-portail">← Retour au portail</button>
+    </div>
+  </div>
+</div>
+
+<div class="grille-toast" id="toast" role="status"></div>
+<p class="pied">F2 — Le Bureau du Facteur Doux · Méga Jeux : L'Étincelle · HP Outils · Fichier unique, 0 dépendance, 0 requête externe.</p>
+<script>
+"use strict";
+/* F2 — Le Bureau du Facteur Doux.
+   Fichier unique, vanilla JS, 0 dépendance, 0 requête externe.
+   Décisions d'HP (17 nov. 2026, 8/8) : cartes par courriel réelles ;
+   envoi immédiat sans vérification ; messages ne nous regardent pas ;
+   collection conservée et exportable ; illustrations originales ;
+   lettre de B3 qui arrive et part vraiment ; pont Courrier adopté ;
+   ouvert en tout temps.
+   L'ENVOI RÉEL est un module marqué « à brancher », DÉSACTIVÉ —
+   jamais simulé, jamais présenté comme fonctionnel (pilier 10). */
+
+/* ---------- Données ---------- */
+var MOTIFS = [
+  { id:"fetes",       nom:"Fêtes",       picto:"🎄", phrase:"Pour les Fêtes" },
+  { id:"anniversaire",nom:"Anniversaire",picto:"🎂", phrase:"Pour un anniversaire" },
+  { id:"merci",       nom:"Merci",       picto:"💛", phrase:"Pour dire merci" },
+  { id:"bienvenue",   nom:"Bienvenue",   picto:"🏠", phrase:"Pour souhaiter la bienvenue" }
+];
+var PHRASES_GEPETO_BON = [
+  "« Bien livrée ! Le facteur te remercie. »",
+  "« Cette lettre-là est arrivée à bon port ! »",
+  "« Timbre collé, sourire collé. On continue ! »",
+  "« Étincelle a vu la lettre arriver. Bravo ! »"
+];
+var PHRASES_GEPETO_PERDU = [
+  "« Oups ! Cette lettre est partie chez le voisin… »",
+  "« Le facteur a glissé sur une peau de banane ! »",
+  "« Pixel a mangé le timbre. Pixel ! »",
+  "« Cette lettre-là a pris le mauvais traîneau… »"
+];
+/* Illustrations originales des cartes — dessinées ici, en palette HP. */
+var CARTES = [
+  { id:"sapin", nom:"Sapin de Noël", svg:
+    '<svg viewBox="0 0 200 140" aria-hidden="true"><rect width="200" height="140" fill="#FAF3E4"/>'
+    +'<path d="M100 12 L140 62 L122 62 L152 102 L48 102 L78 62 L60 62 Z" fill="#1E3A5F"/>'
+    +'<circle cx="100" cy="30" r="6" fill="#C0392B"/><circle cx="82" cy="66" r="5" fill="#D9A860"/>'
+    +'<circle cx="118" cy="66" r="5" fill="#C0392B"/><circle cx="100" cy="90" r="5" fill="#D9A860"/>'
+    +'<rect x="92" y="102" width="16" height="18" fill="#8A5A2B"/>'
+    +'<path d="M100 2 L104 10 L96 10 Z" fill="#C9973F"/></svg>' },
+  { id:"caribou", nom:"Caribou du Nord", svg:
+    '<svg viewBox="0 0 200 140" aria-hidden="true"><rect width="200" height="140" fill="#1E3A5F"/>'
+    +'<circle cx="170" cy="26" r="12" fill="#D9A860"/>'
+    +'<path d="M40 96 Q50 66 78 64 Q118 62 140 78 Q158 88 156 102 L146 102 Q148 92 136 88 L132 112 L122 112 L120 92 Q100 96 88 92 L86 112 L76 112 L74 94 Q52 96 44 104 Z" fill="#8A5A2B"/>'
+    +'<path d="M72 66 Q60 44 48 46 M72 66 Q66 40 58 34 M78 64 Q84 42 96 38 M78 64 Q92 44 104 44" stroke="#D9A860" stroke-width="4" fill="none"/>'
+    +'<circle cx="146" cy="76" r="3" fill="#FAF3E4"/><circle cx="152" cy="84" r="4" fill="#C0392B"/>'
+    +'<path d="M20 118 L180 118" stroke="#FAF3E4" stroke-width="4"/></svg>' },
+  { id:"flocon", nom:"Flocon de neige", svg:
+    '<svg viewBox="0 0 200 140" aria-hidden="true"><rect width="200" height="140" fill="#FAF3E4"/>'
+    +'<g stroke="#1E3A5F" stroke-width="5" stroke-linecap="round">'
+    +'<path d="M100 18 L100 122"/><path d="M30 70 L170 70"/>'
+    +'<path d="M51 41 L149 99"/><path d="M149 41 L51 99"/></g>'
+    +'<g fill="#C9973F"><circle cx="100" cy="70" r="10"/><circle cx="100" cy="18" r="6"/><circle cx="100" cy="122" r="6"/>'
+    +'<circle cx="30" cy="70" r="6"/><circle cx="170" cy="70" r="6"/></g>'
+    +'<circle cx="100" cy="70" r="4" fill="#C0392B"/></svg>' },
+  { id:"chandelle", nom:"Chandelle", svg:
+    '<svg viewBox="0 0 200 140" aria-hidden="true"><rect width="200" height="140" fill="#1E3A5F"/>'
+    +'<rect x="88" y="56" width="24" height="66" rx="4" fill="#FAF3E4" stroke="#8A5A2B" stroke-width="3"/>'
+    +'<path d="M100 14 C112 30 108 44 100 48 C92 44 88 30 100 14 Z" fill="#D9A860"/>'
+    +'<path d="M100 26 C106 34 104 42 100 44 C96 42 94 34 100 26 Z" fill="#C0392B"/>'
+    +'<rect x="76" y="122" width="48" height="8" rx="4" fill="#C9973F"/>'
+    +'<circle cx="70" cy="40" r="3" fill="#D9A860"/><circle cx="132" cy="30" r="3" fill="#D9A860"/><circle cx="140" cy="70" r="3" fill="#D9A860"/></svg>' },
+  { id:"traineau", nom:"Traîneau du facteur", svg:
+    '<svg viewBox="0 0 200 140" aria-hidden="true"><rect width="200" height="140" fill="#FAF3E4"/>'
+    +'<path d="M40 96 L150 96 L138 74 L52 74 Z" fill="#8A5A2B"/>'
+    +'<path d="M40 96 Q30 112 52 112 L148 112 Q166 112 156 96" fill="none" stroke="#8A5A2B" stroke-width="5"/>'
+    +'<rect x="96" y="52" width="34" height="22" rx="4" fill="#C9973F" stroke="#8A5A2B" stroke-width="3"/>'
+    +'<circle cx="52" cy="86" r="5" fill="#C0392B"/><circle cx="76" cy="86" r="5" fill="#D9A860"/><circle cx="120" cy="86" r="5" fill="#C0392B"/>'
+    +'<path d="M60 118 L20 128 M140 118 L180 128" stroke="#1E3A5F" stroke-width="3"/></svg>' },
+  { id:"tuque", nom:"Tuque de Gepeto", svg:
+    '<svg viewBox="0 0 200 140" aria-hidden="true"><rect width="200" height="140" fill="#1E3A5F"/>'
+    +'<path d="M55 108 L55 66 Q55 34 100 34 Q145 34 145 66 L145 108 Z" fill="#C0392B"/>'
+    +'<rect x="50" y="96" width="100" height="20" rx="8" fill="#FAF3E4" stroke="#8A5A2B" stroke-width="3"/>'
+    +'<circle cx="100" cy="28" r="14" fill="#FAF3E4" stroke="#8A5A2B" stroke-width="3"/>'
+    +'<path d="M55 66 L145 66 M55 82 L145 82" stroke="#FAF3E4" stroke-width="4"/>'
+    +'<circle cx="80" cy="56" r="3" fill="#D9A860"/><circle cx="120" cy="56" r="3" fill="#D9A860"/></svg>' }
+];
+/* Pont Courrier — données reprises du module ponts-visuels.js (chantier 2,
+   19 nov. 2026, décision HP 17 nov. Q7 ; copie verbatim dans pont-courrier/).
+   id courrier, dur 3800 ms, ease smoothstep, f 22, b 4, r 5 ; chemin d
+   repris du Traîneau ; TABLE F1→F2 = courrier. */
+var PONT_COURRIER = {
+  id:"courrier", nom:"Courrier", dur:3800,
+  d:"M95 100C95 180 120 220 180 250C240 280 265 330 265 420",
+  f:22, b:4, r:5
+};
+function smoothstep(t){ return t*t*(3-2*t); }
+
+/* ---------- Sauvegarde : clé unique hp-pont, fusion seulement, jamais d'effacement ---------- */
+var CLE = "hp-pont";
+var memoire = null;
+function charger(){
+  try { memoire = JSON.parse(window.localStorage.getItem(CLE) || "{}"); }
+  catch(e){ memoire = {}; }
+  if(!memoire || typeof memoire !== "object") memoire = {};
+  if(!memoire.visited) memoire.visited = {};
+  if(!memoire.termine) memoire.termine = {};
+  if(!memoire.cartesF2) memoire.cartesF2 = [];
+  if(!memoire.fileEnvoiF2) memoire.fileEnvoiF2 = [];
+  return memoire;
+}
+function sauver(){
+  try { window.localStorage.setItem(CLE, JSON.stringify(memoire)); return true; }
+  catch(e){ return false; }
+}
+function horodatage(){ return new Date().toISOString(); }
+charger();
+memoire.visited.F2 = { date: horodatage() };
+sauver();
+
+/* ---------- Sons WebAudio originaux, créés au premier geste, jamais en boucle ---------- */
+var audioCtx = null, sonActif = true;
+function audio(){
+  if(!audioCtx){
+    try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){ audioCtx = null; }
+  }
+  if(audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+  return audioCtx;
+}
+function bip(freq, duree, type, volume, quand){
+  if(!sonActif) return;
+  var ctx = audio(); if(!ctx) return;
+  var t0 = ctx.currentTime + (quand || 0);
+  var o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = type || "sine"; o.frequency.setValueAtTime(freq, t0);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(volume || 0.12, t0 + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + duree);
+  o.connect(g); g.connect(ctx.destination);
+  o.start(t0); o.stop(t0 + duree + 0.05);
+}
+function sonTimbre(){ bip(180, 0.12, "triangle", 0.20); bip(90, 0.18, "sine", 0.16, 0.02); } /* coup de tampon */
+function sonLivre(){ bip(660, 0.12, "sine", 0.12); bip(880, 0.22, "sine", 0.12, 0.09); }   /* petite clochette */
+function sonPerdu(){ bip(300, 0.22, "sawtooth", 0.07); bip(180, 0.3, "sawtooth", 0.07, 0.14); }
+function sonDore(){ bip(523, 0.12, "sine", 0.12); bip(659, 0.12, "sine", 0.12, 0.08); bip(784, 0.3, "sine", 0.14, 0.16); }
+function sonPapier(){ bip(1200, 0.08, "triangle", 0.05); bip(900, 0.12, "triangle", 0.05, 0.06); }
+document.addEventListener("pointerdown", function(){ audio(); }, { once:true });
+
+/* ---------- Portrait peint de Sir H. Gepeto (canvas, coups de pinceau) ----------
+   Pas une face SVG plate : portrait peint au code — dégradés chauds,
+   coups de pinceau en couches, ombres et lumières. Le vrai portrait peint
+   de référence reste à valider au doigt d'HP. */
+function peindreGepeto(canvas){
+  var c = canvas.getContext("2d"); if(!c) return;
+  var W = canvas.width, H = canvas.height;
+  /* fond bois */
+  var fond = c.createLinearGradient(0,0,W,H);
+  fond.addColorStop(0,"#D9A860"); fond.addColorStop(0.5,"#C9973F"); fond.addColorStop(1,"#8A5A2B");
+  c.fillStyle = fond; c.fillRect(0,0,W,H);
+  c.strokeStyle = "rgba(138,90,43,0.25)"; c.lineWidth = 3;
+  for(var i=0;i<9;i++){ c.beginPath(); c.moveTo(0, 40+i*60); c.bezierCurveTo(W*0.3, 30+i*60, W*0.7, 50+i*60, W, 38+i*60); c.stroke(); }
+  /* épaules / habit bleu */
+  c.fillStyle = "#1E3A5F";
+  c.beginPath(); c.moveTo(60,H); c.quadraticCurveTo(W/2,H*0.72,W-60,H); c.closePath(); c.fill();
+  c.fillStyle = "#D9A860"; c.fillRect(W/2-26, H*0.80, 52, H*0.2);
+  c.fillStyle = "#C0392B";
+  c.beginPath(); c.moveTo(W/2-26,H*0.80); c.lineTo(W/2,H*0.86); c.lineTo(W/2-26,H*0.92); c.closePath(); c.fill();
+  c.beginPath(); c.moveTo(W/2+26,H*0.80); c.lineTo(W/2,H*0.86); c.lineTo(W/2+26,H*0.92); c.closePath(); c.fill();
+  /* visage bois clair, lumière haut-gauche */
+  var peau = c.createRadialGradient(W*0.42,H*0.38,20, W/2,H*0.45,190);
+  peau.addColorStop(0,"#FAF3E4"); peau.addColorStop(0.6,"#D9A860"); peau.addColorStop(1,"#8A5A2B");
+  c.fillStyle = peau;
+  c.beginPath(); c.ellipse(W/2,H*0.46,W*0.30,H*0.30,0,0,Math.PI*2); c.fill();
+  /* barbe blanche en coups de pinceau */
+  c.strokeStyle = "#FAF3E4"; c.lineCap = "round";
+  for(var b=0;b<46;b++){
+    var bx = W/2 + (Math.sin(b*2.7)*W*0.20) + (b%5-2)*7;
+    var by = H*0.58 + (b%7)*9;
+    c.lineWidth = 4 + (b%3)*2; c.globalAlpha = 0.85;
+    c.beginPath(); c.moveTo(bx, by); c.quadraticCurveTo(bx+6, by+16, bx-2, by+30); c.stroke();
+  }
+  c.globalAlpha = 1;
+  /* joues roses */
+  c.fillStyle = "rgba(192,57,43,0.35)";
+  c.beginPath(); c.ellipse(W*0.36,H*0.52,26,16,0,0,Math.PI*2); c.fill();
+  c.beginPath(); c.ellipse(W*0.64,H*0.52,26,16,0,0,Math.PI*2); c.fill();
+  /* yeux rieurs */
+  c.strokeStyle = "#1E3A5F"; c.lineWidth = 6;
+  c.beginPath(); c.arc(W*0.40,H*0.44,16,Math.PI*1.1,Math.PI*1.9); c.stroke();
+  c.beginPath(); c.arc(W*0.60,H*0.44,16,Math.PI*1.1,Math.PI*1.9); c.stroke();
+  c.fillStyle = "#1E3A5F";
+  c.beginPath(); c.arc(W*0.40,H*0.455,5,0,Math.PI*2); c.fill();
+  c.beginPath(); c.arc(W*0.60,H*0.455,5,0,Math.PI*2); c.fill();
+  /* nez rond */
+  var nez = c.createRadialGradient(W*0.48,H*0.50,2, W/2,H*0.52,26);
+  nez.addColorStop(0,"#D9A860"); nez.addColorStop(1,"#8A5A2B");
+  c.fillStyle = nez; c.beginPath(); c.arc(W/2,H*0.52,22,0,Math.PI*2); c.fill();
+  /* sourire */
+  c.strokeStyle = "#8A5A2B"; c.lineWidth = 6;
+  c.beginPath(); c.arc(W/2,H*0.56,34,Math.PI*0.15,Math.PI*0.85); c.stroke();
+  /* moustache */
+  c.strokeStyle = "#FAF3E4"; c.lineWidth = 9;
+  c.beginPath(); c.moveTo(W/2,H*0.58); c.quadraticCurveTo(W*0.42,H*0.56,W*0.36,H*0.60); c.stroke();
+  c.beginPath(); c.moveTo(W/2,H*0.58); c.quadraticCurveTo(W*0.58,H*0.56,W*0.64,H*0.60); c.stroke();
+  /* tuque bleue + pompon */
+  c.fillStyle = "#1E3A5F";
+  c.beginPath(); c.moveTo(W*0.20,H*0.34); c.quadraticCurveTo(W/2,H*0.06,W*0.80,H*0.34);
+  c.quadraticCurveTo(W/2,H*0.26,W*0.20,H*0.34); c.closePath(); c.fill();
+  c.fillStyle = "#FAF3E4"; c.fillRect(W*0.19,H*0.30,W*0.62,H*0.07);
+  c.strokeStyle = "#8A5A2B"; c.lineWidth = 3; c.strokeRect(W*0.19,H*0.30,W*0.62,H*0.07);
+  c.fillStyle = "#FAF3E4";
+  c.beginPath(); c.arc(W/2,H*0.10,20,0,Math.PI*2); c.fill();
+  c.strokeStyle = "rgba(250,243,228,0.7)"; c.lineWidth = 3;
+  for(var p=0;p<10;p++){ var a = p/10*Math.PI*2;
+    c.beginPath(); c.moveTo(W/2+Math.cos(a)*14, H*0.10+Math.sin(a)*14);
+    c.lineTo(W/2+Math.cos(a)*24, H*0.10+Math.sin(a)*24); c.stroke(); }
+  /* rebord bois gravé */
+  c.strokeStyle = "#8A5A2B"; c.lineWidth = 10; c.strokeRect(5,5,W-10,H-10);
+  c.strokeStyle = "#C9973F"; c.lineWidth = 3; c.strokeRect(16,16,W-32,H-32);
+}
+peindreGepeto(document.getElementById("portrait-gepeto"));
+
+/* ---------- Navigation entre écrans ---------- */
+var ECRANS = ["accueil","jeu","atelier","collection","envoi","pont"];
+function montrer(nom){
+  ECRANS.forEach(function(n){
+    document.getElementById("ecran-"+n).classList.toggle("actif", n === nom);
+  });
+  window.scrollTo({ top:0, behavior:"auto" });
+}
+function aller(nom){ montrer(nom); }
+document.getElementById("btn-jouer").addEventListener("click", function(){ demarrerPartie(); });
+document.getElementById("btn-atelier").addEventListener("click", function(){ aller("atelier"); });
+document.getElementById("btn-collection").addEventListener("click", function(){ afficherCollection(); aller("collection"); });
+document.getElementById("btn-pont").addEventListener("click", function(){ aller("pont"); });
+document.getElementById("btn-accueil-jeu").addEventListener("click", function(){ arreterPartie(false); aller("accueil"); });
+document.getElementById("btn-accueil-atelier").addEventListener("click", function(){ aller("accueil"); });
+document.getElementById("btn-accueil-collection").addEventListener("click", function(){ aller("accueil"); });
+document.getElementById("btn-accueil-envoi").addEventListener("click", function(){ aller("accueil"); });
+document.getElementById("btn-accueil-pont").addEventListener("click", function(){ aller("accueil"); });
+document.getElementById("btn-nouvelle-carte").addEventListener("click", function(){ aller("atelier"); });
+document.getElementById("btn-arreter").addEventListener("click", function(){ arreterPartie(true); });
+document.getElementById("btn-pause").addEventListener("click", function(){ basculerPause(); });
+document.getElementById("btn-reprendre").addEventListener("click", function(){ basculerPause(); });
+document.getElementById("btn-pause-accueil").addEventListener("click", function(){ fermerPause(); arreterPartie(false); aller("accueil"); });
+document.getElementById("btn-son").addEventListener("click", function(){
+  sonActif = !sonActif;
+  var b = document.getElementById("btn-son");
+  b.setAttribute("aria-pressed", String(sonActif));
+  b.textContent = sonActif ? "🔔 Son" : "🔕 Son";
+  if(sonActif) sonLivre();
+});
+/* Le bouton d'envoi réel est désactivé pour de vrai : aucun gestionnaire
+   d'envoi n'existe. Le clic ne peut pas partir (bouton disabled). */
+
+/* ---------- Toast ---------- */
+var minuteurToast = null;
+function toast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("actif");
+  clearTimeout(minuteurToast);
+  minuteurToast = setTimeout(function(){ t.classList.remove("actif"); }, 2600);
+}
+
+/* ---------- Défi du jour (pilier 5 : raison de revenir demain) ---------- */
+var MOTIFS_JOUR = ["fetes","anniversaire","merci","bienvenue"];
+function motifDuJour(){
+  var j = new Date(); var cle = j.getFullYear()+"-"+(j.getMonth()+1)+"-"+j.getDate();
+  var somme = 0; for(var i=0;i<cle.length;i++) somme += cle.charCodeAt(i);
+  return MOTIFS_JOUR[somme % MOTIFS_JOUR.length];
+}
+function defiDuJour(){
+  var auj = new Date().toISOString().slice(0,10);
+  if(!memoire.defiF2 || memoire.defiF2.date !== auj){
+    memoire.defiF2 = { date:auj, motif:motifDuJour(), compte:0, reussi:false };
+    sauver();
+  }
+  return memoire.defiF2;
+}
+function afficherAccueil(){
+  var record = memoire.recordF2 || 0;
+  document.getElementById("accueil-record").textContent = record;
+  document.getElementById("puce-record").textContent = "Record : " + record;
+  document.getElementById("accueil-collection").textContent = "Ta collection : " + memoire.cartesF2.length + (memoire.cartesF2.length > 1 ? " cartes." : " carte.");
+  var d = defiDuJour();
+  var motif = MOTIFS.filter(function(m){ return m.id === d.motif; })[0];
+  document.getElementById("bandeau-defi").innerHTML = d.reussi
+    ? "Défi du jour réussi ! Tu as livré 5 lettres <b>" + motif.nom + "</b> aujourd'hui. Ton timbre du jour est à toi. Reviens demain pour un nouveau défi."
+    : "Défi du jour : livre <b>5 lettres " + motif.nom + "</b> " + motif.picto + " (" + d.compte + " / 5). Ton timbre du jour t'attend.";
+}
+afficherAccueil();
+
+/* ---------- LE TRI — la tournée du Facteur Doux ----------
+   Un verbe, un doigt : tu tries. Une lettre arrive, tu tapes la bonne boîte.
+   Une seule variable de difficulté : le temps par lettre (4,2 s → 1,8 s).
+   Un seul score : livraison = 10 + série (la série compte, zéro bonus mort).
+   Défaite : 3 lettres égarées. Moment fort : la tournée dorée à 10 livraisons. */
+var partie = null;
+var boitesEl = document.getElementById("boites");
+MOTIFS.forEach(function(m){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "boite"; b.dataset.motif = m.id;
+  b.innerHTML = '<span class="picto" aria-hidden="true">' + m.picto + '</span><span class="nom">' + m.nom + '</span>';
+  b.addEventListener("click", function(){ choisirBoite(m.id, b); });
+  boitesEl.appendChild(b);
+});
+function delaiLettre(niveau){ return Math.max(1800, 4200 - (niveau-1)*250); }
+function niveauDe(livrees){ return 1 + Math.floor(livrees / 8); }
+function nouvelleLettre(){
+  var m = MOTIFS[Math.floor(Math.random()*MOTIFS.length)];
+  return { motif:m.id, nom:m.nom, picto:m.picto, phrase:m.phrase, id:"L"+Date.now()+Math.floor(Math.random()*999) };
+}
+function afficherLettre(){
+  var el = document.getElementById("lettre-courante");
+  var l = partie.lettre;
+  el.innerHTML = '<div class="motif" aria-hidden="true">' + l.picto + '</div>'
+    + '<div class="dest">' + l.phrase + '</div>'
+    + '<div class="timbre">TIMBRE · 1 lettre</div>';
+  el.classList.remove("nouvelle"); void el.offsetWidth; el.classList.add("nouvelle");
+}
+function afficherInfos(){
+  document.getElementById("jeu-score").textContent = "Score : " + partie.score;
+  document.getElementById("puce-score").textContent = "Score : " + partie.score;
+  document.getElementById("jeu-serie").textContent = "Série : " + partie.serie;
+  document.getElementById("jeu-niveau").textContent = "Niveau " + partie.niveau + " · lettre : " + (delaiLettre(partie.niveau)/1000).toFixed(1).replace(".", ",") + " s";
+  document.getElementById("jeu-egarees").textContent = "Égarées : " + partie.egarees + " / 3";
+}
+function direGepeto(txt){
+  document.getElementById("parole-gepeto").innerHTML = "<b>Gepeto :</b> " + txt;
+}
+function gainFlottant(txt){
+  var chute = document.getElementById("chute");
+  var g = document.createElement("span");
+  g.className = "gain"; g.textContent = txt;
+  chute.appendChild(g);
+  setTimeout(function(){ if(g.parentNode) g.parentNode.removeChild(g); }, 750);
+}
+function demarrerPartie(){
+  partie = {
+    enCours:true, enPause:false, attente:false, score:0, serie:0, meilleureSerie:0,
+    livrees:0, egarees:0, niveau:1, lettre:nouvelleLettre(),
+    reste:0, fin:0, doreeFaite:false
+  };
+  document.getElementById("voile-fin").classList.remove("actif");
+  aller("jeu");
+  afficherLettre(); afficherInfos();
+  direGepeto(PHRASES_GEPETO_BON[0]);
+  lancerMinuteur();
+}
+function lancerMinuteur(){
+  if(!partie || !partie.enCours || partie.enPause) return;
+  partie.reste = delaiLettre(partie.niveau);
+  partie.fin = performance.now() + partie.reste;
+  tickMinuteur();
+}
+function tickMinuteur(){
+  if(!partie || !partie.enCours || partie.enPause) return;
+  var reste = partie.fin - performance.now();
+  var total = delaiLettre(partie.niveau);
+  document.getElementById("barre-temps").style.width = Math.max(0, reste/total*100) + "%";
+  if(reste <= 0){ lettreEgaree("trop tard"); return; }
+  partie.minuteur = requestAnimationFrame(tickMinuteur);
+}
+function arreterMinuteur(){
+  if(partie && partie.minuteur) cancelAnimationFrame(partie.minuteur);
+  partie.minuteur = null;
+}
+function choisirBoite(motif, bouton){
+  if(!partie || !partie.enCours || partie.enPause || partie.attente) return;
+  if(motif === partie.lettre.motif){ livraisonReussie(bouton); }
+  else { lettreEgaree("mauvaise boîte", bouton); }
+}
+function livraisonReussie(bouton){
+  arreterMinuteur();
+  var points = 10 + partie.serie;
+  partie.score += points;
+  partie.serie += 1;
+  partie.livrees += 1;
+  if(partie.serie > partie.meilleureSerie) partie.meilleureSerie = partie.serie;
+  partie.niveau = niveauDe(partie.livrees);
+  bouton.classList.add("bonne");
+  setTimeout(function(){ bouton.classList.remove("bonne"); }, 300);
+  gainFlottant("+" + points);
+  sonLivre();
+  /* Défi du jour : la lettre du jour compte. */
+  var d = defiDuJour();
+  if(partie.lettre.motif === d.motif && !d.reussi){
+    d.compte += 1;
+    if(d.compte >= 5){ d.reussi = true; toast("🎉 Défi du jour réussi ! Ton timbre du jour est à toi."); sonDore(); }
+    sauver();
+  }
+  /* Moment fort de la partie : la tournée dorée, à 10 livraisons. */
+  if(partie.livrees === 10 && !partie.doreeFaite){
+    partie.doreeFaite = true;
+    partie.score += 25; /* points comptés dans le score, pas un bonus mort */
+    gainFlottant("+25 · Tournée dorée !");
+    direGepeto("« Tournée dorée ! Étincelle allume l'enveloppe — +25 points, c'est dans ton score ! »");
+    sonDore();
+    afficherInfos();
+    partie.attente = true;
+    setTimeout(function(){ if(partie && partie.enCours){ partie.attente = false; prochaineLettre(); } }, 650);
+    return;
+  }
+  direGepeto(PHRASES_GEPETO_BON[Math.floor(Math.random()*PHRASES_GEPETO_BON.length)]);
+  afficherInfos();
+  prochaineLettre();
+}
+function lettreEgaree(raison, bouton){
+  arreterMinuteur();
+  partie.egarees += 1;
+  partie.serie = 0;
+  if(bouton){ bouton.classList.add("mauvaise"); setTimeout(function(){ bouton.classList.remove("mauvaise"); }, 300); }
+  sonPerdu();
+  direGepeto(PHRASES_GEPETO_PERDU[Math.floor(Math.random()*PHRASES_GEPETO_PERDU.length)]);
+  afficherInfos();
+  if(partie.egarees >= 3){ finDePartie(); return; }
+  prochaineLettre();
+}
+function prochaineLettre(){
+  if(!partie || !partie.enCours) return;
+  partie.lettre = nouvelleLettre();
+  afficherLettre();
+  lancerMinuteur();
+}
+function finDePartie(){
+  partie.enCours = false;
+  arreterMinuteur();
+  var record = memoire.recordF2 || 0;
+  var nouveauRecord = partie.score > record;
+  if(nouveauRecord){ memoire.recordF2 = partie.score; }
+  memoire.termine.F2 = { date: horodatage(), score: partie.score, livrees: partie.livrees };
+  sauver();
+  document.getElementById("fin-score").textContent = partie.score;
+  document.getElementById("fin-livrees").textContent = partie.livrees;
+  document.getElementById("fin-egarees").textContent = partie.egarees;
+  document.getElementById("fin-serie").textContent = partie.meilleureSerie;
+  document.getElementById("fin-niveau").textContent = partie.niveau;
+  document.getElementById("fin-record").textContent = memoire.recordF2;
+  document.getElementById("fin-nouveau-record").hidden = !nouveauRecord;
+  document.getElementById("fin-message").textContent = nouveauRecord
+    ? "Trois lettres égarées, mais quel score ! Nouveau record !"
+    : "Trois lettres égarées, la tournée s'arrête ici. Ton record tient toujours — reviens le battre !";
+  document.getElementById("titre-fin").textContent = "Fin de la tournée";
+  document.getElementById("voile-fin").classList.add("actif");
+  afficherAccueil();
+}
+function arreterPartie(avecBilan){
+  if(!partie) return;
+  if(partie.enCours && avecBilan){ finDePartie(); return; }
+  arreterMinuteur();
+  partie.enCours = false;
+  afficherAccueil();
+}
+document.getElementById("btn-rejouer").addEventListener("click", function(){ demarrerPartie(); });
+document.getElementById("btn-fin-accueil").addEventListener("click", function(){
+  document.getElementById("voile-fin").classList.remove("actif");
+  arreterPartie(false); aller("accueil");
+});
+/* Partage : navigator.share, repli presse-papiers lisible. */
+document.getElementById("btn-partager").addEventListener("click", function(){
+  var texte = "Au Bureau du Facteur Doux, j'ai livré " + partie.livrees + " lettres et fait " + partie.score + " points ! Bats mon score !";
+  if(navigator.share){
+    navigator.share({ title:"Le Bureau du Facteur Doux", text:texte }).catch(function(){});
+  } else if(navigator.clipboard){
+    navigator.clipboard.writeText(texte).then(function(){ toast("Ton défi est copié — colle-le où tu veux !"); }).catch(function(){ toast("Copie ce défi : " + texte); });
+  } else {
+    toast("Copie ce défi : " + texte);
+  }
+});
+
+/* ---------- Pause réelle (bouton + onglet caché) ---------- */
+function basculerPause(){
+  if(!partie || !partie.enCours){ toast("La pause sert pendant une tournée."); return; }
+  if(partie.enPause){ fermerPause(); } else { ouvrirPause(); }
+}
+function ouvrirPause(){
+  if(!partie || !partie.enCours || partie.enPause) return;
+  partie.enPause = true;
+  partie.reste = Math.max(0, partie.fin - performance.now());
+  arreterMinuteur();
+  document.getElementById("voile-pause").classList.add("actif");
+}
+function fermerPause(){
+  if(!partie) return;
+  document.getElementById("voile-pause").classList.remove("actif");
+  if(partie.enCours && partie.enPause){
+    partie.enPause = false;
+    partie.fin = performance.now() + partie.reste;
+    tickMinuteur();
+  }
+}
+document.addEventListener("visibilitychange", function(){
+  if(document.hidden) ouvrirPause();
+});
+
+/* ---------- ATELIER DE CARTES ---------- */
+var carteChoisie = "sapin";
+var choixEl = document.getElementById("choix-cartes");
+CARTES.forEach(function(carte){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "carte-choix"; b.dataset.carte = carte.id;
+  b.setAttribute("aria-pressed", carte.id === carteChoisie ? "true" : "false");
+  b.innerHTML = carte.svg + "<span>" + carte.nom + "</span>";
+  b.addEventListener("click", function(){
+    carteChoisie = carte.id; sonPapier();
+    choixEl.querySelectorAll(".carte-choix").forEach(function(x){
+      x.setAttribute("aria-pressed", x.dataset.carte === carteChoisie ? "true" : "false");
+    });
+    document.getElementById("apercu-carte").hidden = true;
+  });
+  choixEl.appendChild(b);
+});
+function carteParId(id){ return CARTES.filter(function(c){ return c.id === id; })[0] || CARTES[0]; }
+function lireCarte(){
+  return {
+    illustration: carteChoisie,
+    nomIllustration: carteParId(carteChoisie).nom,
+    message: document.getElementById("champ-message").value.trim(),
+    destinataire: document.getElementById("champ-destinataire").value.trim(),
+    courriel: document.getElementById("champ-courriel").value.trim(),
+    date: horodatage()
+  };
+}
+function courrielValide(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+function garderCarte(dansFile){
+  var carte = lireCarte();
+  if(!carte.destinataire){ toast("Dis-moi pour qui est la carte, d'abord."); document.getElementById("champ-destinataire").focus(); return; }
+  if(dansFile && carte.courriel && !courrielValide(carte.courriel)){ toast("Ce courriel-là ne ressemble pas à un courriel. Vérifie-le."); document.getElementById("champ-courriel").focus(); return; }
+  carte.id = "carte-" + Date.now();
+  memoire.cartesF2.push(carte);
+  if(dansFile){
+    memoire.fileEnvoiF2.push({ carteId:carte.id, destinataire:carte.destinataire, courriel:carte.courriel, date:carte.date, statut:"en attente — envoi pas encore branché" });
+    toast("Carte mise dans la file d'envoi. Elle partira quand l'envoi sera branché.");
+  } else {
+    toast("Carte gardée dans ta collection !");
+  }
+  sonTimbre();
+  sauver(); afficherAccueil();
+}
+document.getElementById("btn-garder").addEventListener("click", function(){ garderCarte(false); });
+document.getElementById("btn-file-envoi").addEventListener("click", function(){ garderCarte(true); });
+document.getElementById("btn-apercu").addEventListener("click", function(){
+  var carte = lireCarte();
+  var ap = document.getElementById("apercu-carte");
+  ap.innerHTML = carteParId(carte.illustration).svg
+    + '<p class="msg">' + echapper(carte.message || "Ton message apparaîtra ici.") + '</p>'
+    + '<p class="sign">Pour : ' + echapper(carte.destinataire || "…") + ' — de la part du Bureau du Facteur Doux</p>';
+  ap.hidden = false;
+  sonPapier();
+});
+function echapper(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function telecharger(nom, contenu, type){
+  var blob = new Blob([contenu], { type: type || "text/plain;charset=utf-8" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = nom; document.body.appendChild(a); a.click();
+  setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 500);
+}
+function exporterCarte(carte){
+  var lignes = [
+    "Carte du Bureau du Facteur Doux — HP Outils",
+    "Illustration : " + carte.nomIllustration,
+    "Pour : " + carte.destinataire,
+    "Courriel : " + (carte.courriel || "—"),
+    "Date : " + carte.date,
+    "",
+    carte.message || "(aucun message)"
+  ];
+  telecharger("carte-facteur-doux-" + carte.id + ".txt", lignes.join("\n"));
+}
+document.getElementById("btn-exporter-tout").addEventListener("click", function(){
+  if(!memoire.cartesF2.length){ toast("Ta collection est vide pour l'instant."); return; }
+  telecharger("collection-facteur-doux.json", JSON.stringify(memoire.cartesF2, null, 2), "application/json");
+  toast("Ta collection est exportée !");
+});
+
+/* ---------- COLLECTION + B3 + F3 + FILE D'ENVOI ---------- */
+function afficherCollection(){
+  var liste = document.getElementById("liste-collection");
+  liste.innerHTML = "";
+  if(!memoire.cartesF2.length){
+    liste.innerHTML = '<div class="etat-vide">Aucune carte pour l\'instant. Écris ta première carte, elle apparaîtra ici.</div>';
+  }
+  memoire.cartesF2.slice().reverse().forEach(function(carte){
+    var div = document.createElement("div");
+    div.className = "item-collection";
+    div.innerHTML = '<b>' + echapper(carte.nomIllustration) + '</b> — pour <b>' + echapper(carte.destinataire) + '</b>'
+      + '<div class="meta">' + echapper(carte.date) + (carte.courriel ? " · " + echapper(carte.courriel) : "") + '</div>'
+      + '<p>' + echapper(carte.message || "(aucun message)") + '</p>';
+    var actions = document.createElement("div");
+    actions.className = "actions";
+    var b1 = document.createElement("button"); b1.type = "button"; b1.textContent = "⬇ Exporter cette carte";
+    b1.addEventListener("click", function(){ exporterCarte(carte); });
+    var b2 = document.createElement("button"); b2.type = "button"; b2.className = "secondaire"; b2.textContent = "📋 Copier le texte";
+    b2.addEventListener("click", function(){
+      var txt = carte.message + " — Pour " + carte.destinataire + " (Bureau du Facteur Doux)";
+      if(navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){ toast("Texte copié !"); }).catch(function(){ toast("La copie est bloquée par ton navigateur — le texte est dans ta collection."); });
+    });
+    var b3 = document.createElement("button"); b3.type = "button"; b3.className = "secondaire"; b3.textContent = "📬 Mettre dans la file d'envoi";
+    b3.addEventListener("click", function(){
+      memoire.fileEnvoiF2.push({ carteId:carte.id, destinataire:carte.destinataire, courriel:carte.courriel, date:horodatage(), statut:"en attente — envoi pas encore branché" });
+      sauver(); afficherCollection(); toast("Carte mise dans la file d'envoi.");
+    });
+    actions.appendChild(b1); actions.appendChild(b2); actions.appendChild(b3);
+    div.appendChild(actions);
+    liste.appendChild(div);
+  });
+  /* La lettre de B3 : elle arrive ici quand B3 est terminé. */
+  var pb3 = document.getElementById("panneau-b3");
+  if(memoire.termine && memoire.termine.B3){
+    pb3.innerHTML = "<p><b>✉️ Ta lettre de B3 est arrivée au bureau !</b> (B3 terminé le " + echapper(String(memoire.termine.B3.date || "").slice(0,10)) + ")</p>"
+      + "<p>Son texte reste dans le tableau B3 ; ici, tu choisis son destinataire pour l'envoi. Quand l'envoi sera branché, elle partira pour de vrai chez une personne réelle.</p>"
+      + '<div class="grille-boutons"><button type="button" id="btn-b3-destinataire">Choisir le destinataire de la lettre de B3</button></div>';
+    document.getElementById("btn-b3-destinataire").addEventListener("click", function(){
+      memoire.fileEnvoiF2.push({ carteId:"lettre-B3", destinataire:"(à choisir)", courriel:"", date:horodatage(), statut:"lettre de B3 — destinataire à choisir" });
+      sauver(); afficherCollection(); toast("La lettre de B3 est dans la file d'envoi. Choisis son destinataire dans l'atelier.");
+    });
+  } else {
+    pb3.innerHTML = "<p>Aucune lettre de B3 pour l'instant. Écris ta lettre dans le tableau B3 (Lettre vintage) : quand tu la termines, elle arrive ici, au bureau.</p>";
+  }
+  /* Les bons de remise de F3. */
+  var pf3 = document.getElementById("panneau-f3");
+  var cadeaux = memoire.cadeauxF3 || [];
+  if(cadeaux.length){
+    pf3.innerHTML = "<p><b>" + cadeaux.length + " bon(s) de remise de l'atelier F3 :</b></p>"
+      + cadeaux.map(function(c){ return "<p>🎁 " + echapper(typeof c === "string" ? c : (c.nom || c.id || "cadeau")) + "</p>"; }).join("")
+      + "<p>Tu peux joindre un bon à une carte : écris ta carte dans l'atelier et note le bon dans ton message.</p>";
+  } else {
+    pf3.innerHTML = "<p>Aucun bon de F3 pour l'instant. Fabrique un cadeau à l'atelier de l'an 3120 (F3) : son bon de remise apparaîtra ici.</p>";
+  }
+  /* File d'envoi. */
+  var pf = document.getElementById("panneau-file");
+  if(!memoire.fileEnvoiF2.length){
+    pf.innerHTML = "<p>La file d'envoi est vide. Rien ne part tout seul.</p>";
+  } else {
+    pf.innerHTML = memoire.fileEnvoiF2.map(function(f){
+      return "<p>📬 Pour <b>" + echapper(f.destinataire) + "</b>" + (f.courriel ? " (" + echapper(f.courriel) + ")" : "") + " — <i>" + echapper(f.statut) + "</i></p>";
+    }).join("") + "<p><b>Aucune de ces cartes n'est partie.</b> L'envoi par courriel n'est pas branché (voir la section Envoi).</p>";
+  }
+}
+
+/* ---------- PONT COURRIER — traversée F1 ⇄ F2 ----------
+   Chemin d repris verbatim du module ; durée 3800 ms ; ease smoothstep.
+   Mouvement réduit : arrivée immédiate, position finale atteinte. */
+var pontEnCours = false;
+function pointSurChemin(t){
+  /* Échantillonnage du chemin cubique M95 100 C95 180 120 220 180 250 C240 280 265 330 265 420
+     en deux segments cubiques, évalués en math pure. */
+  function cub(p0,p1,p2,p3,u){
+    var v = 1-u;
+    return {
+      x: v*v*v*p0.x + 3*v*v*u*p1.x + 3*v*u*u*p2.x + u*u*u*p3.x,
+      y: v*v*v*p0.y + 3*v*v*u*p1.y + 3*v*u*u*p2.y + u*u*u*p3.y
+    };
+  }
+  if(t < 0.5){
+    return cub({x:95,y:100},{x:95,y:180},{x:120,y:220},{x:180,y:250}, t*2);
+  }
+  return cub({x:180,y:250},{x:240,y:280},{x:265,y:330},{x:265,y:420}, (t-0.5)*2);
+}
+function traverserPont(retour){
+  if(pontEnCours) return;
+  var reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var env = document.getElementById("enveloppe-geante");
+  var etat = document.getElementById("etat-pont");
+  var debut = retour ? { x:265, y:420 } : { x:95, y:100 };
+  var fin = retour ? { x:95, y:100 } : { x:265, y:420 };
+  pontEnCours = true;
+  etat.textContent = retour ? "L'enveloppe repart vers le village (F1)…" : "L'enveloppe vole vers le bureau (F2)…";
+  sonPapier();
+  if(reduit){
+    env.setAttribute("transform", "translate(" + fin.x + " " + fin.y + ")");
+    terminerTraversee(retour);
+    return;
+  }
+  var t0 = performance.now();
+  function pas(now){
+    var u = Math.min(1, (now - t0) / PONT_COURRIER.dur);
+    var e = smoothstep(u);
+    /* Aller : on suit le chemin F1 → F2. Retour : on le suit à l'envers. */
+    var p = pointSurChemin(retour ? 1 - e : e);
+    env.setAttribute("transform", "translate(" + p.x.toFixed(1) + " " + p.y.toFixed(1) + ")");
+    if(u < 1){ requestAnimationFrame(pas); }
+    else { terminerTraversee(retour); }
+  }
+  requestAnimationFrame(pas);
+}
+function terminerTraversee(retour){
+  pontEnCours = false;
+  var etat = document.getElementById("etat-pont");
+  if(!retour){
+    memoire.visited.F2 = { date: horodatage() };
+    sauver();
+    etat.textContent = "Arrivée au bureau (F2) ! Étincelle est descendue de l'enveloppe. Bienvenue au bureau du Facteur Doux.";
+    sonDore();
+    toast("Bienvenue au bureau ! L'enveloppe géante est arrivée.");
+  } else {
+    etat.textContent = "Retour au village (F1). L'enveloppe attend le prochain voyage.";
+  }
+}
+document.getElementById("btn-traverser").addEventListener("click", function(){ traverserPont(false); });
+document.getElementById("btn-traverser-retour").addEventListener("click", function(){ traverserPont(true); });
+
+/* ---------- Envoi réel : RIEN À BRANCHER ICI ----------
+   Le bouton #btn-envoyer-reel est disabled dans le HTML. Aucun appel
+   réseau, aucune simulation d'envoi n'existe dans ce fichier. Les deux
+   décisions d'HP en attente sont écrites dans FICHE.md. */
+</script>
+</body>
+</html>

@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF3E4">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E3A5F">
+<meta property="og:title" content="T1 — Le saut des années 1990 — HP Outils">
+<meta property="og:description" content="Traverse le niveau, ramasse les 3 étoiles et passe le grand saut. Bats mon score !">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="T1 — Le saut des années 1990 — HP Outils">
+<meta name="twitter:description" content="Traverse le niveau, ramasse les 3 étoiles et passe le grand saut. Bats mon score !">
+<title>T1 — Le saut des années 1990 — F3, le voyage des époques</title>
+<style>
+  /* Palette fermée HP (6 couleurs, rien d'autre) : or #D9A860, bois #8A5A2B,
+     or foncé #C9973F, crème #FAF3E4, bleu #1E3A5F, rouge #C0392B.
+     Le rose d'aube de la v1 (17 nov.) est retiré : l'aube devient dorée
+     (or #D9A860 — décision HP 5 déc. 2026, passe Noël : le rose ne revient pas).
+     Seuls les rgba noirs servent aux ombres (technique, pas une couleur). */
+  :root{
+    --or:#d9a860; --or-fonce:#c9973f; --bois:#8a5a2b;
+    --creme:#faf3e4; --bleu:#1e3a5f; --rouge:#c0392b;
+    --encre:#1e3a5f;
+    --ease-out:cubic-bezier(.23,1,.32,1); --ease-in-out:cubic-bezier(.77,0,.175,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+  body{margin:0;background:var(--bleu);color:var(--creme);
+    font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.5}
+  header{padding:12px 16px calc(12px + env(safe-area-inset-top));background:var(--bleu);border-bottom:2px solid var(--bois)}
+  h1{font-size:26px;margin:8px 0 4px}
+  h2{font-size:22px;margin:0 0 8px}
+  p{margin:8px 0}
+  button{min-height:48px;min-width:48px;padding:12px 18px;font-size:18px;
+    font-family:inherit;cursor:pointer;border-radius:12px;border:2px solid var(--or);
+    background:var(--bois);color:var(--creme);touch-action:manipulation;
+    user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  button:active{transform:scale(.97);transition:transform 120ms cubic-bezier(.23,1,.32,1)}
+  button:focus-visible{outline:4px solid var(--or);outline-offset:3px}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  @media (hover: hover) and (pointer: fine){
+    button:hover{background:var(--or-fonce);color:var(--encre)}
+  }
+  .retour{background:var(--bleu);color:var(--creme);text-decoration:none;display:inline-block;
+    min-height:48px;min-width:48px;padding:12px 18px;font-size:18px;line-height:1.2;
+    border-radius:12px;border:2px solid var(--or);touch-action:manipulation;
+    user-select:none;-webkit-user-select:none}
+  .retour:active{transform:scale(.97);transition:transform 120ms cubic-bezier(.23,1,.32,1)}
+  .retour:focus-visible{outline:4px solid var(--or);outline-offset:3px}
+  .son{background:var(--bleu)}
+  main{max-width:1100px;margin:0 auto;padding:12px 16px calc(40px + env(safe-area-inset-bottom))}
+  .parole-gepeto{background:var(--bleu);border:2px solid var(--or-fonce);border-radius:14px;
+    padding:12px 16px;margin:12px 0;overflow:hidden}
+  .parole-gepeto b{color:var(--or)}
+  .portrait-gepeto{float:left;width:72px;height:72px;margin:0 14px 6px 0;
+    border:3px solid var(--or);border-radius:50%;object-fit:cover;background:var(--bleu)}
+  .etiquette{display:inline-block;background:var(--rouge);color:var(--creme);border-radius:8px;
+    padding:2px 10px;font-size:15px;margin-right:6px}
+  .etiquette.decembre{background:var(--bleu)}
+  .etiquette.duree{background:var(--bois)}
+  .badge-son{float:right}
+  .note{font-size:16px;color:var(--or)}
+  .statut{font-size:16px}
+  .alerte-decembre{background:var(--bleu);border:2px solid var(--or-fonce);border-radius:12px;
+    padding:10px 14px;margin:12px 0;font-size:17px}
+  /* --- Scène : le niveau, vue de côté, aube dorée (crème, or, bois) --- */
+  #niveau{position:relative;height:280px;
+    background:linear-gradient(180deg,#faf3e4 0%,#d9a860 48%,#8a5a2b 100%);
+    border:3px solid var(--bois);border-radius:16px;overflow:hidden;margin:12px 0}
+  #piste{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex}
+  .case{flex:1;min-width:0}
+  .case.sol-0{height:28px;margin-top:auto;background:linear-gradient(180deg,#8a5a2b,#8a5a2b)}
+  .case.sol-1{height:56px;margin-top:auto;background:linear-gradient(180deg,#c9973f,#8a5a2b);
+    border-top:3px solid var(--or)}
+  .case.trou{background:transparent}
+  .case.trou::after{content:"";display:block;height:28px;margin-top:36px;
+    background:#1e3a5f;border-radius:50% 50% 0 0 / 100% 100% 0 0}
+  .marqueur{position:absolute;transform:translateX(-50%);z-index:4;
+    transition:left 200ms var(--ease-out),bottom 200ms var(--ease-out);
+    line-height:1;text-align:center;pointer-events:none}
+  #joueur{font-size:40px;z-index:5}
+  #joueur .corps{display:inline-block}
+  #joueur.saute .corps{animation:saut 250ms var(--ease-out)}
+  #joueur.grand-saut .corps{animation:grand-saut 280ms var(--ease-out)}
+  @keyframes saut{0%{transform:translateY(0)}45%{transform:translateY(-26px)}100%{transform:translateY(0)}}
+  @keyframes grand-saut{0%{transform:translateY(0)}45%{transform:translateY(-48px)}100%{transform:translateY(0)}}
+  #etincelle-t1{width:56px;height:56px;z-index:3}
+  #etincelle-t1 .halo{position:absolute;inset:0;border-radius:50%;
+    background:radial-gradient(circle,rgba(217,168,96,.85) 0%,rgba(217,168,96,0) 70%)}
+  #etincelle-t1 .coeur{position:absolute;left:15px;top:15px;width:26px;height:26px;
+    background:var(--or);border-radius:50% 50% 50% 4px;transform:rotate(-45deg)}
+  #etincelle-t1 .ruban{position:absolute;left:32px;top:36px;width:22px;height:9px;
+    background:var(--rouge);border-radius:4px;transform:rotate(18deg)}
+  #etincelle-t1 .corps{display:block;width:56px;height:56px;position:relative}
+  #etincelle-t1.saute .corps{animation:saut-etincelle 250ms var(--ease-out)}
+  @keyframes saut-etincelle{0%{transform:translateY(0)}45%{transform:translateY(-20px)}100%{transform:translateY(0)}}
+  #pixel-t1{font-size:32px;z-index:2}
+  #pixel-t1 .reveille{display:none}
+  #pixel-t1.eveillee .reveille{display:inline}
+  #pixel-t1.eveillee .dort{display:none}
+  #drapeau{font-size:56px;z-index:2}
+  #drapeau.fete .corps{display:inline-block;animation:vague 600ms var(--ease-out) infinite alternate}
+  @keyframes vague{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+  button.etoile{position:absolute;z-index:3;background:none;border:none;
+    font-size:36px;min-height:48px;min-width:48px;padding:0;transform:translateX(-50%)}
+  button.etoile:disabled{opacity:.3}
+  #moment-fort{position:absolute;left:50%;top:12px;transform:translateX(-50%);
+    background:var(--or);color:var(--encre);font-size:18px;font-weight:bold;
+    border-radius:10px;padding:6px 14px;z-index:6;display:none}
+  #moment-fort.visible{display:block}
+  /* --- Commandes : 3 gros boutons --- */
+  #commandes{display:flex;gap:12px;margin:12px 0}
+  #commandes button{flex:1;min-height:56px;font-size:22px}
+  #btn-sauter{flex:2;background:var(--bois);border-color:var(--or)}
+  .fin{border:3px solid var(--or);border-radius:14px;padding:16px;background:var(--bleu);margin:12px 0}
+  .fin.cachee{display:none}
+  .fin.visible{transform:scale(.95);opacity:0;transition:transform 200ms var(--ease-out),opacity 200ms var(--ease-out)}
+  .fin.visible.ouverte{transform:scale(1);opacity:1}
+  .souvenir{background:var(--creme);color:var(--encre);border-radius:12px;padding:14px;margin:10px 0;
+    border:2px dashed var(--or-fonce);font-size:18px;line-height:1.7}
+  .souvenir b{color:var(--bois)}
+  #btn-partager{background:var(--rouge);border-color:var(--or);margin:6px 0}
+  /* --- Pause : voile plein écran, reprise en un tap --- */
+  #pause{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
+    background:rgba(30,58,95,.93);padding:20px;
+    opacity:1;transition:opacity 200ms var(--ease-out)}
+  #pause.cachee{display:none}
+  #pause .boite{background:var(--creme);color:var(--encre);border:3px solid var(--or);
+    border-radius:16px;padding:24px 20px;max-width:420px;width:100%;text-align:center}
+  #pause .boite h2{color:var(--bois)}
+  #pause .boite .note{color:var(--bois)}
+  @media (min-width:768px){
+    #niveau{height:320px}
+  }
+  @media (min-width:1200px){
+    body{font-size:19px}
+    #niveau{height:340px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important}
+    .fin.visible{transform:none;opacity:1}
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="retour" id="btn-retour" href="../portail/index.html">← Retour au portail</a>
+  <button class="son badge-son" id="btn-son" type="button" aria-pressed="true">Son : oui</button>
+  <button class="son badge-son" id="btn-pause" type="button" aria-pressed="false">Pause</button>
+  <h1>T1 — Le saut des années 1990</h1>
+  <p>Le premier tableau du voyage : 1990, la plateforme 2D. On saute, on ramasse les étoiles, on arrive au drapeau.
+  <span class="etiquette">TU</span> Tu joues, tu sautes, tu ramasses.
+  <span class="etiquette decembre" id="badge-decembre">Ouvert tout décembre</span>
+  <span class="etiquette duree">Visite d'environ 30 secondes</span></p>
+  <p class="statut" id="chrono" role="status">Temps dans le niveau : 0 min 00 s.</p>
+  <p class="statut" id="record" role="status">Pas encore de record — à toi de jouer !</p>
+</header>
+
+<main>
+  <div class="alerte-decembre" id="alerte-decembre" role="status"></div>
+
+  <div class="parole-gepeto" role="status" aria-live="polite">
+    <img class="portrait-gepeto" src="assets/gepeto-tete-144.png" alt="Portrait peint de Sir H. Gepeto" width="72" height="72">
+    <b>Sir H. Gepeto 🎩 <span aria-hidden="true">🧣</span> (tuque de Noël) :</b>
+    <span id="parole">En 1990, on sautait partout ! Traverse le niveau, ramasse les 3 étoiles et arrive au drapeau. Étincelle te montre le chemin — elle saute la première.</span>
+  </div>
+
+  <section aria-label="Le niveau">
+    <h2>Le niveau</h2>
+    <div id="niveau">
+      <div id="moment-fort" role="status">Grand saut !</div>
+      <div id="etincelle-t1" class="marqueur" aria-label="Étincelle"><span class="corps"><span class="halo"></span><span class="coeur"></span><span class="ruban"></span></span></div>
+      <div id="pixel-t1" class="marqueur" aria-label="Pixel"><span class="dort">🐱💤</span><span class="reveille">😺</span></div>
+      <div id="drapeau" class="marqueur" aria-label="Drapeau d'arrivée"><span class="corps">🚩</span></div>
+      <div id="joueur" class="marqueur" aria-label="Toi"><span class="corps">🏃</span></div>
+      <div id="piste"></div>
+    </div>
+    <p class="statut" id="hud" role="status">Étoiles : 0 sur 3 · Tu es au départ.</p>
+    <p class="statut" id="statut" role="status">Étincelle t'attend à la première étoile.</p>
+  </section>
+
+  <section aria-label="Commandes">
+    <div id="commandes">
+      <button id="btn-gauche" type="button" aria-label="Avancer à gauche">◀</button>
+      <button id="btn-sauter" type="button">Sauter</button>
+      <button id="btn-droite" type="button" aria-label="Avancer à droite">▶</button>
+    </div>
+    <p class="note">◀ ▶ pour avancer, « Sauter » pour sauter par-dessus les obstacles. Tape une étoile pour la ramasser. Si tu rates un saut, tu reviens au dernier sol — on réessaie, jamais de blocage.</p>
+  </section>
+
+  <section id="fin" class="fin cachee" aria-label="Fin du tableau">
+    <h2>Bravo ! Tu es arrivé au drapeau !</h2>
+    <p><b>Sir H. Gepeto :</b> « Tu es arrivé ! Avec tes étoiles, tu repars avec un souvenir pour l'atelier. »</p>
+    <p id="fin-etoiles" aria-live="polite"></p>
+    <p id="fin-score" aria-live="polite"></p>
+    <p id="fin-record" aria-live="polite"></p>
+    <div class="souvenir" id="fin-souvenir" aria-live="polite"></div>
+    <button id="btn-partager" type="button">Partager — bats mon score !</button>
+    <p class="statut" id="partage-statut" role="status"></p>
+    <p class="note">Ton souvenir est gardé sur cet appareil (clé hp-pont). À l'atelier de l'an 3120, il débloquera une 4e matière à la station 2.</p>
+    <button id="btn-rejouer" type="button">Rejouer le tableau</button>
+    <p class="note">Tableau T1 terminé — ta progression est gardée sur cet appareil (clé hp-pont). Le voyage continue au tableau suivant.</p>
+  </section>
+
+  <div id="pause" class="cachee" role="dialog" aria-label="Pause" aria-modal="true">
+    <div class="boite">
+      <h2>Pause</h2>
+      <p id="pause-raison">Prends ton souffle — le niveau t'attend, le chrono est arrêté.</p>
+      <button id="btn-reprendre" type="button">Reprendre</button>
+      <p class="note">La touche P met aussi en pause.</p>
+    </div>
+  </div>
+
+  <p class="note">Sauvegarde : clé unique <code>hp-pont</code>, sur cet appareil seulement.
+  Rien ne part ailleurs. Le souvenir « Bois d'aurore » est un point d'extension documenté : l'atelier (T6) le lira dans <code>souvenirsF3</code> pour offrir une 4e matière. Aucun envoi réel n'est simulé ici.</p>
+</main>
+
+<script>
+"use strict";
+/* T1 — Le saut des années 1990. Logique pure en haut (testable en Node),
+   branchement navigateur en bas (gardé par typeof document).
+   Fiche du brief (BRIEF-VOYAGE-EPOQUES.md §3, T1) :
+   - plateforme 2D et aventure, inspiration de GENRE seulement (jamais de copie) ;
+   - but : traverser, ramasser 3 étoiles, arriver au drapeau ; ~30 secondes ;
+   - 3 gros boutons ◀ ▶ Sauter ; taper une étoile la ramasse ;
+   - aucun précipice qui tue : un saut raté ramène au dernier sol, on réessaie ;
+   - on avance toujours, même avec 0 étoile — jamais de blocage, jamais de « game over » ;
+   - Gepeto accueille, Étincelle guide et VIT son premier saut, Pixel dort puis se réveille ;
+   - souvenir : une MATIÈRE « Bois d'aurore » (nom de travail, libre aux registres
+     le 17 nov. 2026), 4e matière à la station 2 de l'atelier ;
+   - haute qualité : aube dorée en palette fermée HP (crème, or, bois), un seul moment fort
+     (le grand saut final), son de saut original (WebAudio), drapeau fêté.
+     Le rose d'aube de la v1 (17 nov.) est retiré par la consigne palette fermée du 3 déc. 2026 ;
+     tranché par HP le 5 déc. 2026 (passe Noël, D7) : l'aube reste dorée, or #D9A860, le rose ne revient pas.
+   Rien de copié d'une marque ou d'une œuvre. */
+
+/* --- Données : le niveau, 14 cases (0 = départ, 13 = drapeau) --- */
+var CELLULES = [
+  { sol: 0 },                              /* 0 départ */
+  { sol: 0 },                              /* 1 */
+  { sol: 0 },                              /* 2 */
+  { sol: 0, etoile: "etoile-1" },          /* 3 */
+  { sol: 1 },                              /* 4 bloc à sauter */
+  { sol: 1, etoile: "etoile-2", pixel: true }, /* 5 plateforme, Pixel dort */
+  { sol: 0 },                              /* 6 */
+  { sol: 0 },                              /* 7 */
+  { sol: 1 },                              /* 8 bloc à sauter */
+  { sol: 1, etoile: "etoile-3" },          /* 9 */
+  { sol: 0 },                              /* 10 */
+  { sol: 0, trou: true },                  /* 11 le trou du grand saut */
+  { sol: 0 },                              /* 12 */
+  { sol: 0, drapeau: true }                /* 13 drapeau */
+];
+var NOMBRE_CELLULES = 14;
+var ETOILES = [
+  { id: "etoile-1", cellule: 3, titre: "Étoile 1" },
+  { id: "etoile-2", cellule: 5, titre: "Étoile 2" },
+  { id: "etoile-3", cellule: 9, titre: "Étoile 3" }
+];
+var NOMBRE_ETOILES = 3;
+var CASE_DRAPEAU = 13;
+var SOUVENIR_T1 = { id: "bois-aurore", nom: "Bois d'aurore", tableau: "T1" };
+
+function creerPartie() {
+  return {
+    position: 0, hauteur: 0, direction: "droite",
+    etoiles: [], termine: false, souvenirRecu: false,
+    sauts: 0, rates: 0, deplacements: 0,
+    dernierSol: 0, pixelEveille: false,
+    debutMs: 0, finMs: 0, pauseTotalMs: 0
+  };
+}
+function refuser(raison) { return { ok: false, raison: raison }; }
+function cellule(index) { return CELLULES[index] || null; }
+
+/* --- Ouverture : tout décembre (comme la v1). Hors décembre, avant-première
+   (le tableau reste jouable pour le test) — question ouverte pour HP.
+   Mois JavaScript : 11 = décembre. --- */
+function etatOuverture(mois) {
+  if (mois === 11) {
+    return { etat: "ouvert",
+      libelle: "Le voyage est ouvert ! Tout décembre, traverse les époques jusqu'à l'atelier." };
+  }
+  return { etat: "avant-premiere",
+    libelle: "Le voyage ouvre en décembre. Tu visites le premier tableau en avant-première." };
+}
+function dureeEstimee(debutMs, finMs) {
+  var secondes = Math.max(0, Math.floor((finMs - debutMs) / 1000));
+  var minutes = Math.floor(secondes / 60);
+  var reste = secondes - minutes * 60;
+  return minutes + " min " + (reste < 10 ? "0" : "") + reste + " s";
+}
+/* Temps de jeu réel : le chrono s'arrête en pause (pauseTotalMs cumulée). */
+function tempsEcouleMs(debutMs, maintenantMs, pauseTotalMs) {
+  return Math.max(0, maintenantMs - debutMs - (pauseTotalMs || 0));
+}
+/* --- Score (un seul) : 100 points par étoile + bonus de rapidité.
+   Le bonus part de 100 et perd 2 points par seconde écoulée : finir vite
+   paie, rater un saut coûte du temps donc des points. Zéro bonus mort :
+   chaque point affiché entre dans le score final et dans le record. --- */
+var SCORE_PAR_ETOILE = 100;
+var BONUS_TEMPS_BASE = 100;
+var BONUS_TEMPS_PAR_SECONDE = 2;
+function bonusTemps(secondes) {
+  return Math.max(0, BONUS_TEMPS_BASE - BONUS_TEMPS_PAR_SECONDE * Math.max(0, Math.floor(secondes)));
+}
+function calculerScore(nbEtoiles, secondes) {
+  return nbEtoiles * SCORE_PAR_ETOILE + bonusTemps(secondes);
+}
+function textePartage(score, nbEtoiles, secondes) {
+  return "Bats mon score à T1 — Le saut des années 1990 : " + score +
+    " points, " + nbEtoiles + " étoile" + (nbEtoiles <= 1 ? "" : "s") +
+    " sur 3, en " + dureeEstimee(0, secondes * 1000) +
+    " ! Et toi, tu passes le grand saut ?";
+}
+
+/* --- Étoiles : on les ramasse en marchant dessus, en atterrissant dessus,
+   ou en les tapant (bouton étoile). Les 3 chemins appellent la même règle. --- */
+function ramasserEtoileSurCase(partie) {
+  var c = cellule(partie.position);
+  if (c && c.etoile && partie.etoiles.indexOf(c.etoile) === -1) {
+    partie.etoiles.push(c.etoile);
+    return { ok: true, etoile: c.etoile };
+  }
+  return { ok: false, raison: "pas-etoile" };
+}
+function ramasserEtoile(partie, etoileId) {
+  if (partie.termine) return refuser("termine");
+  if (partie.etoiles.indexOf(etoileId) !== -1) return refuser("deja-ramassee");
+  var trouve = false;
+  for (var i = 0; i < ETOILES.length; i++) { if (ETOILES[i].id === etoileId) trouve = true; }
+  if (!trouve) return refuser("etoile-inconnue");
+  partie.etoiles.push(etoileId);
+  return { ok: true, etoile: etoileId };
+}
+function prochaineEtoile(partie) {
+  for (var i = 0; i < ETOILES.length; i++) {
+    if (partie.etoiles.indexOf(ETOILES[i].id) === -1) return ETOILES[i];
+  }
+  return null;
+}
+/* Étincelle montre le chemin : elle attend à la prochaine étoile non ramassée,
+   sinon au drapeau. Elle a toujours un geste à elle : elle saute la première. */
+function positionEtincelle(partie) {
+  var prochaine = prochaineEtoile(partie);
+  if (prochaine) return prochaine.cellule;
+  return CASE_DRAPEAU;
+}
+function verifierPixel(partie) {
+  if (!partie.pixelEveille && partie.position >= 5) partie.pixelEveille = true;
+}
+function arriverAuDrapeau(partie) {
+  partie.termine = true;
+  partie.souvenirRecu = true;
+}
+
+/* --- Marcher : une case à la fois. Un trou se traverse en sautant,
+   une plateforme (sol 1) ne se monte pas en marchant — on la saute. --- */
+function avancer(partie, direction) {
+  if (partie.termine) return refuser("termine");
+  var pas = direction === "gauche" ? -1 : 1;
+  var cible = partie.position + pas;
+  if (cible < 0 || cible >= NOMBRE_CELLULES) return refuser("limite");
+  var c = cellule(cible);
+  if (c.trou) return refuser("trou");
+  if (c.sol > partie.hauteur) return refuser("trop-haut");
+  partie.position = cible;
+  partie.hauteur = c.sol;
+  partie.direction = direction;
+  partie.dernierSol = cible;
+  partie.deplacements += 1;
+  ramasserEtoileSurCase(partie);
+  verifierPixel(partie);
+  if (c.drapeau) arriverAuDrapeau(partie);
+  return { ok: true, position: partie.position };
+}
+
+/* --- Sauter : 2 cases dans la direction regardée. Le grand saut, c'est
+   celui qui passe par-dessus un trou (le trou du drapeau, case 11).
+   Un saut raté (trou, limite) ramène au dernier sol : on réessaie, jamais
+   de blocage, jamais de « game over ». --- */
+function sauter(partie) {
+  if (partie.termine) return refuser("termine");
+  var pas = partie.direction === "gauche" ? -1 : 1;
+  var cible = partie.position + pas * 2;
+  var intermediaire = cellule(partie.position + pas);
+  var grandSaut = !!(intermediaire && intermediaire.trou);
+  partie.sauts += 1;
+  if (cible < 0 || cible >= NOMBRE_CELLULES) {
+    partie.rates += 1;
+    return { ok: false, raison: "rate-limite" };
+  }
+  var c = cellule(cible);
+  if (c.trou) {
+    partie.rates += 1;
+    partie.position = partie.dernierSol;
+    partie.hauteur = cellule(partie.dernierSol).sol;
+    return { ok: false, raison: "rate-trou" };
+  }
+  partie.position = cible;
+  partie.hauteur = c.sol;
+  partie.dernierSol = cible;
+  ramasserEtoileSurCase(partie);
+  verifierPixel(partie);
+  if (c.drapeau) arriverAuDrapeau(partie);
+  return { ok: true, position: partie.position, grandSaut: grandSaut };
+}
+
+/* --- Sauvegarde : clé unique hp-pont, fusion, jamais d'effacement. --- */
+var CLE_SAUVEGARDE = "hp-pont";
+function horodatage() {
+  try { return new Date().toISOString(); } catch (e) { return "sans-date"; }
+}
+function fusionnerVisite(etat, urlEntree) {
+  var base = (etat && typeof etat === "object") ? etat : {};
+  var visited = {};
+  var k;
+  if (base.visited) { for (k in base.visited) visited[k] = base.visited[k]; }
+  visited.F3 = { date: horodatage(), urlEntree: urlEntree || "" };
+  var sortie = {};
+  for (k in base) sortie[k] = base[k];
+  sortie.visited = visited;
+  return sortie;
+}
+function fusionnerTermineT1(etat, etoiles, score, tempsSecondes) {
+  var base = (etat && typeof etat === "object") ? etat : {};
+  var termine = {};
+  var k;
+  if (base.termine) { for (k in base.termine) termine[k] = base.termine[k]; }
+  termine.T1 = { date: horodatage(), etoiles: etoiles };
+  if (typeof score === "number") termine.T1.score = score;
+  if (typeof tempsSecondes === "number") termine.T1.tempsSecondes = tempsSecondes;
+  var sortie = {};
+  for (k in base) sortie[k] = base[k];
+  sortie.termine = termine;
+  return sortie;
+}
+/* Record T1 : gardé sous record.T1, remplacé seulement par un meilleur
+   score (jamais d'effacement, jamais de baisse). Retourne { etat, nouveau }. */
+function fusionnerRecordT1(etat, record) {
+  var base = (etat && typeof etat === "object") ? etat : {};
+  var records = {};
+  var k;
+  if (base.record) { for (k in base.record) records[k] = base.record[k]; }
+  var ancien = records.T1;
+  var nouveau = !ancien || (typeof ancien.score !== "number") || record.score > ancien.score;
+  if (nouveau) {
+    records.T1 = { date: horodatage(), score: record.score,
+      etoiles: record.etoiles, tempsSecondes: record.tempsSecondes };
+  }
+  var sortie = {};
+  for (k in base) sortie[k] = base[k];
+  sortie.record = records;
+  return { etat: sortie, nouveau: nouveau };
+}
+/* POINT D'EXTENSION ATELIER (documenté, non construit ici) :
+   l'atelier (T6, fichier f3-atelier-3120.html) lira etat.souvenirsF3 :
+   si un souvenir {id:"bois-aurore"} est présent, la station 2 offrira une
+   4e matière « Bois d'aurore », en plus des 3 matières de la v1.
+   La v1 n'est PAS modifiée par ce lot : l'intégration se fera au lot T6. */
+function fusionnerSouvenir(etat, souvenir) {
+  var base = (etat && typeof etat === "object") ? etat : {};
+  var souvenirs = [];
+  var k;
+  if (base.souvenirsF3) { for (var i = 0; i < base.souvenirsF3.length; i++) souvenirs.push(base.souvenirsF3[i]); }
+  var deja = false;
+  for (var j = 0; j < souvenirs.length; j++) { if (souvenirs[j].id === souvenir.id) deja = true; }
+  if (!deja) souvenirs.push({ id: souvenir.id, nom: souvenir.nom, tableau: souvenir.tableau, date: horodatage() });
+  var sortie = {};
+  for (k in base) sortie[k] = base[k];
+  sortie.souvenirsF3 = souvenirs;
+  return sortie;
+}
+function lireEtatSauvegarde(stockage) {
+  try {
+    var brut = stockage.getItem(CLE_SAUVEGARDE);
+    if (!brut) return {};
+    return JSON.parse(brut) || {};
+  } catch (e) { return {}; }
+}
+function ecrireEtatSauvegarde(stockage, etat) {
+  try { stockage.setItem(CLE_SAUVEGARDE, JSON.stringify(etat)); return true; }
+  catch (e) { return false; }
+}
+
+/* --- Navigateur : branchement DOM, sons WebAudio, mouvements. --- */
+if (typeof document !== "undefined") {
+  document.addEventListener("DOMContentLoaded", function () {
+    var partie = creerPartie();
+    partie.debutMs = Date.now();
+    var mouvementReduit = false;
+    try {
+      mouvementReduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    } catch (e) { mouvementReduit = false; }
+
+    /* Pause : état + cumul du temps de pause (le chrono s'arrête). */
+    var enPause = false;
+    var pauseDebutMs = 0;
+    function secondesEcoulees() {
+      return Math.floor(tempsEcouleMs(partie.debutMs, Date.now(), partie.pauseTotalMs) / 1000);
+    }
+    function scoreEnCours() {
+      return calculerScore(partie.etoiles.length, secondesEcoulees());
+    }
+
+    /* Sauvegarde d'ouverture : fusion visited.F3, jamais d'effacement. */
+    try {
+      var etat0 = lireEtatSauvegarde(window.localStorage);
+      ecrireEtatSauvegarde(window.localStorage, fusionnerVisite(etat0, window.location.href));
+    } catch (e) { /* sauvegarde jamais bloquante */ }
+
+    /* Record affiché à l'accueil (lu dans hp-pont, jamais inventé). */
+    var elRecord = document.getElementById("record");
+    function afficherRecord() {
+      try {
+        var rec = (lireEtatSauvegarde(window.localStorage).record || {}).T1;
+        if (rec && typeof rec.score === "number") {
+          elRecord.textContent = "Ton record : " + rec.score + " points (" + rec.etoiles +
+            " étoile" + (rec.etoiles <= 1 ? "" : "s") + " sur 3, en " +
+            dureeEstimee(0, (rec.tempsSecondes || 0) * 1000) + "). À toi de le battre !";
+        } else {
+          elRecord.textContent = "Pas encore de record — à toi de jouer !";
+        }
+      } catch (e) { elRecord.textContent = "Pas encore de record — à toi de jouer !"; }
+    }
+    afficherRecord();
+
+    /* Ouverture décembre / avant-première. */
+    var mois = 0;
+    try { mois = new Date().getMonth(); } catch (e) { mois = 0; }
+    var ouverture = etatOuverture(mois);
+    document.getElementById("alerte-decembre").textContent = ouverture.libelle;
+    document.getElementById("badge-decembre").textContent =
+      ouverture.etat === "ouvert" ? "Ouvert tout décembre" : "Ouvre en décembre — avant-première";
+
+    var elParole = document.getElementById("parole");
+    var elHud = document.getElementById("hud");
+    var elStatut = document.getElementById("statut");
+    var elChrono = document.getElementById("chrono");
+    var elNiveau = document.getElementById("niveau");
+    var elPiste = document.getElementById("piste");
+    var elJoueur = document.getElementById("joueur");
+    var elEtincelle = document.getElementById("etincelle-t1");
+    var elPixel = document.getElementById("pixel-t1");
+    var elDrapeau = document.getElementById("drapeau");
+    var elMoment = document.getElementById("moment-fort");
+    function dire(texte) { elParole.textContent = texte; }
+    function gauchePourCent(celluleIndex) { return ((celluleIndex + 0.5) / NOMBRE_CELLULES * 100) + "%"; }
+    function basPourHauteur(hauteur) { return (hauteur === 1 ? 56 : 28) + "px"; }
+
+    /* Chrono doux : information seulement, jamais une pression.
+       En pause, le chrono s'arrête et le score en cours ne bouge plus. */
+    setInterval(function () {
+      if (partie.termine || enPause) return;
+      elChrono.textContent = "Temps dans le niveau : " + dureeEstimee(partie.debutMs, Date.now() - partie.pauseTotalMs) + " (visite d'environ 30 secondes).";
+      majHud();
+    }, 1000);
+
+    /* Sons WebAudio originaux, créés au premier geste de l'utilisateur. */
+    var ctxAudio = null;
+    var sonActif = true;
+    function audio() {
+      if (!sonActif) return null;
+      try {
+        if (!ctxAudio) ctxAudio = new (window.AudioContext || window.webkitAudioContext)();
+        if (ctxAudio.state === "suspended") ctxAudio.resume();
+        return ctxAudio;
+      } catch (e) { return null; }
+    }
+    function note(frequence, duree, type, volume, delai) {
+      var ac = audio(); if (!ac) return;
+      try {
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.type = type || "sine";
+        o.frequency.setValueAtTime(frequence, ac.currentTime + (delai || 0));
+        g.gain.setValueAtTime(volume || 0.12, ac.currentTime + (delai || 0));
+        g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + (delai || 0) + duree);
+        o.connect(g); g.connect(ac.destination);
+        o.start(ac.currentTime + (delai || 0));
+        o.stop(ac.currentTime + (delai || 0) + duree);
+      } catch (e) { /* son jamais bloquant */ }
+    }
+    function sonSaut() {
+      var ac = audio(); if (!ac) return;
+      try {
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.type = "triangle";
+        o.frequency.setValueAtTime(300, ac.currentTime);
+        o.frequency.exponentialRampToValueAtTime(620, ac.currentTime + 0.15);
+        g.gain.setValueAtTime(0.12, ac.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.16);
+        o.connect(g); g.connect(ac.destination);
+        o.start(); o.stop(ac.currentTime + 0.16);
+      } catch (e) { /* son jamais bloquant */ }
+    }
+    function sonEtoile() { note(880, 0.15, "sine", 0.12, 0); note(1174, 0.25, "sine", 0.12, 0.12); }
+    function sonArrivee() { note(523, 0.2, "sine", 0.12, 0); note(659, 0.2, "sine", 0.12, 0.18); note(784, 0.2, "sine", 0.12, 0.36); note(1046, 0.4, "sine", 0.12, 0.54); }
+    function sonRate() {
+      var ac = audio(); if (!ac) return;
+      try {
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.type = "sine";
+        o.frequency.setValueAtTime(220, ac.currentTime);
+        o.frequency.exponentialRampToValueAtTime(140, ac.currentTime + 0.25);
+        g.gain.setValueAtTime(0.08, ac.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.26);
+        o.connect(g); g.connect(ac.destination);
+        o.start(); o.stop(ac.currentTime + 0.26);
+      } catch (e) { /* son jamais bloquant */ }
+    }
+    document.getElementById("btn-son").addEventListener("click", function () {
+      sonActif = !sonActif;
+      this.textContent = sonActif ? "Son : oui" : "Son : non";
+      this.setAttribute("aria-pressed", sonActif ? "true" : "false");
+    });
+
+    /* Pause réelle : bouton + touche P + pause auto quand l'onglet est caché.
+       Le chrono s'arrête, les commandes sont bloquées, la reprise est en un tap. */
+    var elPause = document.getElementById("pause");
+    var elBtnPause = document.getElementById("btn-pause");
+    var elBtnReprendre = document.getElementById("btn-reprendre");
+    var elCommandes = [document.getElementById("btn-gauche"),
+      document.getElementById("btn-sauter"), document.getElementById("btn-droite")];
+    function mettreEnPause(raison) {
+      if (partie.termine || enPause) return;
+      enPause = true;
+      pauseDebutMs = Date.now();
+      document.getElementById("pause-raison").textContent = raison ||
+        "Prends ton souffle — le niveau t'attend, le chrono est arrêté.";
+      elPause.classList.remove("cachee");
+      elBtnPause.textContent = "Reprendre";
+      elBtnPause.setAttribute("aria-pressed", "true");
+      elCommandes.forEach(function (b) { b.disabled = true; });
+    }
+    function reprendre() {
+      if (!enPause) return;
+      enPause = false;
+      partie.pauseTotalMs += Date.now() - pauseDebutMs;
+      pauseDebutMs = 0;
+      elPause.classList.add("cachee");
+      elBtnPause.textContent = "Pause";
+      elBtnPause.setAttribute("aria-pressed", "false");
+      elCommandes.forEach(function (b) { b.disabled = false; });
+      majHud();
+    }
+    elBtnPause.addEventListener("click", function () { if (enPause) reprendre(); else mettreEnPause(); });
+    elBtnReprendre.addEventListener("click", reprendre);
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) mettreEnPause("Pause auto — l'onglet était caché. Reprends quand tu veux !");
+    });
+
+    /* --- Construire la piste et les étoiles (depuis CELLULES, une seule source) --- */
+    var boutonsEtoiles = {};
+    CELLULES.forEach(function (c, index) {
+      var caseEl = document.createElement("div");
+      caseEl.className = "case " + (c.trou ? "trou" : (c.sol === 1 ? "sol-1" : "sol-0"));
+      elPiste.appendChild(caseEl);
+      if (c.etoile) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "etoile"; b.dataset.etoile = c.etoile;
+        b.setAttribute("aria-label", "Ramasser l'étoile");
+        b.textContent = "⭐";
+        b.style.left = gauchePourCent(index);
+        b.style.bottom = (c.sol === 1 ? 56 : 28) + 44 + "px";
+        b.addEventListener("click", function () {
+          if (enPause) return;
+          var r = ramasserEtoile(partie, c.etoile);
+          if (!r.ok) return;
+          sonEtoile();
+          b.disabled = true;
+          dire("Bravo ! Une étoile de plus — Étincelle la ramasse avec toi !");
+          rendre();
+        });
+        elNiveau.appendChild(b);
+        boutonsEtoiles[c.etoile] = b;
+      }
+    });
+    /* Pixel dort sur la plateforme (case 5), drapeau à la case 13. */
+    elPixel.style.left = gauchePourCent(5);
+    elPixel.style.bottom = "56px";
+    elDrapeau.style.left = gauchePourCent(CASE_DRAPEAU);
+    elDrapeau.style.bottom = "28px";
+
+    /* --- Rendu : positions, étoiles, Étincelle, Pixel, HUD, fin --- */
+    var finAffichee = false;
+    function majHud() {
+      var textePosition = partie.position === 0 ? "au départ"
+        : (partie.position === CASE_DRAPEAU ? "au drapeau" : "à la case " + (partie.position + 1) + " sur " + NOMBRE_CELLULES);
+      elHud.textContent = "Score : " + scoreEnCours() + " · Étoiles : " + partie.etoiles.length +
+        " sur " + NOMBRE_ETOILES + " · Tu es " + textePosition + ".";
+    }
+    function rendre() {
+      elJoueur.style.left = gauchePourCent(partie.position);
+      elJoueur.style.bottom = basPourHauteur(partie.hauteur);
+      elEtincelle.style.left = gauchePourCent(positionEtincelle(partie));
+      elEtincelle.style.bottom = (parseInt(basPourHauteur(partie.hauteur), 10) + 14) + "px";
+      elPixel.classList.toggle("eveillee", partie.pixelEveille);
+      majHud();
+      var prochaine = prochaineEtoile(partie);
+      elStatut.textContent = partie.termine
+        ? "Tu es arrivé au drapeau !"
+        : (prochaine
+          ? "Étincelle t'attend à l'étoile suivante."
+          : "Étincelle t'attend au drapeau !");
+      for (var id in boutonsEtoiles) {
+        if (partie.etoiles.indexOf(id) !== -1) boutonsEtoiles[id].disabled = true;
+      }
+      if (partie.termine && !finAffichee) {
+        finAffichee = true;
+        partie.finMs = Date.now();
+        sonArrivee();
+        elDrapeau.classList.add("fete");
+        elBtnPause.disabled = true;
+        var secondesFinales = Math.floor(tempsEcouleMs(partie.debutMs, partie.finMs, partie.pauseTotalMs) / 1000);
+        var scoreFinal = calculerScore(partie.etoiles.length, secondesFinales);
+        var estNouveauRecord = false;
+        var recordAvant = null;
+        try {
+          var etat = lireEtatSauvegarde(window.localStorage);
+          recordAvant = (etat.record || {}).T1 || null;
+          etat = fusionnerSouvenir(etat, SOUVENIR_T1);
+          etat = fusionnerTermineT1(etat, partie.etoiles.length, scoreFinal, secondesFinales);
+          var fusionRecord = fusionnerRecordT1(etat, { score: scoreFinal,
+            etoiles: partie.etoiles.length, tempsSecondes: secondesFinales });
+          etat = fusionRecord.etat;
+          estNouveauRecord = fusionRecord.nouveau;
+          ecrireEtatSauvegarde(window.localStorage, etat);
+        } catch (e) { /* sauvegarde jamais bloquante */ }
+        var motEtoile = partie.etoiles.length <= 1 ? "étoile" : "étoiles";
+        document.getElementById("fin-etoiles").textContent =
+          "Tu as ramassé " + partie.etoiles.length + " " + motEtoile + " sur " + NOMBRE_ETOILES +
+          ", en " + dureeEstimee(0, secondesFinales * 1000) + ".";
+        document.getElementById("fin-score").textContent =
+          "Ton score : " + scoreFinal + " points (" + partie.etoiles.length + " étoile" +
+          (partie.etoiles.length <= 1 ? "" : "s") + " × 100 + bonus rapidité " +
+          bonusTemps(secondesFinales) + ").";
+        document.getElementById("fin-record").textContent = estNouveauRecord
+          ? "Nouveau record ! Ton meilleur score, gardé sur cet appareil."
+          : (recordAvant && typeof recordAvant.score === "number"
+            ? "Record à battre : " + recordAvant.score + " points — il te manque " +
+              Math.max(0, recordAvant.score - scoreFinal) + " points."
+            : "Ton score est gardé : c'est ton premier record !");
+        document.getElementById("fin-souvenir").innerHTML =
+          "<b>Souvenir rapporté — " + SOUVENIR_T1.nom + "</b><br>" +
+          "Une matière du futur, couleur d'aurore. Elle débloquera une 4e matière à la station 2 de l'atelier de l'an 3120.";
+        /* Partager : navigator.share, sinon presse-papiers, sinon texte à copier. */
+        document.getElementById("btn-partager").addEventListener("click", function () {
+          var texte = textePartage(scoreFinal, partie.etoiles.length, secondesFinales);
+          var elStatut = document.getElementById("partage-statut");
+          function copieRepli() {
+            try {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(texte).then(function () {
+                  elStatut.textContent = "Copié ! Colle-le où tu veux pour défier quelqu'un.";
+                }, function () { elStatut.textContent = "À copier : " + texte; });
+              } else { elStatut.textContent = "À copier : " + texte; }
+            } catch (e) { elStatut.textContent = "À copier : " + texte; }
+          }
+          try {
+            if (navigator.share) {
+              navigator.share({ title: "T1 — Le saut des années 1990", text: texte, url: window.location.href })
+                .then(function () { elStatut.textContent = "Partagé ! À ton ami de faire mieux."; }, copieRepli);
+            } else { copieRepli(); }
+          } catch (e) { copieRepli(); }
+        });
+        var fin = document.getElementById("fin");
+        fin.classList.remove("cachee");
+        fin.classList.add("visible");
+        requestAnimationFrame(function () { fin.classList.add("ouverte"); });
+        fin.scrollIntoView({ behavior: mouvementReduit ? "auto" : "smooth", block: "start" });
+        elChrono.textContent = "Temps dans le niveau : " + dureeEstimee(0, secondesFinales * 1000) + ".";
+        majHud();
+        afficherRecord();
+        dire("Tu es arrivé ! Bravo, le drapeau est à toi — et tu repars avec le Bois d'aurore !");
+      }
+    }
+    function animerSaut(grand) {
+      if (mouvementReduit) return;
+      elJoueur.classList.remove("saute", "grand-saut");
+      void elJoueur.offsetWidth;
+      elJoueur.classList.add(grand ? "grand-saut" : "saute");
+      setTimeout(function () { elJoueur.classList.remove("saute", "grand-saut"); }, 300);
+      elEtincelle.classList.remove("saute");
+      void elEtincelle.offsetWidth;
+      elEtincelle.classList.add("saute");
+      setTimeout(function () { elEtincelle.classList.remove("saute"); }, 300);
+    }
+    function montrerMomentFort() {
+      elMoment.classList.add("visible");
+      setTimeout(function () { elMoment.classList.remove("visible"); }, 1200);
+    }
+
+    /* --- Commandes --- */
+    function faireAvancer(direction) {
+      if (partie.termine || enPause) return;
+      var avant = partie.etoiles.length;
+      var pixelAvant = partie.pixelEveille;
+      var r = avancer(partie, direction);
+      if (!r.ok) {
+        if (r.raison === "trop-haut") dire("Trop haut pour marcher — saute par-dessus !");
+        else if (r.raison === "trou") dire("Un trou ! Il faut sauter par-dessus.");
+        return;
+      }
+      if (partie.etoiles.length > avant) sonEtoile();
+      if (partie.pixelEveille && !pixelAvant) dire("Pixel s'est réveillé ! Il te regarde passer.");
+      rendre();
+    }
+    function faireSauter() {
+      if (partie.termine || enPause) return;
+      var avant = partie.etoiles.length;
+      var pixelAvant = partie.pixelEveille;
+      var r = sauter(partie);
+      if (!r.ok) {
+        sonRate();
+        dire("Hihi ! On réessaie — le saut, c'est par-dessus le trou !");
+        rendre();
+        return;
+      }
+      sonSaut();
+      animerSaut(r.grandSaut);
+      if (r.grandSaut) {
+        montrerMomentFort();
+        dire("Grand saut ! Tu as passé le trou — le drapeau est tout près !");
+      } else if (partie.etoiles.length > avant) {
+        sonEtoile();
+      }
+      if (partie.pixelEveille && !pixelAvant) dire("Pixel s'est réveillé ! Il te regarde passer.");
+      rendre();
+    }
+    document.getElementById("btn-gauche").addEventListener("click", function () { faireAvancer("gauche"); });
+    document.getElementById("btn-droite").addEventListener("click", function () { faireAvancer("droite"); });
+    document.getElementById("btn-sauter").addEventListener("click", faireSauter);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); faireAvancer("gauche"); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); faireAvancer("droite"); }
+      else if (e.key === " " || e.key === "ArrowUp") { e.preventDefault(); faireSauter(); }
+      else if (e.key === "p" || e.key === "P" || e.key === "Escape") {
+        e.preventDefault();
+        if (enPause) reprendre(); else mettreEnPause();
+      }
+    });
+    document.getElementById("btn-rejouer").addEventListener("click", function () {
+      window.location.reload();
+    });
+
+    rendre();
+  });
+}
+</script>
+</body>
+</html>

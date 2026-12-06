@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF3E4">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E3A5F">
+<meta name="description" content="B1 — Le vieux grenier : trouve les 10 souvenirs du grenier, range-les sur l'étagère et tiens la lumière avec la Poche-Lanterne.">
+<meta property="og:title" content="B1 — Le vieux grenier — Méga Jeux : L'Étincelle">
+<meta property="og:description" content="Trouve les 10 souvenirs du grenier, range-les sur l'étagère et bats mon score !">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="B1 — Le vieux grenier — Méga Jeux : L'Étincelle">
+<meta name="twitter:description" content="Trouve les 10 souvenirs du grenier, range-les sur l'étagère et bats mon score !">
+<title>B1 — Le vieux grenier — Méga Jeux : L'Étincelle</title>
+<style>
+  :root{
+    --or:#D9A860; --rouge:#C0392B; --nuit:#1E3A5F; --bois:#8A5A2B; --bois-clair:#C9973F;
+    --bois-fonce:#8A5A2B; --papier:#FAF3E4; --texte:#FAF3E4;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-tap-highlight-color:transparent; -webkit-text-size-adjust:100%; overscroll-behavior:none}
+  button, a, [role="button"]{touch-action:manipulation}
+  button, [role="button"]{user-select:none; -webkit-user-select:none; -webkit-touch-callout:none}
+  button{transition:transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background 160ms ease-out}
+  button:active{transform:scale(0.97)}
+  header, footer{padding-left:calc(14px + env(safe-area-inset-left)); padding-right:calc(14px + env(safe-area-inset-right))}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--nuit); color:var(--texte);
+    font-family:Verdana, Geneva, sans-serif; font-size:17px; line-height:1.5;
+    min-height:100vh; min-height:100dvh;
+  }
+  button{
+    min-height:48px; min-width:48px; font-size:17px; cursor:pointer;
+    border-radius:12px; border:2px solid var(--or);
+    background:#8A5A2B; color:var(--texte); padding:10px 14px;
+    font-family:inherit;
+  }
+  @media (hover: hover) and (pointer: fine){ button:hover{background:#C9973F} }
+  button:focus-visible, a:focus-visible, [tabindex]:focus-visible{
+    outline:4px solid var(--or); outline-offset:2px;
+  }
+  button[aria-pressed="true"]{background:var(--or); color:#1E3A5F; font-weight:bold}
+  button:disabled{opacity:.55; cursor:default}
+  header{
+    display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;
+    padding:10px 14px; background:#1E3A5F; border-bottom:2px solid var(--bois-clair);
+  }
+  header h1{font-size:20px; margin:0}
+  #progres{font-weight:bold; color:var(--or); margin:0}
+  #score{font-weight:bold; color:var(--or); margin:0}
+  #bilan, #record-fin{font-weight:bold}
+  #partage-etat{color:var(--or); min-height:1.5em}
+  #pause{position:fixed; inset:0; z-index:20; display:flex; align-items:center; justify-content:center; padding:16px; background:rgba(30,58,95,.88)}
+  #pause[hidden]{display:none}
+  .pause-carte{background:#8A5A2B; border:3px solid var(--or); border-radius:14px; padding:20px; text-align:center; max-width:420px}
+  .pause-carte h2{color:var(--or); margin-top:0}
+  main{max-width:1200px; margin:0 auto; padding:12px}
+  #gepeto{
+    display:flex; gap:12px; align-items:flex-start;
+    background:#1E3A5F; border:2px solid var(--bois-clair); border-radius:14px;
+    padding:12px; margin-bottom:12px;
+  }
+  #gepeto img{flex:0 0 72px; width:72px; height:77px; border-radius:12px; border:2px solid var(--or); object-fit:cover; background:#1E3A5F}
+  #parole-gepeto{margin:0; font-size:18px}
+  #parole-gepeto .nom{color:var(--or); font-weight:bold}
+  #souvenir-affiche{margin:8px 0 0; font-style:italic; color:var(--or)}
+
+  /* ---- Le grenier ---- */
+  #grenier{
+    position:relative; width:100%; aspect-ratio:16/10; overflow:hidden;
+    border-radius:14px; border:3px solid var(--bois-fonce);
+    background:
+      linear-gradient(180deg, rgba(30,58,95,.55), rgba(30,58,95,.15) 40%, rgba(30,58,95,.65)),
+      repeating-linear-gradient(90deg, #8A5A2B 0 46px, #C9973F 46px 92px, #8A5A2B 92px 94px);
+    transition:filter .28s ease-out;
+  }
+  #grenier.illumine{filter:brightness(1.35) saturate(1.1)}
+  #grenier::before{ /* poutres du toit */
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:
+      linear-gradient(115deg, transparent 46%, #8A5A2B 46% 54%, transparent 54%),
+      linear-gradient(65deg, transparent 46%, #8A5A2B 46% 54%, transparent 54%);
+    opacity:.8;
+  }
+  .zone{
+    position:absolute; width:15%; height:18%; min-width:56px; min-height:56px;
+    background:rgba(30,58,95,.55); border:2px dashed rgba(217,168,96,.35);
+    border-radius:14px; display:flex; align-items:center; justify-content:center;
+    padding:0; color:#FAF3E4; font-size:26px;
+  }
+  .zone .ombre{font-size:26px}
+  .zone.eclairee{background:rgba(217,168,96,.22); border-style:solid; border-color:var(--or)}
+  .zone .objet{width:100%; height:100%; display:none; align-items:center; justify-content:center; flex-direction:column; font-size:12.5px; color:var(--texte)}
+  .zone .objet svg{width:52px; height:52px}
+  .zone.eclairee .objet{display:flex}
+  .zone.eclairee .ombre{display:none}
+  .zone .etiquette{font-size:12.5px; text-align:center; line-height:1.2; padding:0 2px}
+
+  /* Positions fixes des cachettes (déterministes, testables) */
+  #zone-radio{left:6%; top:10%}
+  #zone-patins{left:28%; top:58%}
+  #zone-coffre{left:54%; top:62%}
+  #zone-lanterne-tempete{left:79%; top:10%}
+  #zone-traineau{left:10%; top:70%}
+  #zone-couture{left:40%; top:8%}
+  #zone-photo{left:64%; top:26%}
+  #zone-carnet{left:84%; top:52%}
+  #zone-console{left:22%; top:28%}
+  #zone-poche-lanterne{left:47%; top:36%; border-color:var(--rouge)}
+
+  /* L'étincelle : cœur doré #D9A860 + halo + petit ruban rouge */
+  #etincelle{
+    position:absolute; width:64px; height:64px; left:47%; top:44%;
+    pointer-events:none; z-index:5; transition:left .28s ease-out, top .28s ease-out;
+    filter:drop-shadow(0 0 14px rgba(217,168,96,.9));
+  }
+  #etincelle.saute{animation:saut .28s ease-out}
+  @keyframes saut{0%{transform:translateY(0)}40%{transform:translateY(-18px)}100%{transform:translateY(0)}}
+  #etincelle .halo{
+    position:absolute; inset:-34px; border-radius:50%;
+    background:radial-gradient(circle, rgba(217,168,96,.55) 0%, rgba(217,168,96,0) 70%);
+  }
+  #etincelle svg{position:relative; width:64px; height:64px}
+
+  /* Pixel, assise sur le coffre */
+  #pixel{
+    position:absolute; left:57%; top:56%; z-index:4; width:64px; height:56px;
+    background:none; border:none; padding:0; display:none;
+  }
+  #pixel.visible{display:block}
+  #pixel svg{width:64px; height:56px}
+  #pixel.partie{transition:left .28s ease-out, top .28s ease-out, opacity .28s ease-out; left:88%; top:8%; opacity:0}
+
+  /* Poche-Lanterne : l'outil du joueur */
+  #poche-lanterne{
+    display:none; margin:12px 0; padding:12px;
+    background:#8A5A2B; border:2px solid var(--or); border-radius:14px;
+    align-items:center; gap:14px; flex-wrap:wrap;
+  }
+  #poche-lanterne.visible{display:flex}
+  #poche-lanterne svg{width:72px; height:72px; flex:0 0 72px}
+  #poche-lanterne .texte{flex:1 1 220px}
+  #poche-lanterne .souvenir-feuille{margin:6px 0 0; font-style:italic; color:var(--or)}
+  #poche-lanterne .boutons{display:flex; gap:8px}
+
+  /* Étagère des souvenirs */
+  #etagere{margin:12px 0; padding:12px; background:#8A5A2B; border:2px solid var(--bois-clair); border-radius:14px}
+  #etagere h2{margin:0 0 8px; font-size:18px}
+  #emplacements{display:grid; grid-template-columns:repeat(5, 1fr); gap:8px}
+  .emplacement{
+    min-height:64px; background:rgba(30,58,95,.55); border:2px dashed #C9973F; border-radius:10px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    font-size:12.5px; text-align:center; padding:6px 2px; color:#FAF3E4;
+  }
+  .emplacement.rempli{border-style:solid; border-color:var(--or); background:#C9973F; color:var(--texte)}
+  .emplacement svg{width:40px; height:40px}
+  .emplacement.cible{border-color:var(--or); background:#C9973F}
+
+  /* Boîte à souvenirs (inventaire) */
+  #boite{margin:12px 0; padding:12px; background:#1E3A5F; border:2px solid var(--bois-clair); border-radius:14px}
+  #boite h2{margin:0; font-size:18px}
+  #btn-inventaire{width:100%; margin-top:8px}
+  #contenu-boite{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+  #contenu-boite.repliee{display:none}
+  .objet-inventaire{
+    display:flex; flex-direction:column; align-items:center; gap:2px;
+    font-size:12.5px; max-width:110px; text-align:center; padding:8px;
+  }
+  .objet-inventaire svg{width:44px; height:44px}
+  .objet-inventaire.deja-place{opacity:.45}
+  #boite-vide{color:#D9A860}
+
+  #fin{
+    display:none; margin:12px 0; padding:16px; text-align:center;
+    background:#1E3A5F; border:3px solid var(--or); border-radius:14px;
+  }
+  #fin.visible{display:block}
+  #fin h2{color:var(--or); margin-top:0}
+  .boutons-fin{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:12px}
+  footer{padding:14px; text-align:center; color:#D9A860; font-size:14px}
+  footer a{color:var(--or)}
+
+  /* ---- Formats ---- */
+  @media (max-width:480px){
+    body{font-size:16px}
+    #grenier{aspect-ratio:4/5}
+    .zone{width:28%; height:15%}
+    #zone-lanterne-tempete{left:70%}
+    #zone-carnet{left:70%}
+    #emplacements{grid-template-columns:repeat(2, 1fr)}
+    #etincelle{width:52px; height:52px}
+    #etincelle svg{width:52px; height:52px}
+  }
+  @media (min-width:481px) and (max-width:900px){
+    #emplacements{grid-template-columns:repeat(5, 1fr)}
+  }
+  @media (min-width:1200px){
+    main{max-width:1400px}
+    #grenier{aspect-ratio:21/10}
+  }
+
+  /* ---- Mouvement réduit ---- */
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{animation:none !important; transition:none !important}
+    #etincelle{transition:none}
+  }
+  body.mouvement-reduit *, body.mouvement-reduit *::before, body.mouvement-reduit *::after{
+    animation:none !important; transition:none !important;
+  }
+</style>
+</head>
+<body>
+<header>
+  <button id="btn-retour" type="button">← Retour au portail</button>
+  <h1>B1 — Le vieux grenier</h1>
+  <p id="progres" role="status">0 / 10 souvenirs trouvés</p>
+  <p id="score" role="status">Score : 0 · Record : —</p>
+  <button id="btn-pause" type="button" aria-label="Mettre le jeu en pause">⏸ Pause</button>
+</header>
+
+<main>
+  <section id="gepeto" aria-label="Gepeto te guide">
+    <img id="portrait-gepeto" src="assets/gepeto-tete.png" alt="Sir H. Gepeto, le vieux Gepeto" width="72" height="77">
+    <div>
+      <p id="parole-gepeto"><span class="nom">Gepeto :</span> Bienvenue au grenier, fais attention à la poussière ! Touche les coins sombres, l'étincelle va les éclairer.</p>
+      <p id="souvenir-affiche" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="grenier" aria-label="Le grenier sombre">
+    <div id="etincelle" aria-hidden="true">
+      <span class="halo"></span>
+      <!-- Étincelle officielle : cœur doré #D9A860 + petit ruban rouge -->
+      <svg viewBox="0 0 64 64">
+        <path d="M32 6 C38 20 44 26 58 32 C44 38 38 44 32 58 C26 44 20 38 6 32 C20 26 26 20 32 6 Z" fill="#D9A860"/>
+        <circle cx="32" cy="32" r="7" fill="#FAF3E4"/>
+        <path d="M14 50 Q22 44 28 50 Q22 56 14 50 Z" fill="#C0392B"/>
+        <path d="M50 50 Q42 44 36 50 Q42 56 50 50 Z" fill="#C0392B"/>
+        <circle cx="32" cy="52" r="3" fill="#C0392B"/>
+      </svg>
+    </div>
+
+    <button id="pixel" type="button" aria-label="Pixel, la chatte, assise sur le coffre. Touche-la et elle s'éloigne d'un bond.">
+      <svg viewBox="0 0 64 56" role="img" aria-label="Pixel la chatte">
+        <ellipse cx="32" cy="44" rx="22" ry="12" fill="#1E3A5F"/>
+        <circle cx="32" cy="26" r="14" fill="#1E3A5F"/>
+        <path d="M22 16 L20 4 L30 12 Z" fill="#1E3A5F"/><path d="M42 16 L44 4 L34 12 Z" fill="#1E3A5F"/>
+        <circle cx="26" cy="24" r="2.5" fill="#D9A860"/><circle cx="38" cy="24" r="2.5" fill="#D9A860"/>
+        <path d="M52 40 Q62 34 60 26" stroke="#1E3A5F" stroke-width="5" fill="none" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <button class="zone" id="zone-radio" type="button" data-zone="zone-radio" aria-label="Coin sombre près de la radio">
+      <span class="ombre" aria-hidden="true">?</span>
+      <span class="objet" aria-hidden="true"></span>
+    </button>
+    <button class="zone" id="zone-patins" type="button" data-zone="zone-patins" aria-label="Coin sombre près des patins">
+      <span class="ombre" aria-hidden="true">?</span><span class="objet" aria-hidden="true"></span>
+    </button>
+    <button class="zone" id="zone-coffre" type="button" data-zone="zone-coffre" aria-label="Coin sombre près du coffre de cèdre">
+      <span class="ombre" aria-hidden="true">?</span><span class="objet" aria-hidden="true"></span>
+    </button>
+    <button class="zone" id="zone-lanterne-tempete" type="button" data-zone="zone-lanterne-tempete" aria-label="Coin sombre près de la lanterne-tempête">
+      <span class="ombre" aria-hidden="true">?</span><span class="objet" aria-hidden="true"></span>
+    </button>
+    <button class="zone" id="zone-traineau" type="button" data-zone="zone-traineau" aria-label="Coin sombre près du traîneau">
+      <span class="ombre" aria-hidden="true">?</span><span class="objet" aria-hidden="true"></span>
+    </button>
+    <button class="zone" id="zone-couture" type="button" data-zone="zone-couture" aria-label="Coin sombre près de la boîte à couture">
+      <span class="ombre" aria-hidden="true">?</span><span class="objet" aria-hidden="true"></span>
+    </button>
+    <button class="zone" id="zone-photo" type="button" data-zone="zone-photo" aria-label="Coin sombre près de l'appareil photo">
+      <span class="ombre" aria-hidden="true">?</span><span class="objet" aria-hidden="true"></span>
+    </button>
+    <button class="zone" id="zone-carnet" type="button" data-zone="zone-carnet" aria-label="Coin sombre près du carnet de recettes">
+      <span class="ombre" aria-hidden="true">?</span><span class="objet" aria-hidden="true"></span>
+    </button>
+    <button class="zone" id="zone-console" type="button" data-zone="zone-console" aria-label="Coin sombre près de la vieille console de salon">
+      <span class="ombre" aria-hidden="true">?</span><span class="objet" aria-hidden="true"></span>
+    </button>
+    <button class="zone" id="zone-poche-lanterne" type="button" data-zone="zone-poche-lanterne" aria-label="Coin sombre près de la Poche-Lanterne">
+      <span class="ombre" aria-hidden="true">?</span><span class="objet" aria-hidden="true"></span>
+    </button>
+  </section>
+
+  <section id="poche-lanterne" aria-label="Ta Poche-Lanterne">
+    <svg viewBox="0 0 72 72" role="img" aria-label="La Poche-Lanterne : lanterne en bois, anse, vitre ronde">
+      <path d="M26 8 Q36 2 46 8" stroke="#8A5A2B" stroke-width="4" fill="none"/>
+      <rect x="20" y="12" width="32" height="48" rx="8" fill="#8A5A2B"/>
+      <circle cx="36" cy="36" r="14" fill="#D9A860"/>
+      <path d="M36 26 C39 31 41 33 46 36 C41 39 39 41 36 46 C33 41 31 39 26 36 C31 33 33 31 36 26 Z" fill="#FAF3E4"/>
+      <circle cx="36" cy="36" r="3" fill="#C0392B"/>
+      <rect x="24" y="64" width="24" height="5" rx="2" fill="#8A5A2B"/>
+    </svg>
+    <div class="texte">
+      <strong>Ta Poche-Lanterne</strong> — tu tiens la lumière dans ta main.
+      Feuillette tes souvenirs avec les deux boutons, ou déplace la lumière avec les flèches du clavier.
+      <p class="souvenir-feuille" id="souvenir-feuille" aria-live="polite"></p>
+    </div>
+    <div class="boutons">
+      <button id="btn-souvenir-prec" type="button" aria-label="Souvenir précédent">◀</button>
+      <button id="btn-souvenir-suiv" type="button" aria-label="Souvenir suivant">▶</button>
+    </div>
+  </section>
+
+  <section id="etagere" aria-label="L'étagère des souvenirs">
+    <h2>L'étagère des souvenirs</h2>
+    <p>Touche un objet dans ta boîte à souvenirs, puis touche sa place ici. Tu peux aussi le glisser-déposer.</p>
+    <div id="emplacements"></div>
+  </section>
+
+  <section id="boite" aria-label="Ta boîte à souvenirs">
+    <h2>Ta boîte à souvenirs</h2>
+    <button id="btn-inventaire" type="button" aria-expanded="true">Replier la boîte</button>
+    <div id="contenu-boite">
+      <p id="boite-vide">Ta boîte est encore vide. Touche un coin sombre du grenier pour y trouver un premier souvenir.</p>
+    </div>
+  </section>
+
+  <section id="fin" aria-label="Fin du tableau">
+    <h2>Le grenier se souvient !</h2>
+    <p id="texte-fin">Gepeto : « Le grenier se souvient, maintenant. »<br>
+    L'étincelle entre dans la Poche-Lanterne et s'envole vers B2, la distillerie.</p>
+    <p id="bilan" aria-live="polite"></p>
+    <p id="record-fin" aria-live="polite"></p>
+    <div class="boutons-fin">
+      <button id="btn-partager" type="button">Partager — bats mon score !</button>
+      <button id="btn-rejouer" type="button">Rejouer</button>
+      <button id="btn-b2" type="button">S'envoler vers B2</button>
+      <button id="btn-retour-fin" type="button">Retour au portail</button>
+    </div>
+    <p id="partage-etat" aria-live="polite"></p>
+  </section>
+</main>
+
+  <div id="pause" role="dialog" aria-modal="true" aria-label="Jeu en pause" hidden>
+    <div class="pause-carte">
+      <h2>Pause — le grenier t'attend</h2>
+      <p>Prends ton temps, rien ne bouge ici.</p>
+      <div class="boutons-fin">
+        <button id="btn-reprendre" type="button">Reprendre</button>
+        <button id="btn-retour-pause" type="button">Retour au portail</button>
+      </div>
+    </div>
+  </div>
+
+<footer>
+  <p>B1 — Le vieux grenier · Méga Jeux : L'Étincelle · Ta progression est gardée sur cet appareil seulement (clé <code>hp-pont</code>).</p>
+</footer>
+
+<script>
+"use strict";
+/* B1 — Le vieux grenier. Logique pure (testable en Node) + interface (navigateur seulement). */
+
+/* ---------- Données : les 10 objets exacts de la fiche B1 ---------- */
+var OBJETS = [
+  { id:"radio", nom:"Vieille radio à lampes", zone:"zone-radio",
+    souvenir:"Les soirs d'hiver, la radio racontait des histoires pendant que la neige tombait.",
+    son:"radio",
+    svg:'<svg viewBox="0 0 64 64"><rect x="6" y="20" width="52" height="32" rx="6" fill="#8A5A2B"/><circle cx="22" cy="36" r="10" fill="#D9A860"/><rect x="38" y="28" width="14" height="4" fill="#FAF3E4"/><rect x="38" y="36" width="14" height="4" fill="#FAF3E4"/><rect x="38" y="44" width="14" height="4" fill="#FAF3E4"/><path d="M14 20 L26 6" stroke="#8A5A2B" stroke-width="3"/></svg>' },
+  { id:"patins", nom:"Patins à glace en cuir", zone:"zone-patins",
+    souvenir:"Quelqu'un a patiné sur le lac gelé avec ces patins, il y a très longtemps.",
+    son:"pling",
+    svg:'<svg viewBox="0 0 64 64"><path d="M14 30 Q30 22 44 28 L46 36 L16 38 Z" fill="#8A5A2B"/><path d="M16 38 L46 36 L46 44 L16 44 Z" fill="#FAF3E4"/><path d="M18 44 Q32 50 44 44" stroke="#FAF3E4" stroke-width="3" fill="none"/></svg>' },
+  { id:"coffre", nom:"Coffre en bois de cèdre", zone:"zone-coffre",
+    souvenir:"Ça sent le cèdre. Dedans : des lettres, des photos, des petits trésors.",
+    son:"pling",
+    svg:'<svg viewBox="0 0 64 64"><rect x="8" y="24" width="48" height="28" rx="4" fill="#8A5A2B"/><path d="M8 28 Q32 8 56 28 Z" fill="#8A5A2B"/><rect x="28" y="34" width="8" height="10" rx="2" fill="#D9A860"/></svg>' },
+  { id:"lanterne-tempete", nom:"Lanterne-tempête en métal", zone:"zone-lanterne-tempete",
+    souvenir:"Cette lanterne éclairait les soirs sans électricité.",
+    son:"pling",
+    svg:'<svg viewBox="0 0 64 64"><path d="M26 8 Q32 4 38 8" stroke="#8A5A2B" stroke-width="3" fill="none"/><rect x="20" y="12" width="24" height="40" rx="6" fill="#1E3A5F"/><circle cx="32" cy="32" r="9" fill="#D9A860"/><rect x="18" y="52" width="28" height="5" rx="2" fill="#1E3A5F"/></svg>' },
+  { id:"traineau", nom:"Vieux traîneau en bois", zone:"zone-traineau",
+    souvenir:"Ce traîneau a glissé sur bien des pentes, tiré par des rires.",
+    son:"pling",
+    svg:'<svg viewBox="0 0 64 64"><path d="M10 26 L54 26 L54 34 L10 34 Z" fill="#8A5A2B"/><path d="M12 40 Q32 52 52 40" stroke="#FAF3E4" stroke-width="4" fill="none"/><path d="M16 26 L16 40 M48 26 L48 40" stroke="#8A5A2B" stroke-width="3"/></svg>' },
+  { id:"couture", nom:"Boîte à couture", zone:"zone-couture",
+    souvenir:"Quelqu'un a recousu bien des mitaines avec ce fil rouge.",
+    son:"pling",
+    svg:'<svg viewBox="0 0 64 64"><rect x="10" y="22" width="44" height="26" rx="5" fill="#C0392B"/><circle cx="24" cy="35" r="7" fill="#D9A860"/><circle cx="40" cy="35" r="7" fill="#C9973F"/><path d="M14 48 Q32 54 50 48" stroke="#C0392B" stroke-width="3" fill="none"/></svg>' },
+  { id:"photo", nom:"Vieil appareil photo argentique", zone:"zone-photo",
+    souvenir:"Une photo à la fois, on attendait pour voir.",
+    son:"pling",
+    svg:'<svg viewBox="0 0 64 64"><rect x="8" y="20" width="48" height="30" rx="6" fill="#1E3A5F"/><circle cx="32" cy="35" r="11" fill="#C9973F"/><circle cx="32" cy="35" r="5" fill="#1E3A5F"/><rect x="24" y="12" width="16" height="8" rx="2" fill="#1E3A5F"/></svg>' },
+  { id:"carnet", nom:"Carnet de recettes manuscrit", zone:"zone-carnet",
+    souvenir:"Des recettes écrites à la main, avec des taches de farine.",
+    son:"pling",
+    svg:'<svg viewBox="0 0 64 64"><rect x="14" y="10" width="36" height="44" rx="4" fill="#FAF3E4"/><path d="M20 20 L44 20 M20 28 L44 28 M20 36 L40 36" stroke="#8A5A2B" stroke-width="2.5"/><circle cx="40" cy="46" r="3" fill="#C9973F"/></svg>' },
+  { id:"console", nom:"Vieille console de salon à cartouches", zone:"zone-console",
+    souvenir:"On soufflait dans la cartouche quand le jeu ne partait pas — et parfois, ça marchait !",
+    son:"huit-bits",
+    svg:'<svg viewBox="0 0 64 64"><rect x="10" y="18" width="44" height="26" rx="4" fill="#1E3A5F"/><rect x="16" y="24" width="20" height="14" fill="#1E3A5F"/><rect x="16" y="24" width="20" height="14" fill="#C9973F" opacity=".45"/><rect x="40" y="26" width="8" height="5" fill="#C0392B"/><rect x="40" y="34" width="8" height="5" fill="#D9A860"/></svg>' },
+  { id:"poche-lanterne", nom:"La Poche-Lanterne", zone:"zone-poche-lanterne",
+    souvenir:"Dans sa vitre ronde, l'étincelle brille : tu tiens la lumière dans ta main.",
+    son:"pling",
+    svg:'<svg viewBox="0 0 72 72"><path d="M26 8 Q36 2 46 8" stroke="#8A5A2B" stroke-width="4" fill="none"/><rect x="20" y="12" width="32" height="48" rx="8" fill="#8A5A2B"/><circle cx="36" cy="36" r="14" fill="#D9A860"/><path d="M36 26 C39 31 41 33 46 36 C41 39 39 41 36 46 C33 41 31 39 26 36 C31 33 33 31 36 26 Z" fill="#FAF3E4"/><circle cx="36" cy="36" r="3" fill="#C0392B"/></svg>' }
+];
+var CLE_SAUVEGARDE = "hp-pont";
+var URL_PORTAIL = "../portail/index.html";
+var LIGNE_FIN = "Le grenier se souvient, maintenant.";
+
+function objetParId(id){ for (var i=0;i<OBJETS.length;i++){ if (OBJETS[i].id===id) return OBJETS[i]; } return null; }
+function objetParZone(zone){ for (var i=0;i<OBJETS.length;i++){ if (OBJETS[i].zone===zone) return OBJETS[i]; } return null; }
+function dateDuJour(){ return new Date().toISOString().slice(0,10); }
+
+function creerEtat(){
+  return { trouves:[], places:{}, selection:null, termine:false, dateFin:null, pixelPartie:false, indexSouvenir:0,
+    debut:null, tempsBase:0, pauseCumulee:0, enPause:false, pauseDebut:null, record:null };
+}
+function nombreTrouves(etat){ return etat.trouves.length; }
+function lanterneTrouvee(etat){ return etat.trouves.indexOf("poche-lanterne") !== -1; }
+
+/* Révéler une zone sombre. La Poche-Lanterne est le dernier objet : sa zone reste
+   fermée tant que les 9 autres souvenirs ne sont pas trouvés. */
+function revelerZone(etat, zoneId){
+  var objet = objetParZone(zoneId);
+  if (!objet) return { ok:false, raison:"zone-sans-objet" };
+  if (etat.trouves.indexOf(objet.id) !== -1) return { ok:false, raison:"deja-trouve", objet:objet };
+  if (objet.id === "poche-lanterne" && etat.trouves.length < 9)
+    return { ok:false, raison:"lanterne-derniere", objet:objet, restants: 9 - etat.trouves.length };
+  etat.trouves.push(objet.id);
+  return { ok:true, objet:objet };
+}
+
+function selectionnerObjet(etat, idObjet){
+  if (etat.trouves.indexOf(idObjet) === -1) return false;
+  if (etat.places[idObjet]) return false;
+  etat.selection = (etat.selection === idObjet) ? null : idObjet;
+  return true;
+}
+/* Placer un objet sur l'étagère : chaque emplacement n'accepte que son objet. */
+function placerSurEtagere(etat, idObjet, idEmplacement){
+  if (etat.trouves.indexOf(idObjet) === -1) return { ok:false, raison:"objet-non-trouve" };
+  if (etat.places[idObjet]) return { ok:false, raison:"deja-place" };
+  if (idEmplacement !== idObjet) return { ok:false, raison:"mauvaise-place" };
+  etat.places[idObjet] = true;
+  if (etat.selection === idObjet) etat.selection = null;
+  return { ok:true };
+}
+function etagereComplete(etat){ return OBJETS.every(function(o){ return !!etat.places[o.id]; }); }
+function peutTerminer(etat){ return etagereComplete(etat) && lanterneTrouvee(etat); }
+/* Terminer refuse tant que l'étagère n'est pas complète : pas de fin anticipée. */
+function terminer(etat, date){
+  if (!peutTerminer(etat)) return false;
+  etat.termine = true;
+  etat.dateFin = date || dateDuJour();
+  return true;
+}
+
+/* ---------- Score, temps, pause, record (un seul score, zéro bonus mort) ---------- */
+var POINTS_TROUVE = 10, POINTS_PLACE = 10, SCORE_MAX = 200;
+function calculerScore(etat){
+  return etat.trouves.length * POINTS_TROUVE + Object.keys(etat.places).length * POINTS_PLACE;
+}
+function formaterTemps(ms){
+  var s = Math.max(0, Math.round(ms / 1000));
+  var m = Math.floor(s / 60), r = s % 60;
+  return m > 0 ? m + " min " + (r < 10 ? "0" : "") + r + " s" : r + " s";
+}
+/* Temps de jeu actif : le temps de pause ne compte jamais. */
+function tempsEcoule(etat, maintenant){
+  if (!etat.debut) return etat.tempsBase || 0;
+  var fin = etat.enPause ? etat.pauseDebut : (maintenant || Date.now());
+  return Math.max(0, (fin - etat.debut) - (etat.pauseCumulee || 0) + (etat.tempsBase || 0));
+}
+function mettreEnPause(etat, maintenant){
+  if (etat.enPause || etat.termine) return false;
+  etat.enPause = true;
+  etat.pauseDebut = maintenant || Date.now();
+  return true;
+}
+function reprendre(etat, maintenant){
+  if (!etat.enPause) return false;
+  var m = maintenant || Date.now();
+  etat.pauseCumulee = (etat.pauseCumulee || 0) + (m - (etat.pauseDebut || m));
+  etat.enPause = false;
+  etat.pauseDebut = null;
+  return true;
+}
+/* Record : meilleur score, puis meilleur temps à score égal. Renvoie le nouveau
+   record, ou null si l'ancien tient toujours. */
+function nouveauRecord(ancien, score, tempsMs, date){
+  if (!ancien) return { score: score, tempsMs: tempsMs, date: date || dateDuJour() };
+  if (score > ancien.score) return { score: score, tempsMs: tempsMs, date: date || dateDuJour() };
+  if (score === ancien.score && tempsMs < ancien.tempsMs)
+    return { score: score, tempsMs: tempsMs, date: date || dateDuJour() };
+  return null;
+}
+function souvenirsTrouves(etat){
+  return etat.trouves.map(function(id){ var o = objetParId(id); return o ? o.souvenir : ""; });
+}
+function feuilleterSouvenir(etat, direction){
+  var liste = souvenirsTrouves(etat);
+  if (!liste.length) return "";
+  etat.indexSouvenir = (etat.indexSouvenir + direction + liste.length) % liste.length;
+  return liste[etat.indexSouvenir];
+}
+
+/* ---------- Sauvegarde hp-pont : fusion seulement, jamais d'effacement ---------- */
+function chargerEtatBrut(stockage){
+  try {
+    var texte = stockage.getItem(CLE_SAUVEGARDE);
+    if (!texte) return {};
+    var parsed = JSON.parse(texte);
+    return (parsed && typeof parsed === "object") ? parsed : {};
+  } catch (e) { return {}; }
+}
+function ecrireEtatBrut(stockage, brut){
+  try { stockage.setItem(CLE_SAUVEGARDE, JSON.stringify(brut)); return true; }
+  catch (e) { return false; }
+}
+function fusionnerVisite(brut, date, urlEntree){
+  var copie = JSON.parse(JSON.stringify(brut || {}));
+  if (!copie.visited || typeof copie.visited !== "object") copie.visited = {};
+  copie.visited.B1 = { date: date || dateDuJour(), urlEntree: urlEntree || "" };
+  return copie;
+}
+function fusionnerTermine(brut, date){
+  var copie = JSON.parse(JSON.stringify(brut || {}));
+  if (!copie.termine || typeof copie.termine !== "object") copie.termine = {};
+  copie.termine.B1 = { date: date || dateDuJour() };
+  return copie;
+}
+function fusionnerProgres(brut, etat, tempsMs){
+  var copie = JSON.parse(JSON.stringify(brut || {}));
+  copie.b1 = { trouves: etat.trouves.slice(), places: Object.keys(etat.places),
+    tempsMs: tempsMs || 0 };
+  if (etat.record) copie.b1.record = etat.record;
+  return copie;
+}
+
+/* Export pour les tests Node (sans effet dans le navigateur). */
+var B1 = {
+  OBJETS: OBJETS, CLE_SAUVEGARDE: CLE_SAUVEGARDE, URL_PORTAIL: URL_PORTAIL, LIGNE_FIN: LIGNE_FIN,
+  objetParId: objetParId, objetParZone: objetParZone, creerEtat: creerEtat,
+  nombreTrouves: nombreTrouves, lanterneTrouvee: lanterneTrouvee,
+  revelerZone: revelerZone, selectionnerObjet: selectionnerObjet,
+  placerSurEtagere: placerSurEtagere, etagereComplete: etagereComplete,
+  peutTerminer: peutTerminer, terminer: terminer,
+  souvenirsTrouves: souvenirsTrouves, feuilleterSouvenir: feuilleterSouvenir,
+  chargerEtatBrut: chargerEtatBrut, ecrireEtatBrut: ecrireEtatBrut,
+  fusionnerVisite: fusionnerVisite, fusionnerTermine: fusionnerTermine, fusionnerProgres: fusionnerProgres,
+  POINTS_TROUVE: POINTS_TROUVE, POINTS_PLACE: POINTS_PLACE, SCORE_MAX: SCORE_MAX,
+  calculerScore: calculerScore, formaterTemps: formaterTemps, tempsEcoule: tempsEcoule,
+  mettreEnPause: mettreEnPause, reprendre: reprendre, nouveauRecord: nouveauRecord
+};
+if (typeof globalThis !== "undefined") globalThis.B1 = B1;
+if (typeof module !== "undefined" && module.exports) module.exports = B1;
+
+/* ---------- Interface navigateur seulement ---------- */
+if (typeof document !== "undefined" && typeof window !== "undefined") {
+  var etat = creerEtat();
+  var mouvementReduit = false;
+  try { mouvementReduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+  if (mouvementReduit) document.body.classList.add("mouvement-reduit");
+
+  var parole = document.getElementById("parole-gepeto");
+  var souvenirAffiche = document.getElementById("souvenir-affiche");
+  var progres = document.getElementById("progres");
+  var grenier = document.getElementById("grenier");
+  var etincelle = document.getElementById("etincelle");
+  var pixel = document.getElementById("pixel");
+  var boite = document.getElementById("contenu-boite");
+  var emplacements = document.getElementById("emplacements");
+  var poche = document.getElementById("poche-lanterne");
+  var scoreEl = document.getElementById("score");
+  var pauseEl = document.getElementById("pause");
+  var feuille = document.getElementById("souvenir-feuille");
+
+  function direGepeto(texte){
+    parole.innerHTML = '<span class="nom">Gepeto :</span> ' + texte;
+  }
+  function afficherSouvenir(texte){
+    souvenirAffiche.textContent = texte ? "Souvenir : « " + texte + " »" : "";
+  }
+  function majProgres(){
+    progres.textContent = nombreTrouves(etat) + " / 10 souvenirs trouvés";
+    scoreEl.textContent = "Score : " + calculerScore(etat) + " · Record : " +
+      (etat.record ? etat.record.score + " en " + formaterTemps(etat.record.tempsMs) : "—");
+  }
+
+  /* ----- Sons WebAudio originaux, créés au premier geste ----- */
+  var ctxAudio = null;
+  function audio(){
+    if (!ctxAudio) {
+      try { ctxAudio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; }
+    }
+    if (ctxAudio && ctxAudio.state === "suspended") ctxAudio.resume();
+    return ctxAudio;
+  }
+  function note(freq, debut, duree, type, gain){
+    var c = audio(); if (!c) return;
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = type || "sine"; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, c.currentTime + debut);
+    g.gain.exponentialRampToValueAtTime(gain || 0.15, c.currentTime + debut + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + debut + duree);
+    o.connect(g); g.connect(c.destination);
+    o.start(c.currentTime + debut); o.stop(c.currentTime + debut + duree + 0.05);
+  }
+  function sonPling(){ note(880, 0, 0.25); note(1318, 0.09, 0.35); }
+  function sonHuitBits(){ [523,659,784,1046].forEach(function(f,i){ note(f, i*0.09, 0.12, "square", 0.08); }); }
+  function sonRadio(){
+    var c = audio(); if (!c) return;
+    var duree = 0.9, tampon = c.createBuffer(1, c.sampleRate * duree, c.sampleRate);
+    var donnees = tampon.getChannelData(0);
+    for (var i=0;i<donnees.length;i++) donnees[i] = (Math.random()*2-1) * (1 - i/donnees.length);
+    var source = c.createBufferSource(); source.buffer = tampon;
+    var filtre = c.createBiquadFilter(); filtre.type = "bandpass"; filtre.frequency.value = 1200;
+    var g = c.createGain(); g.gain.value = 0.12;
+    source.connect(filtre); filtre.connect(g); g.connect(c.destination); source.start();
+    note(330, 0.5, 0.3, "sine", 0.06);
+  }
+  function jouerSon(nom){
+    if (nom === "radio") sonRadio();
+    else if (nom === "huit-bits") sonHuitBits();
+    else sonPling();
+  }
+  document.addEventListener("pointerdown", function(){ audio(); }, { once:true });
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden) {
+      if (ctxAudio && ctxAudio.state === "running") ctxAudio.suspend();
+      if (typeof pauser === "function") pauser(true);
+    } else if (!document.hidden && ctxAudio && ctxAudio.state === "suspended" && !etat.enPause) {
+      ctxAudio.resume();
+    }
+  });
+
+  /* ----- Sauvegarde à l'ouverture : fusion de la visite ----- */
+  var stockage = null;
+  try { stockage = window.localStorage; } catch (e) { stockage = null; }
+  if (stockage) {
+    var brut = chargerEtatBrut(stockage);
+    var urlEntree = "";
+    try { urlEntree = window.location.href; } catch (e) {}
+    ecrireEtatBrut(stockage, fusionnerVisite(brut, dateDuJour(), urlEntree));
+    if (brut.b1 && Array.isArray(brut.b1.trouves)) {
+      brut.b1.trouves.forEach(function(id){ var o = objetParId(id); if (o) etat.trouves.push(id); });
+      (brut.b1.places || []).forEach(function(id){ etat.places[id] = true; });
+    }
+    if (brut.termine && brut.termine.B1) { etat.dateFin = brut.termine.B1.date || null; etat.termine = etagereComplete(etat); }
+    etat.tempsBase = (brut.b1 && brut.b1.tempsMs) || 0;
+    etat.record = (brut.b1 && brut.b1.record) || null;
+  }
+  etat.debut = Date.now();
+
+  /* ----- Étagère : un emplacement par objet ----- */
+  OBJETS.forEach(function(o){
+    var slot = document.createElement("button");
+    slot.type = "button";
+    slot.className = "emplacement";
+    slot.id = "place-" + o.id;
+    slot.dataset.emplacement = o.id;
+    slot.setAttribute("aria-label", "Place de : " + o.nom);
+    slot.innerHTML = "<span>" + o.nom + "</span>";
+    slot.addEventListener("click", function(){ onEmplacement(o.id, slot); });
+    slot.addEventListener("dragover", function(e){ e.preventDefault(); slot.classList.add("cible"); });
+    slot.addEventListener("dragleave", function(){ slot.classList.remove("cible"); });
+    slot.addEventListener("drop", function(e){
+      e.preventDefault(); slot.classList.remove("cible");
+      var idObjet = "";
+      try { idObjet = e.dataTransfer.getData("text/plain"); } catch (err) {}
+      if (idObjet) placerObjet(idObjet, o.id, slot);
+    });
+    emplacements.appendChild(slot);
+  });
+
+  function onEmplacement(idEmplacement, slot){
+    if (etat.selection) placerObjet(etat.selection, idEmplacement, slot);
+    else direGepeto("Touche d'abord un objet dans ta boîte à souvenirs, puis touche sa place ici.");
+  }
+  function placerObjet(idObjet, idEmplacement, slot){
+    var r = placerSurEtagere(etat, idObjet, idEmplacement);
+    if (!r.ok) {
+      if (r.raison === "mauvaise-place") direGepeto("Ce n'est pas la place de cet objet. Regarde bien le nom sur l'étagère, tu vas trouver.");
+      return;
+    }
+    var o = objetParId(idObjet);
+    slot.classList.add("rempli");
+    slot.innerHTML = o.svg + "<span>" + o.nom + "</span>";
+    sonPling();
+    majProgres();
+    majInventaire();
+    direGepeto("Bravo ! « " + o.nom + " » est bien à sa place sur l'étagère.");
+    sauvegarderProgres();
+    if (etagereComplete(etat)) finirTableau();
+  }
+  function sauvegarderProgres(){
+    if (!stockage) return;
+    var brut = chargerEtatBrut(stockage);
+    ecrireEtatBrut(stockage, fusionnerProgres(brut, etat, tempsEcoule(etat)));
+  }
+
+  /* ----- Inventaire : boîte à souvenirs ----- */
+  function majInventaire(){
+    var vide = document.getElementById("boite-vide");
+    if (vide) vide.remove();
+    boite.querySelectorAll(".objet-inventaire").forEach(function(el){ el.remove(); });
+    etat.trouves.forEach(function(id){
+      var o = objetParId(id);
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "objet-inventaire" + (etat.places[id] ? " deja-place" : "");
+      b.draggable = true;
+      b.setAttribute("aria-pressed", etat.selection === id ? "true" : "false");
+      b.setAttribute("aria-label", o.nom + (etat.places[id] ? " — déjà sur l'étagère" : " — touche pour le placer"));
+      b.innerHTML = o.svg + "<span>" + o.nom + "</span>";
+      b.addEventListener("click", function(){
+        if (etat.places[id]) { direGepeto("Cet objet est déjà bien rangé sur l'étagère."); return; }
+        selectionnerObjet(etat, id);
+        majInventaire();
+        direGepeto("Tu tiens « " + o.nom + " ». Touche maintenant sa place sur l'étagère des souvenirs.");
+      });
+      b.addEventListener("dragstart", function(e){
+        try { e.dataTransfer.setData("text/plain", id); } catch (err) {}
+      });
+      boite.appendChild(b);
+    });
+    if (!etat.trouves.length) {
+      var p = document.createElement("p");
+      p.id = "boite-vide";
+      p.textContent = "Ta boîte est encore vide. Touche un coin sombre du grenier pour y trouver un premier souvenir.";
+      boite.appendChild(p);
+    }
+  }
+
+  /* ----- Zones sombres : l'étincelle éclaire ----- */
+  function deplacerEtincelle(zoneEl){
+    var rect = grenier.getBoundingClientRect();
+    var z = zoneEl.getBoundingClientRect();
+    var x = ((z.left - rect.left) + z.width/2) / rect.width * 100;
+    var y = ((z.top - rect.top) + z.height/2) / rect.height * 100;
+    etincelle.style.left = "calc(" + x + "% - 32px)";
+    etincelle.style.top = "calc(" + y + "% - 32px)";
+    if (!mouvementReduit) {
+      etincelle.classList.remove("saute");
+      void etincelle.offsetWidth;
+      etincelle.classList.add("saute");
+    }
+  }
+  document.querySelectorAll(".zone").forEach(function(zoneEl){
+    zoneEl.addEventListener("click", function(){
+      audio();
+      deplacerEtincelle(zoneEl);
+      var r = revelerZone(etat, zoneEl.dataset.zone);
+      if (!r.ok && r.raison === "lanterne-derniere") {
+        direGepeto("Pas encore ! Il te reste " + r.restants + " souvenir" + (r.restants > 1 ? "s" : "") + " à trouver avant la Poche-Lanterne. Elle t'attend, c'est la dernière.");
+        return;
+      }
+      if (!r.ok) return;
+      var o = r.objet;
+      zoneEl.classList.add("eclairee");
+      zoneEl.querySelector(".objet").innerHTML = o.svg + '<span class="etiquette">' + o.nom + "</span>";
+      zoneEl.setAttribute("aria-label", o.nom + " — trouvé !");
+      jouerSon(o.son);
+      afficherSouvenir(o.souvenir);
+      direGepeto("Tu as trouvé : « " + o.nom + " ». " + o.souvenir);
+      majProgres();
+      majInventaire();
+      sauvegarderProgres();
+      if (o.id === "coffre" && !etat.pixelPartie) {
+        pixel.classList.add("visible");
+        pixel.setAttribute("aria-hidden", "false");
+      }
+      if (o.id === "poche-lanterne") activerPocheLanterne();
+    });
+  });
+
+  /* ----- Pixel : une apparition, un bond, jamais un blocage ----- */
+  pixel.addEventListener("click", function(){
+    if (etat.pixelPartie) return;
+    etat.pixelPartie = true;
+    pixel.classList.add("partie");
+    direGepeto("C'est Pixel ! Elle s'éloigne d'un bond, mais elle te regarde chercher. Elle ne te gêne pas.");
+    setTimeout(function(){ pixel.style.display = "none"; }, mouvementReduit ? 0 : 280);
+  });
+
+  /* ----- Poche-Lanterne : feuilleter les souvenirs, tenir la lumière ----- */
+  var posLumiere = { x: 50, y: 44 };
+  function activerPocheLanterne(){
+    poche.classList.add("visible");
+    etat.indexSouvenir = etat.trouves.length - 1;
+    feuille.textContent = "Souvenir : « " + souvenirsTrouves(etat)[etat.indexSouvenir] + " »";
+    direGepeto("La Poche-Lanterne est à toi ! L'étincelle brille dans sa vitre ronde. Maintenant, c'est toi qui tiens la lumière : déplace-la avec les flèches du clavier, ou touche les coins sombres.");
+  }
+  document.getElementById("btn-souvenir-prec").addEventListener("click", function(){
+    feuille.textContent = "Souvenir : « " + feuilleterSouvenir(etat, -1) + " »";
+  });
+  document.getElementById("btn-souvenir-suiv").addEventListener("click", function(){
+    feuille.textContent = "Souvenir : « " + feuilleterSouvenir(etat, 1) + " »";
+  });
+  document.addEventListener("keydown", function(e){
+    if (!lanterneTrouvee(etat)) return;
+    var pas = 6, bouge = false;
+    if (e.key === "ArrowLeft") { posLumiere.x = Math.max(4, posLumiere.x - pas); bouge = true; }
+    else if (e.key === "ArrowRight") { posLumiere.x = Math.min(96, posLumiere.x + pas); bouge = true; }
+    else if (e.key === "ArrowUp") { posLumiere.y = Math.max(6, posLumiere.y - pas); bouge = true; }
+    else if (e.key === "ArrowDown") { posLumiere.y = Math.min(94, posLumiere.y + pas); bouge = true; }
+    if (bouge) {
+      e.preventDefault();
+      etincelle.style.left = "calc(" + posLumiere.x + "% - 32px)";
+      etincelle.style.top = "calc(" + posLumiere.y + "% - 32px)";
+    }
+  });
+
+  /* ----- Inventaire repliable (360 px) ----- */
+  var btnInventaire = document.getElementById("btn-inventaire");
+  btnInventaire.addEventListener("click", function(){
+    var repliee = boite.classList.toggle("repliee");
+    btnInventaire.setAttribute("aria-expanded", repliee ? "false" : "true");
+    btnInventaire.textContent = repliee ? "Ouvrir la boîte" : "Replier la boîte";
+  });
+  try {
+    if (window.innerWidth <= 480) { boite.classList.add("repliee"); btnInventaire.setAttribute("aria-expanded", "false"); btnInventaire.textContent = "Ouvrir la boîte"; }
+  } catch (e) {}
+
+  /* ----- Retour au portail : direct vers ../portail/index.html, en 1 tap ----- */
+  function retourPortail(){
+    window.location.href = URL_PORTAIL;
+  }
+  document.getElementById("btn-retour").addEventListener("click", retourPortail);
+  document.getElementById("btn-retour-fin").addEventListener("click", retourPortail);
+  document.getElementById("btn-b2").addEventListener("click", function(){
+    direGepeto("L'étincelle s'envole vers B2, la distillerie !");
+    setTimeout(function(){ window.location.href = "../b2-evaporation/b2-evaporation.html"; }, mouvementReduit ? 0 : 1200);
+  });
+  document.getElementById("btn-partager").addEventListener("click", function(){
+    var texte = "Bats mon score au Vieux Grenier ! J'ai trouvé les 10 souvenirs et rangé l'étagère : " + calculerScore(etat) + " / " + SCORE_MAX + " en " + formaterTemps(tempsEcoule(etat)) + ". Tu crois faire mieux ?";
+    var etatPartage = document.getElementById("partage-etat");
+    window.__textePartageB1 = texte;
+    function copieRepli(){
+      function repliManuel(){
+        var zone = document.createElement("textarea");
+        zone.value = texte; zone.style.position = "fixed"; zone.style.opacity = "0";
+        document.body.appendChild(zone); zone.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(zone);
+        etatPartage.textContent = ok ? "Copié ! Colle-le où tu veux pour défier tes amis." : "Copie ce texte : " + texte;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texte).then(function(){
+          etatPartage.textContent = "Copié ! Colle-le où tu veux pour défier tes amis.";
+        }).catch(repliManuel);
+      } else repliManuel();
+    }
+    if (navigator.share) {
+      navigator.share({ title: "B1 — Le vieux grenier", text: texte }).then(function(){
+        etatPartage.textContent = "Partagé ! À ton ami de faire mieux.";
+      }).catch(copieRepli);
+    } else copieRepli();
+  });
+  document.getElementById("btn-rejouer").addEventListener("click", function(){
+    if (stockage) {
+      var brut = chargerEtatBrut(stockage);
+      var copie = JSON.parse(JSON.stringify(brut || {}));
+      copie.b1 = { trouves: [], places: [], tempsMs: 0 };
+      if (etat.record) copie.b1.record = etat.record;
+      ecrireEtatBrut(stockage, copie);
+    }
+    window.location.reload();
+  });
+
+  /* ----- Pause réelle : bouton + pause auto quand l'onglet est caché ----- */
+  function pauser(auto){
+    if (!mettreEnPause(etat, Date.now())) return;
+    pauseEl.hidden = false;
+    document.getElementById("btn-reprendre").focus();
+    if (ctxAudio && ctxAudio.state === "running") ctxAudio.suspend();
+  }
+  function reprendreJeu(){
+    if (!reprendre(etat, Date.now())) return;
+    pauseEl.hidden = true;
+    document.getElementById("btn-pause").focus();
+  }
+  document.getElementById("btn-pause").addEventListener("click", function(){ pauser(false); });
+  document.getElementById("btn-reprendre").addEventListener("click", reprendreJeu);
+  document.getElementById("btn-retour-pause").addEventListener("click", retourPortail);
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") { if (etat.enPause) reprendreJeu(); else pauser(false); }
+  });
+
+  /* ----- Fin du tableau ----- */
+  function finirTableau(){
+    if (!terminer(etat)) return;
+    var scoreFinal = calculerScore(etat);
+    var tempsFinal = tempsEcoule(etat);
+    var rec = nouveauRecord(etat.record, scoreFinal, tempsFinal, etat.dateFin);
+    var estRecord = !!rec;
+    if (rec) etat.record = rec;
+    document.getElementById("bilan").textContent = "Ton bilan : 10 souvenirs trouvés, 10 placés sur l'étagère, score " + scoreFinal + " / " + SCORE_MAX + ", en " + formaterTemps(tempsFinal) + ".";
+    document.getElementById("record-fin").textContent = estRecord
+      ? "Nouveau record ! Bravo, tu as battu ton meilleur score."
+      : ("Record à battre : " + etat.record.score + " en " + formaterTemps(etat.record.tempsMs) + ".");
+    grenier.classList.add("illumine");
+    direGepeto("« " + LIGNE_FIN + " »");
+    document.getElementById("fin").classList.add("visible");
+    document.getElementById("fin").scrollIntoView({ behavior: mouvementReduit ? "auto" : "smooth", block: "nearest" });
+    sonPling(); sonHuitBits();
+    if (stockage) {
+      var brut = chargerEtatBrut(stockage);
+      ecrireEtatBrut(stockage, fusionnerTermine(fusionnerProgres(brut, etat), etat.dateFin));
+    }
+    if (!mouvementReduit) {
+      etincelle.style.transition = "left 1.2s ease-out, top 1.2s ease-out";
+      etincelle.style.left = "calc(50% - 32px)";
+      etincelle.style.top = "-80px";
+    }
+  }
+
+  /* Restauration visuelle d'une partie reprise */
+  etat.trouves.forEach(function(id){
+    var o = objetParId(id);
+    var zoneEl = document.getElementById(o.zone);
+    if (zoneEl) {
+      zoneEl.classList.add("eclairee");
+      zoneEl.querySelector(".objet").innerHTML = o.svg + '<span class="etiquette">' + o.nom + "</span>";
+      zoneEl.setAttribute("aria-label", o.nom + " — trouvé !");
+    }
+    if (etat.places[id]) {
+      var slot = document.getElementById("place-" + id);
+      if (slot) { slot.classList.add("rempli"); slot.innerHTML = o.svg + "<span>" + o.nom + "</span>"; }
+    }
+    if (id === "poche-lanterne") activerPocheLanterne();
+  });
+  majProgres();
+  majInventaire();
+  if (etat.termine && etagereComplete(etat)) { grenier.classList.add("illumine"); document.getElementById("fin").classList.add("visible"); }
+}
+</script>
+</body>
+</html>

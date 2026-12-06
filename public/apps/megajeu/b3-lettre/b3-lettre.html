@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF3E4">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E3A5F">
+<meta name="description" content="B3 — Lettre vintage : allume la chandelle, prends le crayon fusain et écris une lettre qui part vraiment. Un tableau de L'Étincelle, par HP Outils.">
+<meta property="og:title" content="B3 — Lettre vintage — L'Étincelle">
+<meta property="og:description" content="Allume la chandelle, prends le crayon fusain et écris une lettre qui part vraiment.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="B3 — Lettre vintage — L'Étincelle">
+<meta name="twitter:description" content="Allume la chandelle, prends le crayon fusain et écris une lettre qui part vraiment.">
+<title>B3 — Lettre vintage — L'Étincelle</title>
+<style>
+  :root{
+    /* Palette fermée HP : #D9A860 #8A5A2B #C9973F #FAF3E4 #1E3A5F #C0392B.
+       Exception actée par HP (Q66, 13 nov. 2026) : l'étincelle reste dorée
+       #ffd66b, silhouette officielle + ruban rouge — jamais redessinée. */
+    --or:#D9A860; --or-fonce:#C9973F; --brun:#8A5A2B; --creme:#FAF3E4;
+    --bleu:#1E3A5F; --rouge:#C0392B;
+    --or-etincelle:#ffd66b; /* Q66 HP 13 nov. 2026 : étincelle officielle */
+    --encre:#1E3A5F; --papier:#FAF3E4;
+    --ease-out:cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out:cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+  body{margin:0;min-height:100dvh;background:var(--bleu);color:var(--creme);
+    font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.5}
+  header{position:sticky;top:0;z-index:10;padding:10px 16px calc(10px + env(safe-area-inset-top, 0px));background:var(--bleu);border-bottom:2px solid var(--brun)}
+  h1{font-size:26px;margin:8px 0 4px}
+  h2{font-size:22px;margin:0 0 8px}
+  h3{font-size:19px;margin:14px 0 6px}
+  p{margin:8px 0}
+  button{min-height:48px;min-width:48px;padding:12px 18px;font-size:18px;
+    font-family:inherit;cursor:pointer;border-radius:12px;border:2px solid var(--or);
+    background:var(--brun);color:var(--creme);touch-action:manipulation;
+    user-select:none;-webkit-user-select:none;
+    transition:transform 120ms var(--ease-out),background-color 160ms ease}
+  button:active{transform:scale(0.97)}
+  @media (hover: hover) and (pointer: fine){
+    button:hover{background:var(--or-fonce);color:var(--bleu)}
+  }
+  button:focus-visible{outline:4px solid var(--or);outline-offset:3px}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  button.choix{display:block;width:100%;text-align:left;margin:6px 0}
+  .retour{background:var(--brun)}
+  .barre-haute{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  #score-ligne{font-size:16px;margin:6px 0 0;color:var(--or)}
+  #score-ligne b{color:var(--creme)}
+  main{max-width:1100px;margin:0 auto;padding:12px 16px 40px}
+  .parole-gepeto{display:flex;gap:14px;align-items:flex-start;background:var(--creme);
+    color:var(--bleu);border:2px solid var(--or);border-radius:14px;
+    padding:12px 16px;margin:12px 0}
+  .parole-gepeto img{flex:0 0 auto;width:84px;height:auto;border-radius:10px}
+  .parole-gepeto b{color:var(--brun)}
+  .etiquette{display:inline-block;background:var(--rouge);color:var(--creme);border-radius:8px;
+    padding:2px 10px;font-size:15px;margin-right:6px}
+  .etiquette.janvier{background:var(--brun)}
+  /* --- Scène : bureau --- */
+  #bureau{position:relative;min-height:340px;background:linear-gradient(180deg,var(--bleu),var(--brun));
+    border:3px solid var(--or);border-radius:16px;overflow:hidden;margin:12px 0}
+  .coin{position:absolute;width:110px;height:110px;border-radius:50%;
+    background:radial-gradient(circle,var(--bleu) 0%,var(--bleu) 55%,transparent 75%);
+    border:2px dashed var(--or);color:var(--or);font-size:13px;line-height:1.25}
+  .coin.eclaire{background:radial-gradient(circle,rgba(217,168,96,.55) 0%,rgba(217,168,96,.12) 60%,transparent 75%);
+    border-color:var(--or)}
+  #coin-1{left:2%;top:8%}
+  #coin-2{right:2%;top:8%}
+  #chapeau-papier{position:absolute;left:38%;top:34%;width:110px;height:110px;
+    display:flex;align-items:flex-end;justify-content:center;font-size:13px;line-height:1.25;
+    color:var(--or);background:transparent;border:2px dashed var(--or);border-radius:50%}
+  #chandelle{position:absolute;left:42%;top:30%;width:120px;text-align:center;display:none}
+  #chandelle.visible{display:block}
+  #chandelle .flamme{font-size:44px;line-height:1;display:none}
+  #chandelle.allumee .flamme{display:block;animation:flamboie 1.2s ease-in-out infinite alternate}
+  @keyframes flamboie{from{transform:scale(1)}to{transform:scale(1.15) translateY(-2px)}}
+  #chandelle.allumee{filter:drop-shadow(0 0 18px rgba(217,168,96,.9))}
+  #tiroir{position:absolute;left:4%;bottom:6%;width:200px;min-height:48px}
+  #tiroir .contenu{display:none;margin-top:8px;background:var(--papier);color:var(--encre);
+    border-radius:10px;padding:10px;font-size:16px}
+  #tiroir.ouvert .contenu{display:block}
+  #fenetre{position:absolute;right:3%;bottom:5%;width:150px;text-align:center;
+    background:var(--bleu);border:2px solid var(--or);border-radius:12px;padding:8px}
+  #pixel{font-size:15px}
+  #pixel .reveille{display:none}
+  #pixel.eveillee .reveille{display:inline}
+  #pixel.eveillee .dort{display:none}
+  /* --- Étincelle --- */
+  #etincelle{position:absolute;width:72px;height:72px;left:46%;top:6%;
+    transition:left 800ms var(--ease-in-out),top 800ms var(--ease-in-out);pointer-events:none;z-index:5}
+  #etincelle .halo{position:absolute;inset:0;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,214,107,.85) 0%,rgba(255,214,107,0) 70%)}
+  #etincelle .coeur{position:absolute;left:22px;top:22px;width:28px;height:28px;
+    background:var(--or-etincelle);border-radius:50% 50% 50% 4px;transform:rotate(-45deg)}
+  #etincelle .ruban{position:absolute;left:40px;top:44px;width:26px;height:10px;
+    background:var(--rouge);border-radius:4px;transform:rotate(18deg)}
+  /* --- Papier / lettre --- */
+  #papier{background:var(--papier);color:var(--encre);border-radius:14px;
+    padding:16px;margin:12px 0;border:3px solid var(--or-fonce)}
+  #papier h2{color:var(--brun)}
+  #lettre{font-size:20px;line-height:1.7;min-height:120px;background:var(--creme);
+    border:2px dashed var(--or-fonce);border-radius:10px;padding:14px;margin:10px 0;white-space:pre-wrap}
+  #trace{width:100%;height:180px;background:var(--creme);border:2px solid var(--or-fonce);
+    border-radius:10px;touch-action:none;display:block}
+  .idee{border:2px solid var(--or-fonce);border-radius:12px;padding:10px;margin:8px 0;background:var(--creme)}
+  .idee.choisie{border-color:var(--rouge);box-shadow:0 0 0 3px rgba(192,57,43,.35)}
+  .idee.janvier{opacity:.75;background:rgba(217,168,96,.25)}
+  .idee button{background:var(--brun)}
+  #plis-progres{font-size:18px;margin:8px 0}
+  .etape-cachee{display:none}
+  .grille{display:grid;gap:12px}
+  .fin{border:3px solid var(--or);border-radius:14px;padding:16px;background:var(--bleu);margin:12px 0}
+  .note{font-size:16px;color:var(--or)}
+  #papier .note{color:var(--brun)}
+  .statut{font-size:16px}
+  /* Pause : voile plein écran, reprise en un tap. */
+  #voile-pause{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;
+    background:rgba(30,58,95,.88);padding:16px}
+  #voile-pause.visible{display:flex}
+  #voile-pause .carte{background:var(--creme);color:var(--bleu);border:3px solid var(--or);
+    border-radius:16px;padding:20px;max-width:420px;text-align:center}
+  #voile-pause h2{margin-top:0}
+  body.en-pause main{pointer-events:none}
+  body.en-pause #chandelle.allumee .flamme{animation-play-state:paused}
+  /* 360 px : le tiroir (200 px) et la fenêtre (150 px) se chevauchaient
+     dans un bureau de ~322 px — on réduit les deux, et les coins. */
+  @media (max-width:479px){
+    #bureau{min-height:400px}
+    .coin{width:84px;height:84px}
+    #chapeau-papier{width:84px;height:84px}
+    #chandelle{width:100px;left:40%}
+    #tiroir{width:150px}
+    #fenetre{width:118px}
+    .parole-gepeto img{width:64px}
+    h1{font-size:23px}
+  }
+  @media (min-width:768px){
+    .grille{grid-template-columns:1fr 1fr}
+    #bureau{min-height:420px}
+  }
+  @media (min-width:1200px){
+    body{font-size:19px}
+    #bureau{min-height:480px}
+    .grille{grid-template-columns:1.2fr 1fr}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important}
+    #etincelle{transition:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="barre-haute">
+    <button class="retour" id="btn-retour" type="button">← Retour au portail</button>
+    <button id="btn-pause" type="button" aria-pressed="false">⏸ Pause</button>
+  </div>
+  <h1>B3 — Lettre vintage</h1>
+  <p>Un bureau sombre, une chandelle, un crayon fusain — et une lettre à envoyer.
+  <span class="etiquette">TU</span> Tu joues, tu choisis, tu écris doucement.</p>
+  <p id="score-ligne">✉️ Lettres envoyées : <b id="score-lettres">0</b> · Record : <b id="record-lettres">0</b></p>
+</header>
+
+<main>
+  <div class="parole-gepeto" role="status" aria-live="polite">
+    <!-- Vrai portrait peint de Sir H. Gepeto : figure officielle du portail
+         (assets/gepeto-normal.png, SHA 20e690f5…), réduite à 200 px pour le
+         poids — jamais redessinée. -->
+    <img src="gepeto-portrait.png" alt="Sir H. Gepeto, figure officielle" width="200" height="238">
+    <div><b>Sir H. Gepeto :</b>
+    <span id="parole">Il fait noir ici. Il faut de la lumière pour écrire. Touche les coins sombres : l'étincelle va les éclairer.</span></div>
+  </div>
+
+  <section aria-label="Le bureau">
+    <h2>Le bureau</h2>
+    <div id="bureau">
+      <div id="etincelle" aria-hidden="true"><span class="halo"></span><span class="coeur"></span><span class="ruban"></span></div>
+      <button class="coin" id="coin-1" type="button" data-coin="coin-1" aria-label="Coin sombre — toucher pour éclairer">Coin sombre</button>
+      <button class="coin" id="coin-2" type="button" data-coin="coin-2" aria-label="Coin sombre — toucher pour éclairer">Coin sombre</button>
+      <button id="chapeau-papier" type="button" data-coin="coin-chapeau" aria-label="Chapeau de papier — qu'est-ce qu'il cache ?">🎩 Chapeau de papier</button>
+      <div id="chandelle" aria-label="Chandelle">
+        <span class="flamme" aria-hidden="true">🕯️</span>
+        <div>🕯️ Chandelle</div>
+        <button id="btn-allumer" type="button">Allumer la chandelle</button>
+      </div>
+      <div id="tiroir">
+        <button id="btn-tiroir" type="button" disabled>Ouvrir le tiroir</button>
+        <div class="contenu" id="contenu-tiroir">
+          Dedans : un <b>crayon fusain</b> (du bois brûlé qui laisse une trace noire douce)
+          et du <b>papier jauni</b>.
+          <button id="btn-crayon" type="button">Prendre le crayon fusain</button>
+        </div>
+      </div>
+      <div id="fenetre" aria-label="Fenêtre">
+        <div>🪟 Fenêtre</div>
+        <div id="pixel">🐱 Pixel <span class="dort">dort sur le rebord… 😴</span><span class="reveille">lève la tête et regarde la lettre partir… 👀</span></div>
+      </div>
+    </div>
+    <p class="statut" id="statut-bureau" role="status">Étapes : trouver la chandelle, l'allumer, ouvrir le tiroir, prendre le crayon.</p>
+  </section>
+
+  <div class="grille">
+    <section id="papier" aria-label="Écrire la lettre">
+      <h2>Écrire la lettre</h2>
+      <p>Choisis d'abord l'idée de ta lettre. Ensuite, compose-la mot à mot :
+      pour chaque phrase, choisis un mot parmi les trois proposés.
+      Tu peux aussi tracer des lettres au doigt sur le papier — le trait reste un trait,
+      c'est le geste qui compte, et ce n'est jamais obligatoire.</p>
+
+      <h3>L'idée de la lettre</h3>
+      <div id="idees"></div>
+
+      <div id="zone-ecriture" class="etape-cachee">
+        <h3>Ta lettre, mot à mot</h3>
+        <div id="phrases"></div>
+        <div id="lettre" aria-live="polite"></div>
+        <h3>Tracé libre au doigt (optionnel)</h3>
+        <canvas id="trace" width="600" height="180" aria-label="Papier pour tracer des lettres au doigt"></canvas>
+        <p class="note">Trace ce que tu veux : le trait reste un trait. <span id="compte-traits">0 trait tracé.</span></p>
+        <button id="btn-effacer-trace" type="button">Effacer mes traits</button>
+      </div>
+    </section>
+
+    <section id="assemblage" aria-label="Plier, envelopper, timbrer">
+      <h2>Plier, envelopper, timbrer</h2>
+      <p id="plis-progres">Plis : 0 sur 3.</p>
+      <button id="btn-plier" type="button" disabled>Plier la lettre (1 pli)</button>
+      <button id="btn-enveloppe" type="button" disabled>Glisser la lettre dans l'enveloppe ✉️</button>
+      <p class="note">Gepeto tient l'enveloppe pendant que tu plies. Glisser ou toucher, ça marche pareil.</p>
+      <button id="btn-timbre" type="button" disabled>Coller le timbre dessiné ✨</button>
+      <p class="note">Timbre original : une étincelle dorée, jamais un vrai timbre.</p>
+      <div id="enveloppe-vue" aria-live="polite"></div>
+
+      <h3>Transmettre la lettre</h3>
+      <p>Choisis : tu donnes la lettre à Gepeto, le facteur du tableau,
+      ou tu la poses dans la boîte aux lettres du bureau.</p>
+      <button id="btn-gepeto" type="button" disabled>Donner la lettre à Gepeto 📮</button>
+      <button id="btn-boite" type="button" disabled>Poser la lettre dans la boîte aux lettres 📬</button>
+      <p class="note">La lettre part sans destinataire nommé : c'est HP qui tranchera plus tard
+      si elle arrive chez le Facteur doux.</p>
+    </section>
+  </div>
+
+  <section id="fin" class="fin etape-cachee" aria-label="Fin du tableau">
+    <h2>Elle est partie !</h2>
+    <p><b>Sir H. Gepeto :</b> « Elle est en route. Quelqu'un va sourire. »</p>
+    <p>L'étincelle a suivi ta lettre en volant jusqu'à la fenêtre, puis elle s'est envolée vers B4 — Histoire d'I.A.</p>
+    <p id="bilan" aria-live="polite"></p>
+    <p class="note">Tableau B3 terminé — ta progression est gardée sur cet appareil (clé hp-pont).</p>
+    <button id="btn-partager" type="button">Partager : bats mon score !</button>
+    <p class="note" id="statut-partage" aria-live="polite"></p>
+    <button id="btn-b4" type="button">S'envoler vers B4</button>
+    <button id="btn-rejouer" type="button">Écrire une autre lettre</button>
+    <button class="retour" id="btn-retour-fin" type="button">← Retour au portail</button>
+  </section>
+
+  <p class="note">Sauvegarde : clé unique <code>hp-pont</code>, sur cet appareil seulement.
+  Rien ne part ailleurs. Ton record (lettres envoyées) est gardé ici aussi, clé <code>hp-b3-lettres</code>.
+  Les 2 meilleures idées de janvier ne sont pas encore là :
+  elles sont affichées « À venir en janvier » et attendent.</p>
+</main>
+
+  <div id="voile-pause" role="dialog" aria-modal="true" aria-label="Pause">
+    <div class="carte">
+      <h2>En pause</h2>
+      <p>Ta lettre t'attend — rien ne bouge pendant la pause.</p>
+      <button id="btn-reprendre" type="button">Reprendre</button>
+    </div>
+  </div>
+
+<script>
+"use strict";
+/* B3 — Lettre vintage. Logique pure en haut (testable en Node),
+   branchement navigateur en bas (gardé par typeof document). */
+
+/* --- Données --- */
+var IDEES_PROPOSEES = [
+  { id: "merci-hiver", titre: "Merci pour l'hiver",
+    phrases: [
+      { amorce: "Merci pour ", choix: ["la neige", "les soirées", "les rires"] },
+      { amorce: "l'hiver, ", choix: ["on a bien joué", "on s'est bien amusés", "on a fait des bonshommes"] },
+      { amorce: "et ", choix: ["à l'hiver prochain !", "on recommence demain.", "merci encore."] }
+    ] },
+  { id: "invitation-patiner", titre: "Je t'invite à patiner",
+    phrases: [
+      { amorce: "Viens patiner ", choix: ["demain matin", "samedi après-midi", "quand tu veux"] },
+      { amorce: "sur le lac, ", choix: ["on glissera doucement", "on tournera en rond", "on rira bien"] },
+      { amorce: "et après, ", choix: ["un chocolat chaud.", "on se réchauffera.", "on racontera ça."] }
+    ] },
+  { id: "histoire-feu", titre: "Une histoire à raconter au coin du feu",
+    phrases: [
+      { amorce: "Au coin du feu, ", choix: ["je te raconte", "écoute bien", "il était une fois"] },
+      { amorce: "une histoire ", choix: ["de neige et de lumière", "qui fait rire", "qu'on n'oublie pas"] },
+      { amorce: "et à la fin, ", choix: ["tout le monde sourit.", "on en veut une autre.", "le feu crépite encore."] }
+    ] }
+];
+/* Défaut appliqué (point ouvert n° 1) : mécanisme des 2 meilleures idées de
+   janvier NON construit. Les 2 emplacements sont vides, étiquetés honnêtement.
+   Aucune idée de janvier inventée, aucun auteur inventé. */
+var EMPLACEMENTS_JANVIER = [
+  { id: "janvier-1", titre: "À venir en janvier", idee: null, auteur: null },
+  { id: "janvier-2", titre: "À venir en janvier", idee: null, auteur: null }
+];
+var ETAPES = ["chercher", "allumer", "tiroir", "crayon", "ecrire", "plier", "enveloppe", "timbre", "transmettre", "fini"];
+
+function creerPartie() {
+  return {
+    etape: "chercher", coinsEclaires: [], chandelleTrouvee: false,
+    chandelleAllumee: false, tiroirOuvert: false, crayonPris: false,
+    idee: null, motsChoisis: [null, null, null], lettreComplete: false,
+    traitsLibres: 0, plis: 0, enveloppe: false, timbre: false,
+    transmission: null, transmise: false, termine: false
+  };
+}
+function texteLettre(partie) {
+  if (!partie.idee) return "";
+  var idee = null;
+  for (var i = 0; i < IDEES_PROPOSEES.length; i++) {
+    if (IDEES_PROPOSEES[i].id === partie.idee) idee = IDEES_PROPOSEES[i];
+  }
+  if (!idee) return "";
+  var lignes = [];
+  for (var p = 0; p < 3; p++) {
+    var mot = partie.motsChoisis[p];
+    lignes.push(idee.phrases[p].amorce + (mot === null ? "…" : mot));
+  }
+  return lignes.join("\n");
+}
+function refuser(raison) { return { ok: false, raison: raison }; }
+
+/* --- Actions, dans l'ordre. Chacune refuse si l'étape n'est pas la bonne. --- */
+function toucherCoin(partie, coinId) {
+  if (partie.termine) return refuser("termine");
+  if (partie.etape !== "chercher") return refuser("pas-etape-chercher");
+  if (partie.coinsEclaires.indexOf(coinId) === -1) partie.coinsEclaires.push(coinId);
+  if (coinId === "coin-chapeau") {
+    partie.chandelleTrouvee = true;
+    partie.etape = "allumer";
+    return { ok: true, trouve: "chandelle" };
+  }
+  return { ok: true, trouve: null };
+}
+function allumerChandelle(partie) {
+  if (partie.termine) return refuser("termine");
+  if (!partie.chandelleTrouvee) return refuser("chandelle-non-trouvee");
+  if (partie.etape !== "allumer") return refuser("pas-etape-allumer");
+  partie.chandelleAllumee = true;
+  partie.etape = "tiroir";
+  return { ok: true };
+}
+function ouvrirTiroir(partie) {
+  if (partie.termine) return refuser("termine");
+  if (!partie.chandelleAllumee) return refuser("chandelle-eteinte");
+  if (partie.etape !== "tiroir") return refuser("pas-etape-tiroir");
+  partie.tiroirOuvert = true;
+  partie.etape = "crayon";
+  return { ok: true };
+}
+function prendreCrayon(partie) {
+  if (partie.termine) return refuser("termine");
+  if (!partie.tiroirOuvert) return refuser("tiroir-ferme");
+  if (partie.etape !== "crayon") return refuser("pas-etape-crayon");
+  partie.crayonPris = true;
+  partie.etape = "ecrire";
+  return { ok: true };
+}
+function choisirIdee(partie, ideeId) {
+  if (partie.termine) return refuser("termine");
+  if (partie.etape !== "ecrire") return refuser("pas-etape-ecrire");
+  if (ideeId === "janvier-1" || ideeId === "janvier-2") return refuser("janvier-a-venir");
+  var connue = false;
+  for (var i = 0; i < IDEES_PROPOSEES.length; i++) {
+    if (IDEES_PROPOSEES[i].id === ideeId) connue = true;
+  }
+  if (!connue) return refuser("idee-inconnue");
+  partie.idee = ideeId;
+  partie.motsChoisis = [null, null, null];
+  partie.lettreComplete = false;
+  return { ok: true };
+}
+function choisirMot(partie, indexPhrase, indexChoix) {
+  if (partie.termine) return refuser("termine");
+  if (partie.etape !== "ecrire") return refuser("pas-etape-ecrire");
+  if (!partie.chandelleAllumee) return refuser("chandelle-eteinte");
+  if (!partie.idee) return refuser("idee-non-choisie");
+  if (indexPhrase < 0 || indexPhrase > 2 || indexChoix < 0 || indexChoix > 2) return refuser("choix-invalide");
+  var idee = null;
+  for (var i = 0; i < IDEES_PROPOSEES.length; i++) {
+    if (IDEES_PROPOSEES[i].id === partie.idee) idee = IDEES_PROPOSEES[i];
+  }
+  partie.motsChoisis[indexPhrase] = idee.phrases[indexPhrase].choix[indexChoix];
+  if (partie.motsChoisis[0] && partie.motsChoisis[1] && partie.motsChoisis[2]) {
+    partie.lettreComplete = true;
+    partie.etape = "plier";
+  }
+  return { ok: true };
+}
+/* Tracé libre au doigt : geste optionnel, jamais obligatoire, jamais bloquant. */
+function tracer(partie) {
+  if (partie.termine) return refuser("termine");
+  if (!partie.crayonPris) return refuser("sans-crayon");
+  partie.traitsLibres += 1;
+  return { ok: true, traits: partie.traitsLibres };
+}
+function plier(partie) {
+  if (partie.termine) return refuser("termine");
+  if (!partie.lettreComplete) return refuser("lettre-incomplete");
+  if (partie.etape !== "plier") return refuser("pas-etape-plier");
+  if (partie.plis >= 3) return refuser("deja-pliee");
+  partie.plis += 1;
+  if (partie.plis === 3) partie.etape = "enveloppe";
+  return { ok: true, plis: partie.plis };
+}
+function mettreEnveloppe(partie) {
+  if (partie.termine) return refuser("termine");
+  if (partie.plis < 3) return refuser("pas-pliee");
+  if (partie.etape !== "enveloppe") return refuser("pas-etape-enveloppe");
+  partie.enveloppe = true;
+  partie.etape = "timbre";
+  return { ok: true };
+}
+function collerTimbre(partie) {
+  if (partie.termine) return refuser("termine");
+  if (!partie.enveloppe) return refuser("sans-enveloppe");
+  if (partie.etape !== "timbre") return refuser("pas-etape-timbre");
+  partie.timbre = true;
+  partie.etape = "transmettre";
+  return { ok: true };
+}
+function transmettre(partie, mode) {
+  if (partie.termine) return refuser("termine");
+  if (!partie.timbre) return refuser("sans-timbre");
+  if (partie.etape !== "transmettre") return refuser("pas-etape-transmettre");
+  if (mode !== "gepeto" && mode !== "boite") return refuser("mode-inconnu");
+  partie.transmission = mode;
+  partie.transmise = true;
+  partie.termine = true;
+  partie.etape = "fini";
+  return { ok: true, mode: mode };
+}
+
+function titreIdee(ideeId) {
+  for (var i = 0; i < IDEES_PROPOSEES.length; i++) {
+    if (IDEES_PROPOSEES[i].id === ideeId) return IDEES_PROPOSEES[i].titre;
+  }
+  return "";
+}
+
+/* --- Score : une lettre envoyée = 1 point. Le record, c'est le total
+   de lettres envoyées, gardé sur cet appareil. Zéro bonus mort : le
+   tracé libre ne donne aucun point, c'est un geste, pas un score. --- */
+var CLE_LETTRES = "hp-b3-lettres";
+function lireLettres(stockage) {
+  try {
+    var brut = stockage.getItem(CLE_LETTRES);
+    var n = parseInt(brut, 10);
+    return isNaN(n) || n < 0 ? 0 : n;
+  } catch (e) { return 0; }
+}
+function incrementerLettres(stockage) {
+  var n = lireLettres(stockage) + 1;
+  try { stockage.setItem(CLE_LETTRES, String(n)); } catch (e) { /* jamais bloquant */ }
+  return n;
+}
+function textePartage(nombreLettres) {
+  return "Bats mon score : j'ai envoyé " + nombreLettres +
+    (nombreLettres > 1 ? " lettres vintage" : " lettre vintage") +
+    " avec Sir H. Gepeto ! Et toi, tu en envoies combien ?";
+}
+
+/* --- Sauvegarde : clé unique hp-pont, fusion, jamais d'effacement. --- */
+var CLE_SAUVEGARDE = "hp-pont";
+function horodatage() {
+  try { return new Date().toISOString(); } catch (e) { return "sans-date"; }
+}
+function fusionnerVisite(etat, urlEntree) {
+  var base = (etat && typeof etat === "object") ? etat : {};
+  var visited = {};
+  var k;
+  if (base.visited) { for (k in base.visited) visited[k] = base.visited[k]; }
+  visited.B3 = { date: horodatage(), urlEntree: urlEntree || "" };
+  var sortie = {};
+  for (k in base) sortie[k] = base[k];
+  sortie.visited = visited;
+  return sortie;
+}
+function fusionnerTermine(etat) {
+  var base = (etat && typeof etat === "object") ? etat : {};
+  var termine = {};
+  var k;
+  if (base.termine) { for (k in base.termine) termine[k] = base.termine[k]; }
+  termine.B3 = { date: horodatage() };
+  var sortie = {};
+  for (k in base) sortie[k] = base[k];
+  sortie.termine = termine;
+  return sortie;
+}
+function lireEtatSauvegarde(stockage) {
+  try {
+    var brut = stockage.getItem(CLE_SAUVEGARDE);
+    if (!brut) return {};
+    return JSON.parse(brut) || {};
+  } catch (e) { return {}; }
+}
+function ecrireEtatSauvegarde(stockage, etat) {
+  try { stockage.setItem(CLE_SAUVEGARDE, JSON.stringify(etat)); return true; }
+  catch (e) { return false; }
+}
+
+/* --- Navigateur : branchement DOM, sons WebAudio, mouvements. --- */
+if (typeof document !== "undefined") {
+  document.addEventListener("DOMContentLoaded", function () {
+    var partie = creerPartie();
+    var mouvementReduit = false;
+    try {
+      mouvementReduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    } catch (e) { mouvementReduit = false; }
+
+    /* Sauvegarde d'ouverture : fusion visited.B3, jamais d'effacement. */
+    try {
+      var etat0 = lireEtatSauvegarde(window.localStorage);
+      ecrireEtatSauvegarde(window.localStorage, fusionnerVisite(etat0, window.location.href));
+    } catch (e) { /* sauvegarde jamais bloquante */ }
+
+    /* Score affiché en direct : lettres envoyées + record, gardés ici. */
+    var elScore = document.getElementById("score-lettres");
+    var elRecord = document.getElementById("record-lettres");
+    function afficherScore() {
+      var n = 0;
+      try { n = lireLettres(window.localStorage); } catch (e) { n = 0; }
+      elScore.textContent = String(n);
+      elRecord.textContent = String(n);
+    }
+    afficherScore();
+
+    var elParole = document.getElementById("parole");
+    var elEtincelle = document.getElementById("etincelle");
+    var elChandelle = document.getElementById("chandelle");
+    var elTiroir = document.getElementById("tiroir");
+    var elPixel = document.getElementById("pixel");
+    function dire(texte) { elParole.textContent = texte; }
+    function placerEtincelle(gauche, haut) {
+      if (mouvementReduit) { elEtincelle.style.left = gauche; elEtincelle.style.top = haut; return; }
+      elEtincelle.style.left = gauche; elEtincelle.style.top = haut;
+    }
+
+    /* Pause réelle : bouton + Échap + pause auto quand l'onglet se cache.
+       Le jeu n'a pas de minuteur : la pause fige l'interaction et les sons,
+       et le voile reste jusqu'à « Reprendre ». */
+    var elVoile = document.getElementById("voile-pause");
+    var elBtnPause = document.getElementById("btn-pause");
+    var enPause = false;
+    function mettrePause(actif) {
+      enPause = actif;
+      document.body.classList.toggle("en-pause", actif);
+      elVoile.classList.toggle("visible", actif);
+      elBtnPause.setAttribute("aria-pressed", actif ? "true" : "false");
+      elBtnPause.textContent = actif ? "▶ Reprendre" : "⏸ Pause";
+      try {
+        if (ctxAudio) {
+          if (actif && ctxAudio.state === "running") ctxAudio.suspend();
+          else if (!actif && ctxAudio.state === "suspended") ctxAudio.resume();
+        }
+      } catch (e) { /* jamais bloquant */ }
+      if (actif) document.getElementById("btn-reprendre").focus();
+    }
+    elBtnPause.addEventListener("click", function () { mettrePause(!enPause); });
+    document.getElementById("btn-reprendre").addEventListener("click", function () { mettrePause(false); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") mettrePause(!enPause);
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden && !partie.termine) mettrePause(true);
+    });
+
+    /* Sons WebAudio originaux, créés au premier geste de l'utilisateur. */
+    var ctxAudio = null;
+    function audio() {
+      try {
+        if (!ctxAudio) ctxAudio = new (window.AudioContext || window.webkitAudioContext)();
+        if (ctxAudio.state === "suspended") ctxAudio.resume();
+        return ctxAudio;
+      } catch (e) { return null; }
+    }
+    function bip(frequence, duree, type, volume) {
+      var ac = audio(); if (!ac) return;
+      try {
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.type = type || "sine"; o.frequency.value = frequence;
+        g.gain.setValueAtTime(volume || 0.12, ac.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + duree);
+        o.connect(g); g.connect(ac.destination);
+        o.start(); o.stop(ac.currentTime + duree);
+      } catch (e) { /* son jamais bloquant */ }
+    }
+    function bruit(duree, volume) {
+      var ac = audio(); if (!ac) return;
+      try {
+        var len = Math.floor(ac.sampleRate * duree);
+        var tampon = ac.createBuffer(1, len, ac.sampleRate);
+        var donnees = tampon.getChannelData(0);
+        for (var i = 0; i < len; i++) donnees[i] = (Math.random() * 2 - 1) * (1 - i / len);
+        var source = ac.createBufferSource(); source.buffer = tampon;
+        var g = ac.createGain(); g.gain.value = volume || 0.08;
+        source.connect(g); g.connect(ac.destination); source.start();
+      } catch (e) { /* son jamais bloquant */ }
+    }
+    function jouerSon(nom) {
+      if (nom === "allumette") { bruit(0.25, 0.15); bip(880, 0.15, "sine", 0.08); }
+      else if (nom === "crepitement") { bruit(0.6, 0.05); }
+      else if (nom === "fusain") { bruit(0.12, 0.06); }
+      else if (nom === "pli") { bruit(0.18, 0.12); bip(220, 0.1, "triangle", 0.06); }
+      else if (nom === "pling") { bip(660, 0.3, "sine", 0.12); bip(990, 0.4, "sine", 0.1); }
+    }
+    /* Retour au portail : lien direct, une seule destination. */
+    function allerPortail() { window.location.href = "../portail/index.html"; }
+    document.getElementById("btn-retour").addEventListener("click", allerPortail);
+    document.getElementById("btn-retour-fin").addEventListener("click", allerPortail);
+
+    /* Coins sombres + chapeau de papier. */
+    var boutonsCoins = document.querySelectorAll("[data-coin]");
+    boutonsCoins.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var r = toucherCoin(partie, b.getAttribute("data-coin"));
+        if (!r.ok) return;
+        b.classList.add("eclaire");
+        placerEtincelle("46%", "20%");
+        if (r.trouve === "chandelle") {
+          document.getElementById("chapeau-papier").style.display = "none";
+          elChandelle.classList.add("visible");
+          dire("Sous le chapeau de papier : une chandelle ! Touche-la : l'étincelle va l'allumer.");
+          jouerSon("allumette");
+        } else {
+          dire("L'étincelle éclaire ce coin… rien ici. Continue, la chandelle est quelque part sur le bureau.");
+        }
+      });
+    });
+
+    /* Allumage. */
+    document.getElementById("btn-allumer").addEventListener("click", function () {
+      var r = allumerChandelle(partie);
+      if (!r.ok) return;
+      elChandelle.classList.add("allumee");
+      document.getElementById("btn-tiroir").disabled = false;
+      placerEtincelle("42%", "26%");
+      jouerSon("crepitement");
+      dire("La flamme est dorée, le halo est chaud. Regarde : la lumière révèle le tiroir du bureau. Ouvre-le.");
+      document.getElementById("statut-bureau").textContent = "Chandelle allumée. Ouvre le tiroir, puis prends le crayon.";
+    });
+
+    /* Tiroir + crayon. */
+    document.getElementById("btn-tiroir").addEventListener("click", function () {
+      var r = ouvrirTiroir(partie);
+      if (!r.ok) return;
+      elTiroir.classList.add("ouvert");
+      dire("Dans le tiroir : un crayon fusain et du papier jauni. Prends le crayon, il va dans ta main.");
+    });
+    document.getElementById("btn-crayon").addEventListener("click", function () {
+      var r = prendreCrayon(partie);
+      if (!r.ok) return;
+      document.getElementById("zone-ecriture").classList.remove("etape-cachee");
+      placerEtincelle("50%", "55%");
+      dire("Tu tiens le crayon fusain. Choisis l'idée de ta lettre, puis compose-la mot à mot. Une lettre, ça s'écrit doucement.");
+      document.getElementById("statut-bureau").textContent = "Crayon en main. Choisis une idée, puis écris.";
+    });
+
+    /* Idées : les 3 proposées jouables, les 2 de janvier étiquetées. */
+    var elIdees = document.getElementById("idees");
+    IDEES_PROPOSEES.forEach(function (idee) {
+      var div = document.createElement("div");
+      div.className = "idee"; div.id = "idee-" + idee.id;
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = "Choisir : « " + idee.titre + " »";
+      b.addEventListener("click", function () {
+        var r = choisirIdee(partie, idee.id);
+        if (!r.ok) { dire("D'abord la chandelle, le tiroir et le crayon — ensuite tu choisis ton idée."); return; }
+        document.querySelectorAll(".idee").forEach(function (d) { d.classList.remove("choisie"); });
+        div.classList.add("choisie");
+        afficherPhrases();
+        dire("Bonne idée. Compose ta lettre mot à mot — trois phrases, trois choix chacune.");
+      });
+      var t = document.createElement("p"); t.textContent = idee.titre;
+      div.appendChild(t); div.appendChild(b); elIdees.appendChild(div);
+    });
+    EMPLACEMENTS_JANVIER.forEach(function (empl) {
+      var div = document.createElement("div");
+      div.className = "idee janvier"; div.id = "empl-" + empl.id;
+      var t = document.createElement("p");
+      t.textContent = "Meilleure idée de janvier — À venir en janvier";
+      var note = document.createElement("p");
+      note.className = "note";
+      note.textContent = "Le mécanisme de choix n'est pas encore tranché par HP. Aucune idée, aucun auteur pour l'instant.";
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = "À venir en janvier";
+      b.addEventListener("click", function () {
+        dire("Cette lettre-là attend janvier. Les idées de janvier ne sont pas encore choisies — choisis une des trois idées proposées.");
+      });
+      div.appendChild(t); div.appendChild(note); div.appendChild(b);
+      elIdees.appendChild(div);
+    });
+
+    /* Phrases : 3 choix par phrase, flèches + Entrée au clavier. */
+    var elPhrases = document.getElementById("phrases");
+    var elLettre = document.getElementById("lettre");
+    function afficherPhrases() {
+      elPhrases.innerHTML = "";
+      var idee = null;
+      for (var i = 0; i < IDEES_PROPOSEES.length; i++) {
+        if (IDEES_PROPOSEES[i].id === partie.idee) idee = IDEES_PROPOSEES[i];
+      }
+      if (!idee) return;
+      idee.phrases.forEach(function (phrase, ip) {
+        var groupe = document.createElement("div");
+        groupe.setAttribute("role", "group");
+        groupe.setAttribute("aria-label", "Phrase " + (ip + 1) + " : " + phrase.amorce);
+        var titre = document.createElement("p");
+        titre.textContent = "Phrase " + (ip + 1) + " — " + phrase.amorce + "…";
+        groupe.appendChild(titre);
+        phrase.choix.forEach(function (mot, ic) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "choix";
+          b.textContent = phrase.amorce + mot;
+          b.setAttribute("aria-pressed", partie.motsChoisis[ip] === mot ? "true" : "false");
+          b.addEventListener("click", function () {
+            var r = choisirMot(partie, ip, ic);
+            if (!r.ok) return;
+            jouerSon("fusain");
+            afficherPhrases();
+            afficherLettre();
+            if (partie.lettreComplete) {
+              document.getElementById("btn-plier").disabled = false;
+              dire("Ta lettre est écrite ! Maintenant, plie-la : trois plis, un tap à chaque pli. Gepeto tient l'enveloppe.");
+            } else {
+              dire("Bien choisi. L'étincelle scintille sur le papier.");
+            }
+          });
+          b.addEventListener("keydown", function (e) {
+            var boutons = Array.prototype.slice.call(groupe.querySelectorAll("button.choix"));
+            var idx = boutons.indexOf(b);
+            if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+              e.preventDefault();
+              boutons[(idx + 1) % boutons.length].focus();
+            } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+              e.preventDefault();
+              boutons[(idx - 1 + boutons.length) % boutons.length].focus();
+            }
+          });
+          groupe.appendChild(b);
+        });
+        elPhrases.appendChild(groupe);
+      });
+      afficherLettre();
+    }
+    function afficherLettre() { elLettre.textContent = texteLettre(partie) || "Ta lettre apparaîtra ici, mot à mot…"; }
+
+    /* Tracé libre au doigt : le trait reste un trait. */
+    var canvas = document.getElementById("trace");
+    var ctxTrace = canvas.getContext("2d");
+    var enTrainDeTracer = false;
+    function posTrace(e) {
+      var rect = canvas.getBoundingClientRect();
+      var x = (e.clientX - rect.left) * (canvas.width / rect.width);
+      var y = (e.clientY - rect.top) * (canvas.height / rect.height);
+      return { x: x, y: y };
+    }
+    canvas.addEventListener("pointerdown", function (e) {
+      if (!partie.crayonPris || partie.termine) return;
+      enTrainDeTracer = true;
+      var p = posTrace(e);
+      ctxTrace.beginPath(); ctxTrace.moveTo(p.x, p.y);
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener("pointermove", function (e) {
+      if (!enTrainDeTracer) return;
+      var p = posTrace(e);
+      ctxTrace.lineWidth = 3; ctxTrace.strokeStyle = "#1E3A5F"; ctxTrace.lineCap = "round";
+      ctxTrace.lineTo(p.x, p.y); ctxTrace.stroke();
+    });
+    function finTrace() {
+      if (!enTrainDeTracer) return;
+      enTrainDeTracer = false;
+      var r = tracer(partie);
+      if (r.ok) {
+        document.getElementById("compte-traits").textContent = r.traits + (r.traits > 1 ? " traits tracés." : " trait tracé.");
+        jouerSon("fusain");
+      }
+    }
+    canvas.addEventListener("pointerup", finTrace);
+    canvas.addEventListener("pointercancel", finTrace);
+    document.getElementById("btn-effacer-trace").addEventListener("click", function () {
+      ctxTrace.clearRect(0, 0, canvas.width, canvas.height);
+      document.getElementById("compte-traits").textContent = "0 trait tracé.";
+    });
+
+    /* Plier (3 plis), enveloppe, timbre. */
+    document.getElementById("btn-plier").addEventListener("click", function () {
+      var r = plier(partie);
+      if (!r.ok) { dire("Écris d'abord ta lettre jusqu'au bout, puis plie-la."); return; }
+      jouerSon("pli");
+      document.getElementById("plis-progres").textContent = "Plis : " + r.plis + " sur 3.";
+      if (r.plis === 3) {
+        document.getElementById("btn-enveloppe").disabled = false;
+        dire("Trois plis, bien pliée. Glisse-la dans l'enveloppe.");
+      } else {
+        dire("Un pli de fait. Encore " + (3 - r.plis) + ".");
+      }
+    });
+    document.getElementById("btn-enveloppe").addEventListener("click", function () {
+      var r = mettreEnveloppe(partie);
+      if (!r.ok) return;
+      document.getElementById("enveloppe-vue").textContent = "✉️ Ta lettre est dans l'enveloppe.";
+      document.getElementById("btn-timbre").disabled = false;
+      dire("Dans l'enveloppe. Il manque le timbre dessiné : une étincelle, jamais un vrai timbre.");
+    });
+    document.getElementById("btn-timbre").addEventListener("click", function () {
+      var r = collerTimbre(partie);
+      if (!r.ok) return;
+      document.getElementById("enveloppe-vue").textContent = "✉️✨ Enveloppe timbrée — une étincelle dorée sur le timbre.";
+      document.getElementById("btn-gepeto").disabled = false;
+      document.getElementById("btn-boite").disabled = false;
+      dire("Timbre collé. À toi de choisir : tu donnes la lettre à Gepeto, ou tu la poses dans la boîte aux lettres ?");
+    });
+
+    /* Transmission : Gepeto ou boîte aux lettres — le joueur choisit. */
+    function finir(mode) {
+      var r = transmettre(partie, mode);
+      if (!r.ok) return;
+      elPixel.classList.add("eveillee");
+      placerEtincelle("88%", "70%");
+      jouerSon("pling");
+      document.getElementById("fin").classList.remove("etape-cachee");
+      document.getElementById("fin").scrollIntoView({ behavior: mouvementReduit ? "auto" : "smooth", block: "start" });
+      try {
+        var etat = lireEtatSauvegarde(window.localStorage);
+        ecrireEtatSauvegarde(window.localStorage, fusionnerTermine(etat));
+      } catch (e) { /* sauvegarde jamais bloquante */ }
+      /* Score : +1 lettre, record mis à jour, bilan de fin. */
+      var total = 0;
+      try { total = incrementerLettres(window.localStorage); } catch (e) { total = 0; }
+      afficherScore();
+      document.getElementById("bilan").textContent =
+        "Bilan : ta lettre « " + titreIdee(partie.idee) + " » est partie " +
+        (mode === "gepeto" ? "avec Gepeto" : "par la boîte aux lettres") +
+        ". Traits tracés au doigt : " + partie.traitsLibres +
+        ". Lettres envoyées au total : " + total + " — c'est ton record, gardé sur cet appareil.";
+      if (mode === "gepeto") {
+        dire("Elle est en route. Quelqu'un va sourire. Gepeto prend la lettre, l'étincelle la suit jusqu'à la fenêtre.");
+      } else {
+        dire("Elle est en route. Quelqu'un va sourire. La lettre est dans la boîte, l'étincelle la suit jusqu'à la fenêtre.");
+      }
+    }
+    document.getElementById("btn-gepeto").addEventListener("click", function () { finir("gepeto"); });
+    document.getElementById("btn-boite").addEventListener("click", function () { finir("boite"); });
+
+    /* Partager : navigator.share, sinon presse-papiers, sinon le texte reste lisible. */
+    document.getElementById("btn-partager").addEventListener("click", function () {
+      var total = 0;
+      try { total = lireLettres(window.localStorage); } catch (e) { total = 0; }
+      var texte = textePartage(total);
+      var elStatut = document.getElementById("statut-partage");
+      function confirmer(message) { elStatut.textContent = message; }
+      if (navigator.share) {
+        navigator.share({ title: "B3 — Lettre vintage", text: texte }).then(
+          function () { confirmer("Partagé !"); },
+          function () { confirmer("Partage fermé — ton texte reste ici, tu peux le copier."); }
+        );
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texte).then(
+          function () { confirmer("Copié — colle-le où tu veux pour défier quelqu'un !"); },
+          function () { confirmer(texte); }
+        );
+      } else {
+        confirmer(texte);
+      }
+      jouerSon("pling");
+    });
+
+    /* Fin : vers B4, ou rejouer une autre idée. */
+    document.getElementById("btn-b4").addEventListener("click", function () {
+      window.location.href = "../b4-histoire-ia/b4-histoire-ia.html";
+    });
+    document.getElementById("btn-rejouer").addEventListener("click", function () {
+      window.location.reload();
+    });
+    afficherLettre();
+  });
+}
+</script>
+</body>
+</html>

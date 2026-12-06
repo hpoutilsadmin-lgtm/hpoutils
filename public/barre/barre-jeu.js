@@ -112,10 +112,6 @@
       nom: "Mystères du Nord", score: ["#scorePot"], pause: null,
       tampons: ["lo"]
     },
-    "/apps/100-en-30-jours/100-en-30-jours-v1.1.html": {
-      nom: "100 $ en 30 jours", score: ["#d-net", "#p-net", "#lg-net"], pause: null,
-      lien: { href: "/pdf/sans-honte-frigo", texte: "Le kit Sans Honte — Frigo : étirer chaque dollar sans gaspiller (5 $)" }
-    },
     "/apps/100-en-30-jours/100-en-30-jours-v1.2.html": {
       /* Liée depuis /jeux depuis le 22 oct. (dépôt 6d0a05f) — mêmes
          ancres de score que v1.1, vérifiées dans le fichier v1.2. */

@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF3E4">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E3A5F">
+<meta name="description" content="B4 — Histoire d'I.A. : un livre de 19 chapitres pour découvrir l'histoire de l'intelligence artificielle, de Turing à aujourd'hui, et choisir ton futur préféré. Méga Jeux HP.">
+<meta property="og:title" content="B4 — Histoire d'I.A. — Méga Jeux HP">
+<meta property="og:description" content="19 chapitres, 15 étoiles dorées et 4 bleues : découvre l'histoire de l'I.A. et choisis ton futur préféré.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="B4 — Histoire d'I.A. — Méga Jeux HP">
+<meta name="twitter:description" content="19 chapitres, 15 étoiles dorées et 4 bleues : découvre l'histoire de l'I.A. et choisis ton futur préféré.">
+<title>B4 — Histoire d'I.A. — Méga Jeux : L'Étincelle</title>
+<style>
+:root{--or:#D9A860;--or-fonce:#C9973F;--bois:#8A5A2B;--bleu:#1E3A5F;--nuit:#1E3A5F;--papier:#FAF3E4;--rouge:#C0392B;--encre:#1E3A5F;--ease-out:cubic-bezier(0.23,1,0.32,1)}
+*{box-sizing:border-box}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{margin:0;min-height:100dvh;background:var(--nuit);color:var(--encre);font-family:Georgia,serif;font-size:18px;line-height:1.55}
+header{padding:12px 16px;background:#1E3A5F;color:#FAF3E4;border-bottom:3px solid #C9973F}
+header h1{margin:4px 0;font-size:1.4em;color:var(--or)}
+header p{margin:4px 0;color:#FAF3E4}
+button{min-height:48px;min-width:48px;font-size:1.05em;font-family:inherit;padding:12px 18px;border-radius:12px;border:2px solid #8A5A2B;background:#D9A860;color:#1E3A5F;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform 150ms var(--ease-out),background-color 150ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){button:hover{background:#C9973F}}
+button:active{transform:scale(0.97)}
+button:focus-visible,a:focus-visible{outline:4px solid #C0392B;outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+.choix{display:block;width:100%;text-align:left;margin:8px 0;background:#FAF3E4;border-color:#1E3A5F;color:var(--encre)}
+.choix.bonne{background:#D9A860;border-color:#1E3A5F}
+.choix.mauvaise{background:#FAF3E4;border-color:#C0392B}
+#retour{background:#FAF3E4;color:#1E3A5F;border-color:#FAF3E4}
+#barre-haut{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#btn-pause{background:#FAF3E4;color:#1E3A5F;border-color:#FAF3E4}
+#retour-lien{display:inline-block;min-height:48px;line-height:48px}
+main{max-width:1100px;margin:0 auto;padding:12px}
+#ciel{background:#FAF3E4;color:#1E3A5F;border:3px solid #C9973F;border-radius:12px;padding:10px 14px;margin:8px 0}
+#ciel .etoiles{font-size:1.6em;letter-spacing:2px;overflow-wrap:anywhere;word-break:break-all}
+#ciel .etoiles .or{color:#C9973F}
+#ciel .etoiles .bleu{color:var(--bleu)}
+#ciel .etoiles .vide{color:#8A5A2B;opacity:.45}
+#livre{background:var(--papier);border:3px solid #C9973F;border-radius:14px;padding:18px;box-shadow:0 4px 24px rgba(30,58,95,.5)}
+.bandeau-hypo{background:#FAF3E4;border:3px solid #1E3A5F;color:#1E3A5F;font-weight:bold;padding:12px;border-radius:10px;margin:0 0 12px;font-size:1.05em}
+.chapitre{color:#8A5A2B;font-weight:bold;letter-spacing:1px;text-transform:uppercase;font-size:.9em}
+h2{margin:.2em 0 .4em;font-size:1.5em}
+.texte-fait{font-size:1.12em;background:#FAF3E4;border:2px solid #C9973F;border-left:6px solid #D9A860;padding:12px 14px;border-radius:0 10px 10px 0}
+.hypo .texte-fait{border-left-color:var(--bleu)}
+.gepeto{background:#FAF3E4;border:2px solid #8A5A2B;border-radius:12px;padding:12px;margin:14px 0;overflow:hidden}
+.gepeto img.gepeto-portrait{float:left;width:96px;height:auto;margin:0 12px 4px 0;border-radius:10px}
+.gepeto b{color:#8A5A2B}
+.pixel{background:#FAF3E4;border:2px dashed #1E3A5F;border-radius:12px;padding:12px;margin:14px 0}
+.question{margin:16px 0}
+.feedback{border-radius:10px;padding:12px;margin:10px 0;font-weight:bold}
+.feedback.bon{background:#D9A860}
+.feedback.doux{background:#FAF3E4;border:2px solid #C0392B;color:#C0392B}
+#etincelle-zone{text-align:center;padding:8px}
+#etincelle-zone svg{width:120px;height:120px}
+.illustration{background:#FAF3E4;border:2px solid #C9973F;border-radius:12px;padding:10px;text-align:center;margin:12px 0}
+.illustration svg{max-width:100%;height:auto}
+.illustration figcaption{font-size:.95em;color:#1E3A5F}
+#nav{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;align-items:center}
+#nav .spacer{flex:1}
+#sommaire{background:#FAF3E4;border-radius:12px;padding:12px;margin:12px 0}
+#sommaire button{margin:4px;background:#FAF3E4;border-color:#1E3A5F;color:#1E3A5F;font-size:.95em;padding:10px 12px}
+#sommaire button.fait{background:#D9A860}
+#sommaire button.hypo{background:#FAF3E4;border-left:6px solid #1E3A5F;font-weight:bold}
+.blocs{display:flex;gap:16px;align-items:center;justify-content:center;margin:12px 0;flex-wrap:wrap}
+.bloc{width:90px;height:90px;border-radius:12px;border:3px solid #1E3A5F;font-size:1em;font-weight:bold;color:#FAF3E4}
+.bloc.rouge{background:#C0392B}
+.bloc.bleu{background:#1E3A5F}
+.bloc.choisi{outline:4px solid var(--or);transform:scale(1.06)}
+#fin-ciel{font-size:2em;letter-spacing:4px;text-align:center;overflow-wrap:anywhere;word-break:break-all}
+.telepherique{background:#1E3A5F;color:#FAF3E4;border-radius:12px;padding:14px;text-align:center;margin:14px 0}
+.sources li{margin:6px 0}
+footer{color:#D9A860;text-align:center;padding:16px;font-size:.9em}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+@media (min-width:768px){
+  body{font-size:19px}
+  #livre{padding:26px}
+}
+@media (min-width:1200px){
+  #livre{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  #page-gauche{grid-column:1}
+  #page-droite{grid-column:2}
+  #nav,#ciel,#sommaire{grid-column:1 / -1}
+}
+#couverture,#pause{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(30,58,95,.96)}
+#couverture[hidden],#pause[hidden]{display:none}
+.panneau{background:#FAF3E4;color:#1E3A5F;border:3px solid #C9973F;border-radius:16px;padding:20px;max-width:560px;width:100%;max-height:100svh;overflow:auto;text-align:center}
+.panneau img.portrait-couverture{width:160px;height:auto;border-radius:12px}
+.panneau h2{margin:.2em 0 .4em;font-size:1.5em}
+.panneau .record{font-weight:bold;color:#8A5A2B}
+.panneau button{display:block;width:100%;margin:10px 0}
+.panneau button[hidden]{display:none}
+#bilan{background:#FAF3E4;border:3px solid #C9973F;border-radius:12px;padding:14px;margin:14px 0;text-align:left}
+#bilan p{margin:6px 0}
+#partage-msg{font-weight:bold;color:#8A5A2B}
+@keyframes scintille{0%,100%{opacity:1}50%{opacity:.55}}
+.scintille{animation:scintille 1.6s infinite}
+</style>
+</head>
+<body>
+<header>
+  <div id="barre-haut">
+    <button id="retour" type="button">← Retour au portail</button>
+    <button id="btn-pause" type="button">⏸ Pause</button>
+  </div>
+  <a id="retour-lien" href="../portail/index.html" style="color:#D9A860">Retour au portail (lien de repli)</a>
+  <h1>B4 — Histoire d'I.A.</h1>
+  <p>Un livre d'histoire de 19 pages. Gepeto te guide, l'étincelle t'accompagne. Tu peux tourner les pages dans l'ordre que tu veux.</p>
+</header>
+<main>
+  <div id="ciel" aria-live="polite">
+    <strong>Le ciel des faits</strong> — <span id="ciel-compte">0 étoile dorée, 0 étoile bleue</span>
+    <div class="etoiles" id="ciel-etoiles" aria-label="Ciel des faits"></div>
+    <div id="ciel-legende">★ dorée : un fait vérifié &nbsp;•&nbsp; ★ bleue : une hypothèse (ce n'est pas encore arrivé)</div>
+  </div>
+  <div id="livre">
+    <div id="page-gauche">
+      <div id="etincelle-zone" aria-hidden="true"></div>
+      <div id="contenu" aria-live="polite"></div>
+    </div>
+    <div id="page-droite">
+      <figure class="illustration" id="illustration"></figure>
+      <div id="gepeto-zone"></div>
+      <div id="pixel-zone"></div>
+    </div>
+    <nav id="nav" aria-label="Navigation du livre">
+      <button id="btn-prev" type="button">← Page précédente</button>
+      <button id="btn-sommaire" type="button">Sommaire</button>
+      <span class="spacer"></span>
+      <span id="numero-page" aria-live="polite"></span>
+      <button id="btn-next" type="button">Page suivante →</button>
+    </nav>
+    <div id="sommaire" hidden></div>
+  </div>
+</main>
+<div id="couverture" role="dialog" aria-modal="true" aria-labelledby="couverture-titre">
+  <div class="panneau">
+    <img class="portrait-couverture" src="gepeto-normal.png" alt="Portrait peint de Sir H. Gepeto" width="160" height="190">
+    <h2 id="couverture-titre">B4 — Histoire d'I.A.</h2>
+    <p>Un livre d'histoire de 19 chapitres. Gepeto te guide, l'étincelle t'accompagne. Tu tournes les pages dans l'ordre que tu veux.</p>
+    <p>15 étoiles dorées à allumer, 4 étoiles bleues pour les futurs possibles.</p>
+    <p class="record" id="record-ligne">Ton record : pas encore d'étoile — à toi de jouer !</p>
+    <button id="btn-commencer" type="button">Ouvrir le livre</button>
+    <button id="btn-reprendre" type="button" hidden>Reprendre où tu en étais</button>
+    <button id="btn-couverture-portail" type="button">← Retour au portail</button>
+  </div>
+</div>
+<div id="pause" role="dialog" aria-modal="true" aria-labelledby="pause-titre" hidden>
+  <div class="panneau">
+    <h2 id="pause-titre">⏸ Pause</h2>
+    <p>Le livre t'attend. Rien n'est perdu : tes étoiles sont déjà gardées.</p>
+    <button id="btn-reprendre-pause" type="button">Reprendre</button>
+    <button id="btn-pause-portail" type="button">← Retour au portail</button>
+  </div>
+</div>
+<footer>Méga Jeux — L'Étincelle • B4 Histoire d'I.A. • 100 % original • Sons créés en WebAudio, aucune ressource externe. • Portrait peint de Sir H. Gepeto.</footer>
+<script>
+"use strict";
+/* B4 — Histoire d'I.A. — logique pure d'abord, interface ensuite.
+   Les 19 textes sont repris mot pour mot de la fiche B4 (13 nov. 2026). */
+var FACTS = [
+{id:"H1",code:"H1",section:"Histoire",kind:"fait",titre:"1950 : La question de Turing",geste:"turing",
+ texte:"En 1950, un mathématicien nommé Alan Turing écrit : \u201cLes machines peuvent-elles penser ?\u201d Il invente un jeu : une personne parle par écrit avec quelqu\u2019un qu\u2019elle ne voit pas, et elle doit deviner si c\u2019est un humain ou une machine. Ce jeu s\u2019appelle aujourd\u2019hui le test de Turing.",
+ question:{q:"Lis ces deux réponses. Laquelle vient de la machine, d\u2019après toi ?",choix:["\u201cJ\u2019ai passé une belle journée au parc, le soleil était doux.\u201d","\u201cJ\u2019ai calculé 12 483 réponses en une seconde, sans m\u2019arrêter.\u201d"],correct:1,explique:"La deuxième réponse parle comme une machine qui calcule très vite. Dans le jeu de Turing, on devine en écoutant les mots — et parfois, on se trompe ! Ce n\u2019est pas grave."},
+ gepeto:"Turing se demandait : comment savoir si une machine pense ? Il a inventé un jeu pour le deviner."},
+{id:"H2",code:"H2",section:"Histoire",kind:"fait",titre:"1956 : Le mot \u201cintelligence artificielle\u201d est né",geste:"nommer",
+ texte:"En 1956, des chercheurs se réunissent à l\u2019université Dartmouth, aux États-Unis, pendant tout l\u2019été. John McCarthy, qui organise la rencontre, donne un nom à ce nouveau domaine : \u201cartificial intelligence\u201d, intelligence artificielle. C\u2019est la naissance officielle de l\u2019I.A.",
+ question:{q:"Quel mot est né en 1956 ?",choix:["intelligence artificielle","machine à écrire","cerveau électrique"],correct:0,explique:"C\u2019est bien \u201cintelligence artificielle\u201d : John McCarthy a donné ce nom au nouveau domaine, à Dartmouth."},
+ gepeto:"Un mot tout neuf pour une idée toute neuve. Touche le bon mot parmi les trois."},
+{id:"H3",code:"H3",section:"Histoire",kind:"fait",titre:"1966 : ELIZA, le premier robot qui parle",geste:"eliza",
+ texte:"En 1966, Joseph Weizenbaum, au MIT, crée ELIZA, le premier programme qui discute. ELIZA fait semblant d\u2019être un thérapeute : elle répète ce que tu dis en question. Elle ne comprend rien — mais les gens ont l\u2019impression qu\u2019elle les écoute !",
+ question:{q:"ELIZA comprend-elle vraiment ce que tu dis ?",choix:["Non, elle répète tes mots en question","Oui, elle comprend tout","Elle lit dans tes pensées"],correct:0,explique:"Non — ELIZA ne comprenait pas, elle répétait ! C\u2019est un miroir, pas une compréhension."},
+ gepeto:"ELIZA est un miroir : elle te renvoie tes propres mots. Choisis un mot, et regarde ce qu\u2019elle en fait."},
+{id:"H4",code:"H4",section:"Histoire",kind:"fait",titre:"1968–1970 : SHRDLU et le monde des blocs",geste:"shrdlu",
+ texte:"Quelques années après ELIZA, Terry Winograd, aussi au MIT, crée SHRDLU. SHRDLU vit dans un petit monde de blocs colorés : il comprend \u201cMets le bloc rouge sur le bloc vert\u201d et il le fait. Il comprend vraiment — mais seulement dans son petit monde de blocs.",
+ question:{q:"SHRDLU comprend-il tout, partout ?",choix:["Non, seulement dans son petit monde de blocs","Oui, il comprend tout","Il ne comprend rien du tout"],correct:0,explique:"SHRDLU comprenait vraiment — mais seulement dans son petit monde de blocs. En dehors, il ne savait plus rien."},
+ gepeto:"Fais comme SHRDLU : touche le bloc rouge, puis touche le bloc vert pour le poser dessus."},
+{id:"H5",code:"H5",section:"Histoire",kind:"fait",titre:"1973–1980 : Le premier hiver de l\u2019I.A.",geste:"choisir",
+ texte:"En 1973, un rapport en Angleterre dit que l\u2019I.A. n\u2019a pas tenu ses grandes promesses. L\u2019argent pour la recherche diminue beaucoup, et pendant des années, presque personne ne veut plus entendre parler d\u2019I.A. On appelle cette période \u201cl\u2019hiver de l\u2019I.A.\u201d — mais l\u2019hiver finit toujours par passer.",
+ question:{q:"Comment appelle-t-on cette période ?",choix:["l\u2019hiver de l\u2019I.A.","l\u2019été de l\u2019I.A.","la nuit des machines"],correct:0,explique:"On l\u2019appelle \u201cl\u2019hiver de l\u2019I.A.\u201d : l\u2019argent a diminué, mais l\u2019hiver finit toujours par passer."},
+ gepeto:"Même quand tout semble arrêté, l\u2019histoire continue. Pixel écoute, assise sur le coin du livre."},
+{id:"H6",code:"H6",section:"Histoire",kind:"fait",titre:"1980 : XCON, l\u2019expert qui configure des ordinateurs",geste:"choisir",
+ texte:"En 1980, un programme nommé XCON (on l\u2019appelait aussi R1) commence à travailler pour de vrai : il aide à assembler des ordinateurs VAX, en choisissant les bonnes pièces pour chaque commande. Il connaît des milliers de règles écrites par des experts humains. En 1986, il a déjà traité 80 000 commandes !",
+ question:{q:"Que faisait XCON ?",choix:["Il aidait à assembler des ordinateurs","Il jouait aux échecs","Il écrivait des lettres"],correct:0,explique:"XCON aidait à assembler des ordinateurs VAX, en choisissant les bonnes pièces pour chaque commande."},
+ gepeto:"Des milliers de règles écrites par des humains — et 80 000 commandes traitées en 1986 !"},
+{id:"H7",code:"H7",section:"Histoire",kind:"fait",titre:"1997 : Deep Blue bat le champion du monde d\u2019échecs",geste:"choisir",
+ texte:"Le 11 mai 1997, un ordinateur d\u2019IBM nommé Deep Blue bat Garry Kasparov, le champion du monde d\u2019échecs, 3,5 à 2,5. C\u2019est la première fois qu\u2019une machine bat un champion du monde en titre. Deep Blue ne réfléchit pas comme un humain : il calcule très, très vite.",
+ question:{q:"Qui Deep Blue a-t-il battu en 1997 ?",choix:["Garry Kasparov, champion du monde d\u2019échecs","Un ordinateur plus vieux","Le champion de dames"],correct:0,explique:"Deep Blue a battu Garry Kasparov, 3,5 à 2,5. Il ne réfléchissait pas comme un humain : il calculait très, très vite."},
+ gepeto:"3,5 à 2,5 : une machine bat un champion du monde en titre, pour la première fois."},
+{id:"H8",code:"H8",section:"Histoire",kind:"fait",titre:"2011 : Watson gagne à Jeopardy!",geste:"choisir",
+ texte:"En février 2011, un autre ordinateur d\u2019IBM, Watson, joue au jeu télévisé Jeopardy! contre les deux meilleurs champions de l\u2019histoire. Watson doit comprendre des questions en langage naturel — et il gagne, avec 77 147 dollars, contre 24 000 et 21 600 pour ses adversaires.",
+ question:{q:"Combien Watson a-t-il gagné à Jeopardy! ?",choix:["77 147 dollars","24 000 dollars","1 million de dollars"],correct:0,explique:"Watson a gagné 77 147 dollars, contre 24 000 et 21 600 pour ses adversaires."},
+ gepeto:"Watson devait comprendre des questions en langage naturel — et il a gagné."},
+{id:"H9",code:"H9",section:"Histoire",kind:"fait",titre:"2012 : AlexNet et la révolution de l\u2019apprentissage profond",geste:"choisir",
+ texte:"En 2012, un programme nommé AlexNet gagne un grand concours de reconnaissance d\u2019images, ImageNet. Il se trompe beaucoup moins que les autres : 15 % d\u2019erreurs contre 26 % pour le deuxième. C\u2019est le début de l\u2019apprentissage profond — les ordinateurs apprennent à voir.",
+ question:{q:"Qu\u2019a appris à faire AlexNet ?",choix:["Voir et reconnaître des images","Parler comme un humain","Jouer du piano"],correct:0,explique:"AlexNet a appris à voir : 15 % d\u2019erreurs contre 26 % pour le deuxième. C\u2019est le début de l\u2019apprentissage profond."},
+ gepeto:"15 % d\u2019erreurs contre 26 % : les ordinateurs apprennent à voir."},
+{id:"H10",code:"H10",section:"Histoire",kind:"fait",titre:"2017 : Le Transformer, l\u2019architecture de tout ce qui suit",geste:"choisir",
+ texte:"En juin 2017, huit chercheurs de Google publient un article : \u201cAttention Is All You Need\u201d. Ils inventent le Transformer, une nouvelle façon pour les machines de lire les phrases — chaque mot regarde tous les autres mots en même temps. C\u2019est cette invention qui rendra possibles les assistants comme ChatGPT.",
+ question:{q:"Qu\u2019ont inventé les huit chercheurs de Google ?",choix:["Le Transformer","Le premier ordinateur","La première radio"],correct:0,explique:"Ils ont inventé le Transformer : chaque mot regarde tous les autres mots en même temps."},
+ gepeto:"Chaque mot regarde tous les autres mots en même temps. C\u2019est ce qui rendra possibles les assistants comme ChatGPT."},
+{id:"A1",code:"A1",section:"Aujourd\u2019hui",kind:"fait",titre:"30 novembre 2022 : ChatGPT est lancé",geste:"choisir",
+ texte:"Le 30 novembre 2022, OpenAI lance ChatGPT, un assistant avec qui on discute par écrit. En 5 jours, un million de personnes l\u2019essaient. En janvier 2023, on estime à environ 100 millions le nombre d\u2019utilisateurs par mois — c\u2019était, à ce moment-là, l\u2019application qui avait grandi le plus vite de l\u2019histoire.",
+ question:{q:"En combien de jours un million de personnes ont-elles essayé ChatGPT ?",choix:["En 5 jours","En 5 mois","En 5 ans"],correct:0,explique:"En 5 jours, un million de personnes l\u2019ont essayé. En janvier 2023, on estimait environ 100 millions d\u2019utilisateurs par mois."},
+ gepeto:"Et maintenant, c\u2019est aujourd\u2019hui. ChatGPT arrive, et un million de personnes l\u2019essaient en 5 jours."},
+{id:"A2",code:"A2",section:"Aujourd\u2019hui",kind:"fait",titre:"14 mars 2023 : GPT-4 arrive",geste:"choisir",
+ texte:"Le 14 mars 2023, OpenAI lance GPT-4, un modèle plus fort que ChatGPT au départ : il raisonne mieux et il peut comprendre des images, pas seulement des mots.",
+ question:{q:"Que peut comprendre GPT-4 en plus des mots ?",choix:["Des images","Des rêves","La musique des oiseaux"],correct:0,explique:"GPT-4 peut comprendre des images, pas seulement des mots. Il raisonne mieux aussi."},
+ gepeto:"Plus fort que ChatGPT au départ — et il comprend des images."},
+{id:"A3",code:"A3",section:"Aujourd\u2019hui",kind:"fait",titre:"8 octobre 2024 : Le prix Nobel de physique récompense l\u2019I.A.",geste:"choisir",
+ texte:"En 2024, le prix Nobel de physique est donné à John Hopfield et Geoffrey Hinton pour leurs inventions qui permettent aux machines d\u2019apprendre avec des réseaux de neurones. C\u2019est la première fois que le Nobel de physique récompense l\u2019apprentissage automatique.",
+ question:{q:"Pour quoi Hopfield et Hinton ont-ils reçu le Nobel de physique ?",choix:["Pour des inventions qui permettent aux machines d\u2019apprendre","Pour avoir inventé l\u2019ordinateur","Pour avoir gagné aux échecs"],correct:0,explique:"Le Nobel de physique 2024 récompense leurs inventions qui permettent l\u2019apprentissage automatique avec des réseaux de neurones."},
+ gepeto:"La première fois que le Nobel de physique récompense l\u2019apprentissage automatique."},
+{id:"A4",code:"A4",section:"Aujourd\u2019hui",kind:"fait",titre:"9 octobre 2024 : Le prix Nobel de chimie récompense AlphaFold",geste:"choisir",
+ texte:"Le lendemain, le prix Nobel de chimie récompense une I.A. qui prédit la forme des protéines — les petites machines vivantes de notre corps. AlphaFold2, créée par Demis Hassabis et John Jumper, a résolu en 2020 un problème vieux de 50 ans : deviner la forme d\u2019une protéine à partir de sa recette.",
+ question:{q:"Que prédit AlphaFold2 ?",choix:["La forme des protéines","Le temps qu\u2019il fera demain","Le gagnant d\u2019un match"],correct:0,explique:"AlphaFold2 prédit la forme des protéines. Elle a résolu en 2020 un problème vieux de 50 ans."},
+ gepeto:"Le lendemain du Nobel de physique, le Nobel de chimie récompense AlphaFold2."},
+{id:"A5",code:"A5",section:"Aujourd\u2019hui",kind:"fait",titre:"1er août 2024 : La première grande loi sur l\u2019I.A. entre en vigueur",geste:"choisir",
+ texte:"Le 1er août 2024, en Europe, une loi entre en vigueur : la loi sur l\u2019intelligence artificielle. C\u2019est la première loi aussi complète au monde sur l\u2019I.A. : elle classe les usages selon leur risque et elle interdit les usages les plus dangereux. Les humains décident des règles — pas les machines.",
+ question:{q:"Que fait la loi européenne sur l\u2019I.A. ?",choix:["Elle classe les usages selon leur risque","Elle interdit tous les ordinateurs","Elle donne un prix aux machines"],correct:0,explique:"Elle classe les usages selon leur risque et elle interdit les usages les plus dangereux. Les humains décident des règles — pas les machines."},
+ gepeto:"Les humains décident des règles — pas les machines."},
+{id:"F1",code:"F1",section:"Futurs possibles",kind:"hypothese",titre:"HYPOTHÈSE : Un jour, une machine qui réfléchit à beaucoup de choses, comme une personne ?",geste:"choisir",
+ texte:"HYPOTHÈSE — Peut-être qu\u2019un jour, une machine saura réfléchir à beaucoup de choses différentes, comme une personne : apprendre, raisonner, inventer. Personne ne sait quand — ni même si ça arrivera.",
+ question:{q:"Aimerais-tu que ce futur arrive ?",choix:["Oui, j\u2019aimerais bien","Je ne sais pas","Non, pas comme ça"],correct:null,explique:"Il n\u2019y a pas de bonne ni de mauvaise réponse : c\u2019est une hypothèse, ce n\u2019est pas encore arrivé. C\u2019est ce que des experts imaginent — et toi, tu choisis ce que tu en penses."},
+ gepeto:"Peut-être qu\u2019un jour… Personne ne sait quand — ni même si ça arrivera."},
+{id:"F2",code:"F2",section:"Futurs possibles",kind:"hypothese",titre:"HYPOTHÈSE : Des médicaments découverts plus vite grâce à l\u2019I.A.",geste:"choisir",
+ texte:"HYPOTHÈSE — Peut-être que l\u2019I.A. aidera les chercheurs à trouver des médicaments plus vite — comme elle a déjà aidé à comprendre les protéines. Trouver un médicament prend aujourd\u2019hui des années ; on imagine que l\u2019I.A. pourrait raccourcir ce chemin.",
+ question:{q:"Aimerais-tu que ce futur arrive ?",choix:["Oui, j\u2019aimerais bien","Je ne sais pas","Non, pas comme ça"],correct:null,explique:"Il n\u2019y a pas de bonne ni de mauvaise réponse : c\u2019est une hypothèse. On imagine que l\u2019I.A. pourrait raccourcir ce chemin — à toi de dire ce que tu en penses."},
+ gepeto:"Trouver un médicament prend aujourd\u2019hui des années ; on imagine que l\u2019I.A. pourrait raccourcir ce chemin."},
+{id:"F3",code:"F3",section:"Futurs possibles",kind:"hypothese",titre:"HYPOTHÈSE : Une I.A. compagne pour apprendre et discuter ?",geste:"choisir",
+ texte:"HYPOTHÈSE — Peut-être que, dans quelques années, beaucoup de gens parleront chaque jour avec une I.A. — pour apprendre, pour se sentir moins seuls, pour s\u2019entraîner. Il faudra alors décider ensemble de ce qui est gentil et de ce qui ne l\u2019est pas.",
+ question:{q:"Aimerais-tu que ce futur arrive ?",choix:["Oui, j\u2019aimerais bien","Je ne sais pas","Non, pas comme ça"],correct:null,explique:"Il n\u2019y a pas de bonne ni de mauvaise réponse : c\u2019est une hypothèse. Il faudra décider ensemble de ce qui est gentil et de ce qui ne l\u2019est pas."},
+ gepeto:"Peut-être que, dans quelques années, beaucoup de gens parleront chaque jour avec une I.A."},
+{id:"F4",code:"F4",section:"Futurs possibles",kind:"hypothese",titre:"HYPOTHÈSE : Une I.A. qui aide la science et la planète ?",geste:"choisir",
+ texte:"HYPOTHÈSE — Peut-être que l\u2019I.A. aidera les scientifiques à résoudre de grands problèmes : prévoir le temps, protéger la nature, comprendre le climat. Comme pour les protéines, l\u2019I.A. pourrait devenir un outil pour la science — si les humains décident de l\u2019utiliser comme ça.",
+ question:{q:"Aimerais-tu que ce futur arrive ?",choix:["Oui, j\u2019aimerais bien","Je ne sais pas","Non, pas comme ça"],correct:null,explique:"Il n\u2019y a pas de bonne ni de mauvaise réponse : c\u2019est une hypothèse. Si les humains décident de l\u2019utiliser comme ça, l\u2019I.A. pourrait devenir un outil pour la science."},
+ gepeto:"Peut-être que l\u2019I.A. aidera les scientifiques à résoudre de grands problèmes."}
+];
+var SOURCES = [
+"MIT Open Learning Library — article \u201cComputing Machinery and Intelligence\u201d, revue Mind, octobre 1950",
+"Dartmouth Alumni Magazine — \u201cThe Birth of Artificial Intelligence\u201d",
+"Communications of the ACM, 1966 — ELIZA, de Joseph Weizenbaum",
+"Université de Malte — \u201cELIZA – Background\u201d",
+"Wikipédia — \u201cAI winter\u201d, \u201cDartmouth workshop\u201d, \u201cXcon\u201d, \u201cArtificial Intelligence Act\u201d",
+"IBM — \u201cFrom checkers to chess: A brief history of IBM AI\u201d",
+"The Strong National Museum of Play — \u201cThe Computer that Took on Jeopardy!\u201d",
+"NobelPrize.org — prix Nobel de physique et de chimie 2024",
+"OpenAI — \u201cIntroducing ChatGPT\u201d",
+"Reuters / UBS — estimation des utilisateurs de ChatGPT, janvier 2023",
+"Grace et al., 2024 — enquête auprès de 2 778 chercheurs en I.A.",
+"Panel LEAP, Forecasting Research Institute, 2025",
+"Nature Medicine — résultats de phase IIa, Rentosertib d\u2019Insilico Medicine"
+];
+var TOTAL_PAGES = FACTS.length + 2; /* 19 faits + fin + Pour en savoir plus */
+var ELIZA_MOTS = ["triste","content","fatigué"];
+function elizaRepond(mot){
+  if(mot==="triste") return "ELIZA : \u201cTu dis que tu te sens triste. Dis-m\u2019en plus ?\u201d";
+  if(mot==="content") return "ELIZA : \u201cTu dis que tu te sens content. Qu\u2019est-ce qui te rend content ?\u201d";
+  return "ELIZA : \u201cTu dis que tu te sens fatigué. Depuis quand te sens-tu fatigué ?\u201d";
+}
+function createState(){return {page:0,validated:{},futur:null};}
+function factById(id){for(var i=0;i<FACTS.length;i++){if(FACTS[i].id===id)return FACTS[i];}return null;}
+function answer(state,id,choixIndex){
+  var f=factById(id); if(!f) return {correct:false,blocked:false,star:false,message:"Fait inconnu."};
+  if(f.kind==="hypothese"){
+    state.validated[id]=true;
+    return {correct:true,blocked:false,star:true,message:"Merci ! Il n\u2019y a pas de bonne ni de mauvaise réponse ici : c\u2019est ton avis, et il compte. Une étoile bleue s\u2019allume. " + f.question.explique};
+  }
+  if(choixIndex===f.question.correct){
+    var deja=!!state.validated[id]; state.validated[id]=true;
+    return {correct:true,blocked:false,star:!deja,message:"Bravo ! L\u2019étincelle brille. Encore une étoile !"};
+  }
+  return {correct:false,blocked:false,star:false,message:"Ce n\u2019est pas ça — et ce n\u2019est pas grave, tu peux réessayer. Gepeto explique : " + f.question.explique};
+}
+function sky(state){
+  var or=0,bleu=0;
+  FACTS.forEach(function(f){if(state.validated[f.id]){if(f.kind==="hypothese")bleu++;else or++;}});
+  return {or:or,bleu:bleu,total:or+bleu};
+}
+function isComplete(state){var s=sky(state);return s.or===15&&s.bleu===4;}
+function nextPage(state){if(state.page<TOTAL_PAGES-1)state.page++;return state.page;}
+function prevPage(state){if(state.page>0)state.page--;return state.page;}
+function goToPage(state,n){if(n<0)n=0;if(n>TOTAL_PAGES-1)n=TOTAL_PAGES-1;state.page=n;return state.page;}
+function chooseFuture(state,code){
+  var f=factById(code); if(!f||f.kind!=="hypothese")return false;
+  state.futur=code; return true;
+}
+function mergeSave(existing,patch){
+  var base=(existing&&typeof existing==="object")?existing:{};
+  var out={}; Object.keys(base).forEach(function(k){out[k]=base[k];});
+  Object.keys(patch).forEach(function(k){
+    if(patch[k]&&typeof patch[k]==="object"&&!Array.isArray(patch[k])&&base[k]&&typeof base[k]==="object"){
+      var m={}; Object.keys(base[k]).forEach(function(j){m[j]=base[k][j];});
+      Object.keys(patch[k]).forEach(function(j){m[j]=patch[k][j];}); out[k]=m;
+    } else out[k]=patch[k];
+  });
+  return out;
+}
+function markVisited(existing,dateStr){
+  return mergeSave(existing,{visited:{B4:{date:dateStr,urlEntree:"b4-histoire-ia.html"}}});
+}
+function markFinished(existing,dateStr){
+  return mergeSave(existing,{termine:{B4:{date:dateStr}}});
+}
+if(typeof globalThis!=="undefined"){
+  globalThis.B4={FACTS:FACTS,SOURCES:SOURCES,TOTAL_PAGES:TOTAL_PAGES,ELIZA_MOTS:ELIZA_MOTS,elizaRepond:elizaRepond,createState:createState,factById:factById,answer:answer,sky:sky,isComplete:isComplete,nextPage:nextPage,prevPage:prevPage,goToPage:goToPage,chooseFuture:chooseFuture,mergeSave:mergeSave,markVisited:markVisited,markFinished:markFinished};
+}
+</script>
+<script>
+"use strict";
+/* Interface du livre — ne tourne que dans un navigateur. */
+(function(){
+if(typeof document==="undefined"||typeof window==="undefined")return;
+var reduit=false;
+try{reduit=window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){reduit=false;}
+var state=B4.createState();
+var fanfareJouee=false;
+var debutSession=Date.now();
+var enPause=false;
+var couvertureVisible=true;
+var gesteFait=false, blocRougeChoisi=false, elizaDit="";
+var audioCtx=null;
+function sonInit(){
+  if(audioCtx)return;
+  try{var AC=window.AudioContext||window.webkitAudioContext; if(!AC)return; audioCtx=new AC();}catch(e){audioCtx=null;}
+}
+function note(freq,debut,duree,type,vol){
+  if(!audioCtx||reduit)return;
+  try{
+    var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type=type||"sine"; o.frequency.value=freq;
+    g.gain.setValueAtTime(0.0001,audioCtx.currentTime+debut);
+    g.gain.exponentialRampToValueAtTime(vol||0.12,audioCtx.currentTime+debut+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+debut+duree);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(audioCtx.currentTime+debut); o.stop(audioCtx.currentTime+debut+duree+0.05);
+  }catch(e){}
+}
+function sonPage(){sonInit(); if(audioCtx&&audioCtx.state==="suspended")audioCtx.resume(); note(320,0,0.12,"triangle",0.08); note(210,0.06,0.14,"triangle",0.06);}
+function sonEtoile(){sonInit(); note(880,0,0.25,"sine",0.12); note(1318,0.1,0.35,"sine",0.1);}
+function sonFanfare(){sonInit(); [523,659,784,1046].forEach(function(f,i){note(f,i*0.16,0.4,"triangle",0.1);});}
+function lirePont(){try{var b=window.localStorage.getItem("hp-pont");return b?JSON.parse(b):{};}catch(e){return {};}}
+function recordB4(){var p=lirePont();return (p.records&&p.records.B4)?p.records.B4:null;}
+function progresB4(){var p=lirePont();return (p.progres&&p.progres.B4)?p.progres.B4:null;}
+function mettrePause(){if(couvertureVisible||enPause)return;enPause=true;document.getElementById("pause").hidden=false;try{if(audioCtx)audioCtx.suspend();}catch(e){}}
+function reprendre(){enPause=false;document.getElementById("pause").hidden=true;try{if(audioCtx&&audioCtx.state==="suspended")audioCtx.resume();}catch(e){}}
+function partager(){
+  var s=B4.sky(state);
+  var texte="J'ai allumé "+s.total+" étoiles sur 19 dans Histoire d'I.A. (Méga Jeux HP) — bats mon score !";
+  var msg=document.getElementById("partage-msg");
+  function ok(t){if(msg)msg.textContent=t;}
+  function repli(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(texte).then(function(){ok("Copié dans le presse-papiers !");},function(){ok("Ton score : "+s.total+" étoiles sur 19 — bats mon score !");});}
+    else{ok("Ton score : "+s.total+" étoiles sur 19 — bats mon score !");}
+  }
+  try{
+    if(navigator.share){navigator.share({title:"Histoire d'I.A. — Méga Jeux HP",text:texte}).then(function(){ok("Partagé !");},function(){repli();});}
+    else{repli();}
+  }catch(e){repli();}
+}
+function ouvrirLivre(pageN){couvertureVisible=false;document.getElementById("couverture").hidden=true;B4.goToPage(state,pageN);gesteFait=false;blocRougeChoisi=false;elizaDit="";sonPage();render();}
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden){mettrePause();return;}
+  try{if(audioCtx&&audioCtx.state==="suspended")audioCtx.resume();}catch(e){}
+});
+["pointerdown","keydown"].forEach(function(ev){document.addEventListener(ev,sonInit,{once:true});});
+function ech(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function etincelleSVG(bleu){
+  var coeur=bleu?"#1E3A5F":"#D9A860", halo=bleu?"#1E3A5F":"#D9A860";
+  return '<svg viewBox="0 0 120 120" role="img" aria-label="L\u2019étincelle"><defs><radialGradient id="hal"><stop offset="0" stop-color="'+halo+'" stop-opacity=".85"/><stop offset="1" stop-color="'+halo+'" stop-opacity="0"/></radialGradient></defs><circle cx="60" cy="60" r="52" fill="url(#hal)"/><path d="M60 34 L70 52 L90 54 L75 66 L80 86 L60 75 L40 86 L45 66 L30 54 L50 52 Z" fill="'+coeur+'" stroke="#8a5a2b" stroke-width="2"/><path d="M52 88 Q60 96 68 88" stroke="#C0392B" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="60" cy="60" r="4" fill="#FAF3E4"/></svg>';
+}
+function illustrationSVG(f){
+  var motifs={
+  H1:'<rect x="20" y="60" width="160" height="60" rx="8" fill="#1E3A5F"/><rect x="40" y="30" width="120" height="34" rx="6" fill="#FAF3E4"/><text x="100" y="52" text-anchor="middle" font-size="16">?</text><circle cx="60" cy="90" r="8" fill="#D9A860"/><circle cx="100" cy="90" r="8" fill="#D9A860"/><circle cx="140" cy="90" r="8" fill="#D9A860"/>',
+  H2:'<rect x="30" y="40" width="140" height="80" rx="8" fill="#8a5a2b"/><text x="100" y="88" text-anchor="middle" font-size="13" fill="#FAF3E4">Dartmouth</text><text x="100" y="106" text-anchor="middle" font-size="13" fill="#D9A860">1956</text>',
+  H3:'<rect x="40" y="30" width="120" height="70" rx="8" fill="#FAF3E4" stroke="#1E3A5F"/><text x="100" y="60" text-anchor="middle" font-size="14">ELIZA</text><text x="100" y="82" text-anchor="middle" font-size="12">Dis-m\u2019en plus ?</text>',
+  H4:'<rect x="30" y="70" width="50" height="50" fill="#C0392B"/><rect x="90" y="70" width="50" height="50" fill="#1E3A5F"/><rect x="120" y="30" width="50" height="50" fill="#D9A860"/>',
+  H5:'<text x="100" y="80" text-anchor="middle" font-size="52">❄</text><text x="100" y="115" text-anchor="middle" font-size="13">1973 – 1980</text>',
+  H6:'<rect x="40" y="40" width="120" height="80" rx="8" fill="#1E3A5F"/><text x="100" y="80" text-anchor="middle" font-size="14" fill="#FAF3E4">VAX</text><text x="100" y="100" text-anchor="middle" font-size="12" fill="#D9A860">80 000 commandes</text>',
+  H7:'<g>'+[0,1,2,3].map(function(i){return [0,1,2,3].map(function(j){return '<rect x="'+(40+i*30)+'" y="'+(30+j*30)+'" width="30" height="30" fill="'+((i+j)%2?"#FAF3E4":"#1E3A5F")+'"/>';}).join("");}).join("")+'</g><text x="100" y="150" text-anchor="middle" font-size="13">3,5 – 2,5</text>',
+  H8:'<rect x="40" y="40" width="120" height="60" rx="8" fill="#1E3A5F"/><text x="100" y="76" text-anchor="middle" font-size="16" fill="#D9A860">77 147 $</text>',
+  H9:'<circle cx="70" cy="70" r="28" fill="#D9A860"/><circle cx="130" cy="70" r="28" fill="#1E3A5F"/><text x="100" y="125" text-anchor="middle" font-size="13">15 % contre 26 %</text>',
+  H10:'<text x="100" y="80" text-anchor="middle" font-size="15">Attention Is</text><text x="100" y="102" text-anchor="middle" font-size="15">All You Need</text>',
+  A1:'<rect x="70" y="25" width="60" height="100" rx="10" fill="#1E3A5F"/><rect x="78" y="35" width="44" height="70" rx="4" fill="#FAF3E4"/><text x="100" y="70" text-anchor="middle" font-size="11">ChatGPT</text>',
+  A2:'<rect x="50" y="40" width="100" height="70" rx="8" fill="#FAF3E4" stroke="#1E3A5F"/><text x="100" y="70" text-anchor="middle" font-size="14">GPT-4</text><text x="100" y="90" text-anchor="middle" font-size="12">mots + images</text>',
+  A3:'<circle cx="100" cy="70" r="30" fill="#D9A860" stroke="#8a5a2b" stroke-width="3"/><text x="100" y="78" text-anchor="middle" font-size="20">★</text>',
+  A4:'<circle cx="80" cy="60" r="12" fill="#1E3A5F"/><circle cx="115" cy="75" r="12" fill="#D9A860"/><circle cx="90" cy="95" r="12" fill="#C0392B"/><text x="100" y="130" text-anchor="middle" font-size="13">protéine</text>',
+  A5:'<rect x="55" y="35" width="90" height="80" rx="6" fill="#FAF3E4" stroke="#1E3A5F" stroke-width="2"/><text x="100" y="70" text-anchor="middle" font-size="13">LOI</text><text x="100" y="90" text-anchor="middle" font-size="12">1er août 2024</text>',
+  F1:'<circle cx="100" cy="70" r="30" fill="#1E3A5F"/><text x="100" y="125" text-anchor="middle" font-size="13">peut-être…</text>',
+  F2:'<rect x="70" y="50" width="60" height="50" rx="8" fill="#FAF3E4" stroke="#1E3A5F"/><text x="100" y="80" text-anchor="middle" font-size="18">✚</text>',
+  F3:'<circle cx="100" cy="70" r="28" fill="#FAF3E4" stroke="#1E3A5F" stroke-width="2"/><text x="100" y="76" text-anchor="middle" font-size="16">☺</text>',
+  F4:'<circle cx="100" cy="65" r="26" fill="#8A5A2B"/><text x="100" y="120" text-anchor="middle" font-size="13">la planète</text>'
+  };
+  return '<svg viewBox="0 0 200 150" role="img" aria-label="Illustration du fait">'+(motifs[f.id]||"")+'</svg><figcaption>Illustration originale — '+ech(f.titre)+'</figcaption>';
+}
+function cielHTML(){
+  var s=B4.sky(state), out="";
+  B4.FACTS.forEach(function(f){
+    var v=!!state.validated[f.id];
+    var cls=v?(f.kind==="hypothese"?"bleu":"or"):"vide";
+    out+='<span class="'+cls+'" title="'+ech(f.code)+'">'+(v?"★":"☆")+'</span>';
+  });
+  document.getElementById("ciel-etoiles").innerHTML=out;
+  document.getElementById("ciel-compte").textContent=s.or+" étoile"+(s.or>1?"s":"")+" dorée"+(s.or>1?"s":"")+", "+s.bleu+" étoile"+(s.bleu>1?"s":"")+" bleue"+(s.bleu>1?"s":"")+" — "+s.total+" / 19";
+}
+function gepetoHTML(texte){
+  return '<div class="gepeto"><img class="gepeto-portrait" src="gepeto-normal.png" alt="Portrait peint de Sir H. Gepeto" width="96" height="114"><b>Gepeto te dit :</b> '+ech(texte)+'</div>';
+}
+function pixelHTML(page){
+  if(page!==0&&page!==4&&page!==9)return "";
+  var blague="";
+  if(page===0){
+    blague='<p><b>Pixel miaule…</b> Devine : est-ce un vrai miaulement, ou un miaulement de machine ?</p><div><button type="button" class="choix" data-miaou="vrai">Un vrai miaulement</button><button type="button" class="choix" data-miaou="machine">Un miaulement de machine</button></div><p id="miaou-rep" aria-live="polite"></p>';
+  } else {
+    blague='<p>Pixel écoute l\u2019histoire, assise sur le coin du livre. Elle ne bloque rien.</p>';
+  }
+  return '<div class="pixel"><b>🐱 Pixel</b>, assise sur le coin du livre.'+blague+'</div>';
+}
+function render(){
+  var c=document.getElementById("contenu"), ill=document.getElementById("illustration"),
+      gz=document.getElementById("gepeto-zone"), pz=document.getElementById("pixel-zone"),
+      ez=document.getElementById("etincelle-zone");
+  var p=state.page;
+  document.getElementById("numero-page").textContent="Page "+(p+1)+" / "+B4.TOTAL_PAGES;
+  document.getElementById("btn-prev").disabled=(p===0);
+  document.getElementById("btn-next").disabled=(p===B4.TOTAL_PAGES-1);
+  cielHTML();
+  if(p<B4.FACTS.length){
+    var f=B4.FACTS[p], hypo=f.kind==="hypothese";
+    ez.innerHTML='<div class="'+(reduit?"":"scintille")+'">'+etincelleSVG(hypo)+'</div><div>L\u2019étincelle '+(hypo?"devient bleutée — on parle du futur.":"t\u2019accompagne.")+'</div>';
+    var html="";
+    if(hypo)html+='<div class="bandeau-hypo">HYPOTHÈSE — ce n\u2019est pas encore arrivé, c\u2019est ce que des experts imaginent</div>';
+    html+='<div class="'+(hypo?"hypo":"")+'"><p class="chapitre">Chapitre '+(p+1)+' / 19 — '+ech(f.section)+'</p><h2>'+ech(f.titre)+'</h2><p class="texte-fait">'+ech(f.texte)+'</p></div>';
+    html+='<div class="question"><p><b>'+ech(f.question.q)+'</b></p><div id="zone-geste"></div><div id="zone-choix"></div><div id="feedback" aria-live="polite"></div></div>';
+    if(hypo)html+='<p><button type="button" id="btn-futur">💙 Ce futur-là, je l\u2019aime</button> <span id="futur-choisi">'+(state.futur===f.id?"— C\u2019est ton futur préféré pour le moment.":"")+'</span></p>';
+    if(state.validated[f.id])html+='<p class="feedback bon">★ Étoile allumée pour ce fait. Tu peux revoir ce chapitre quand tu veux.</p>';
+    c.innerHTML=html;
+    ill.innerHTML=illustrationSVG(f);
+    gz.innerHTML=gepetoHTML(f.gepeto);
+    pz.innerHTML=pixelHTML(p);
+    brancherGeste(f);
+    var bf=document.getElementById("btn-futur");
+    if(bf)bf.addEventListener("click",function(){B4.chooseFuture(state,f.id); sonEtoile(); render();});
+    var mia=document.querySelectorAll("[data-miaou]");
+    mia.forEach(function(b){b.addEventListener("click",function(){
+      document.getElementById("miaou-rep").textContent="Miaou ! Pixel ne dit pas si c\u2019était elle ou une machine… C\u2019est la blague : on ne peut pas le savoir, et ce n\u2019est pas grave !";
+    });});
+  } else if(p===B4.FACTS.length){
+    var s=B4.sky(state), complet=B4.isComplete(state);
+    if(complet){terminer();}
+    var rec=recordB4();
+    var duree=Math.max(0,Math.round((Date.now()-debutSession)/1000));
+    var mm=Math.floor(duree/60), ss=String(duree%60).padStart(2,"0");
+    var bilan='<div id="bilan"><p><b>Ton score : '+s.total+' / 19 étoiles</b> ('+s.or+' dorées, '+s.bleu+' bleues).</p><p>Ton record : '+(rec?rec.etoiles+' / 19 étoiles, le '+rec.date:'pas encore de record — c\u2019est ta première lecture !')+'.</p><p>Temps de cette lecture : '+mm+' min '+ss+' s.</p><p>Ton futur préféré : <b>'+(state.futur?ech(state.futur):"pas encore choisi")+'</b>.</p></div>';
+    ez.innerHTML='<div class="'+(reduit?"":"scintille")+'">'+etincelleSVG(false)+'</div>';
+    var html='<p class="chapitre">La fin du livre</p><h2>Le ciel des faits</h2><div id="fin-ciel">'+B4.FACTS.map(function(f){return state.validated[f.id]?'<span style="color:'+(f.kind==="hypothese"?"#1E3A5F":"#D9A860")+'">★</span>':"☆";}).join("")+'</div><p>'+s.or+' étoiles dorées et '+s.bleu+' étoiles bleues sur 19.</p>';
+    if(complet){
+      html+='<div class="gepeto"><img class="gepeto-portrait" src="gepeto-normal.png" alt="Portrait peint de Sir H. Gepeto" width="96" height="114"><b>Gepeto te dit :</b> Tu connais l\u2019histoire. Maintenant, c\u2019est à toi de décider ce que tu en fais.</div>';
+      html+='<div class="telepherique">🚡 L\u2019étincelle monte dans le Téléphérique vers B5 — La fille de la lune.</div><p><button type="button" id="btn-b5">🚡 Monter dans le Téléphérique (avant-première B5)</button></p>';
+      html+='<p>Ton futur préféré : <b>'+(state.futur?ech(state.futur):"pas encore choisi")+'</b> — choisis-le sur une page F1 à F4, ou ici :</p><p>'+B4.FACTS.filter(function(f){return f.kind==="hypothese";}).map(function(f){return '<button type="button" class="choix" data-futur="'+f.id+'">💙 '+ech(f.titre)+'</button>';}).join("")+'</p>';
+    } else {
+      html+='<p>Il te manque encore '+(19-s.total)+' étoile'+(19-s.total>1?"s":"")+'. Reviens sur les chapitres avec le sommaire : aucune page n\u2019est bloquée, tu peux répondre à ton rythme.</p>';
+      html+='<p>Quand les 19 étoiles seront allumées, Gepeto te dira la dernière phrase du livre.</p>';
+    }
+    html+=bilan;
+    html+='<p><button type="button" id="btn-partager">Partager — bats mon score !</button> <span id="partage-msg" aria-live="polite"></span></p>';
+    html+='<p><button type="button" id="btn-sources">Pour en savoir plus →</button> <button type="button" id="btn-revoir-fin">Relire le livre</button> <button type="button" id="btn-fin-portail">← Retour au portail</button></p>';
+    c.innerHTML=html;
+    ill.innerHTML='<svg viewBox="0 0 200 150" role="img" aria-label="Ciel des faits"><rect width="200" height="150" fill="#1E3A5F"/><text x="100" y="75" text-anchor="middle" font-size="40" fill="#D9A860">★ ★ ★</text><text x="100" y="110" text-anchor="middle" font-size="13" fill="#FAF3E4">15 dorées + 4 bleues</text></svg><figcaption>Le ciel des faits, complet.</figcaption>';
+    gz.innerHTML=complet?"":gepetoHTML("Presque là ! Chaque bonne réponse allume une étoile.");
+    pz.innerHTML="";
+    var bs=document.getElementById("btn-sources"); if(bs)bs.addEventListener("click",function(){B4.goToPage(state,B4.TOTAL_PAGES-1); render();});
+    var b5=document.getElementById("btn-b5"); if(b5)b5.addEventListener("click",function(){window.location.href="../b5-fille-de-la-lune/index.html";});
+    document.querySelectorAll("[data-futur]").forEach(function(b){b.addEventListener("click",function(){B4.chooseFuture(state,b.getAttribute("data-futur")); sonEtoile(); render();});});
+    var bp=document.getElementById("btn-partager"); if(bp)bp.addEventListener("click",function(){partager();});
+    var brf=document.getElementById("btn-revoir-fin"); if(brf)brf.addEventListener("click",function(){B4.goToPage(state,0); render();});
+    var bfp=document.getElementById("btn-fin-portail"); if(bfp)bfp.addEventListener("click",function(){window.retourPortail();});
+    if(complet){if(!reduit&&!fanfareJouee){fanfareJouee=true; sonFanfare();}}
+  } else {
+    ez.innerHTML='<div>'+etincelleSVG(false)+'</div>';
+    c.innerHTML='<p class="chapitre">Pour en savoir plus</p><h2>Pour en savoir plus</h2><p>Les sources des faits de ce livre — leurs noms seulement, sans liens. Les faits d\u2019histoire et d\u2019aujourd\u2019hui ont été vérifiés le 12 novembre 2026 ; les 4 futurs possibles sont des hypothèses publiées par des experts.</p><ul class="sources">'+B4.SOURCES.map(function(s){return "<li>"+ech(s)+"</li>";}).join("")+'</ul><p><button type="button" id="btn-revoir">Revoir le livre depuis le début</button> <button type="button" id="btn-sources-portail">← Retour au portail</button></p>';
+    ill.innerHTML='<svg viewBox="0 0 200 150" role="img" aria-label="Livre ouvert"><rect x="30" y="40" width="140" height="80" rx="6" fill="#FAF3E4" stroke="#8a5a2b" stroke-width="2"/><line x1="100" y1="40" x2="100" y2="120" stroke="#8a5a2b" stroke-width="2"/></svg><figcaption>Le livre se referme — l\u2019histoire reste dans ta tête.</figcaption>';
+    gz.innerHTML=gepetoHTML("Si tu veux vérifier un fait, demande à un adulte de t\u2019aider à retrouver ces sources.");
+    pz.innerHTML="";
+    var br=document.getElementById("btn-revoir"); if(br)br.addEventListener("click",function(){B4.goToPage(state,0); render();});
+    var bsp=document.getElementById("btn-sources-portail"); if(bsp)bsp.addEventListener("click",function(){window.retourPortail();});
+  }
+  var som=document.getElementById("sommaire");
+  if(!som.hidden)renderSommaire();
+  sauverProgres();
+}
+function renderSommaire(){
+  var som=document.getElementById("sommaire");
+  som.innerHTML="<h3>Sommaire — revoir un chapitre</h3>"+B4.FACTS.map(function(f,i){
+    return '<button type="button" data-page="'+i+'" class="'+(f.kind==="hypothese"?"hypo":"fait")+'">'+(state.validated[f.id]?"★ ":"☆ ")+ech(f.code)+" — "+ech(f.titre)+"</button>";
+  }).join("")+'<button type="button" data-page="'+B4.FACTS.length+'">La fin — le ciel des faits</button><button type="button" data-page="'+(B4.TOTAL_PAGES-1)+'">Pour en savoir plus</button>';
+  som.querySelectorAll("[data-page]").forEach(function(b){b.addEventListener("click",function(){B4.goToPage(state,parseInt(b.getAttribute("data-page"),10)); som.hidden=true; gesteFait=false; blocRougeChoisi=false; elizaDit=""; render();});});
+}
+function brancherGeste(f){
+  var zg=document.getElementById("zone-geste"), zc=document.getElementById("zone-choix"), fb=document.getElementById("feedback");
+  function afficherChoix(){
+    zc.innerHTML=f.question.choix.map(function(ch,i){return '<button type="button" class="choix" data-i="'+i+'">'+ech(ch)+"</button>";}).join("");
+    zc.querySelectorAll("[data-i]").forEach(function(b){b.addEventListener("click",function(){
+      var r=B4.answer(state,f.id,parseInt(b.getAttribute("data-i"),10));
+      fb.className="feedback "+(r.correct?"bon":"doux"); fb.textContent=r.message;
+      if(r.correct&&r.star)sonEtoile();
+      zc.querySelectorAll("[data-i]").forEach(function(x){var i=parseInt(x.getAttribute("data-i"),10); if(f.question.correct!==null&&i===f.question.correct)x.classList.add("bonne"); if(i===parseInt(b.getAttribute("data-i"),10)&&!r.correct)x.classList.add("mauvaise");});
+      cielHTML();
+      if(r.correct)render();
+    });});
+  }
+  if(f.geste==="eliza"&&!gesteFait){
+    zg.innerHTML="<p>Choisis un mot — ELIZA va te répondre en le reflétant :</p>"+B4.ELIZA_MOTS.map(function(m){return '<button type="button" class="choix" data-mot="'+m+'">'+ech(m)+"</button>";}).join("")+'<p id="eliza-rep" aria-live="polite"></p>';
+    zg.querySelectorAll("[data-mot]").forEach(function(b){b.addEventListener("click",function(){
+      elizaDit=B4.elizaRepond(b.getAttribute("data-mot"));
+      document.getElementById("eliza-rep").textContent=elizaDit+" (ELIZA ne comprend rien — elle répète, c\u2019est un miroir.)";
+      gesteFait=true; afficherChoix();
+    });});
+  } else if(f.geste==="shrdlu"&&!gesteFait){
+    zg.innerHTML='<p>Touche le bloc rouge, puis touche le bloc bleu :</p><div class="blocs"><button type="button" class="bloc rouge" id="bloc-rouge">Bloc rouge</button><button type="button" class="bloc bleu" id="bloc-bleu">Bloc bleu</button></div><p id="shrdlu-msg" aria-live="polite"></p>';
+    var br=document.getElementById("bloc-rouge"), bv=document.getElementById("bloc-bleu");
+    br.addEventListener("click",function(){blocRougeChoisi=true; br.classList.add("choisi"); document.getElementById("shrdlu-msg").textContent="Tu tiens le bloc rouge. Maintenant, touche le bloc vert.";});
+    bv.addEventListener("click",function(){
+      if(!blocRougeChoisi){document.getElementById("shrdlu-msg").textContent="D\u2019abord, touche le bloc rouge."; return;}
+      document.getElementById("shrdlu-msg").textContent="Le bloc rouge est posé sur le bloc bleu. Bravo, comme SHRDLU !";
+      gesteFait=true; sonEtoile(); afficherChoix();
+    });
+  } else {
+    afficherChoix();
+  }
+}
+function sauvegarder(patch){
+  try{
+    var brut=window.localStorage.getItem("hp-pont");
+    var ex=brut?JSON.parse(brut):{};
+    window.localStorage.setItem("hp-pont",JSON.stringify(B4.mergeSave(ex,patch)));
+  }catch(e){}
+}
+function terminer(){
+  try{
+    var d=new Date().toISOString().slice(0,10);
+    var brut=window.localStorage.getItem("hp-pont");
+    var ex=brut?JSON.parse(brut):{};
+    var fin=B4.markFinished(ex,d);
+    var s=B4.sky(state);
+    var rec=(fin.records&&fin.records.B4)?fin.records.B4:null;
+    if(!rec||s.total>rec.etoiles){fin=B4.mergeSave(fin,{records:{B4:{etoiles:s.total,date:d,futur:state.futur}}});}
+    window.localStorage.setItem("hp-pont",JSON.stringify(fin));
+  }catch(e){}
+}
+function sauverProgres(){
+  if(couvertureVisible)return;
+  try{
+    var s=B4.sky(state);
+    sauvegarder({progres:{B4:{page:state.page,etoiles:s.total,date:new Date().toISOString().slice(0,10)}}});
+  }catch(e){}
+}
+window.retourPortail=function(){
+  window.location.href="../portail/index.html";
+};
+document.getElementById("retour").addEventListener("click",function(){window.retourPortail();});
+document.getElementById("btn-pause").addEventListener("click",function(){mettrePause();});
+document.getElementById("btn-reprendre-pause").addEventListener("click",function(){reprendre();});
+document.getElementById("btn-pause-portail").addEventListener("click",function(){window.retourPortail();});
+document.getElementById("btn-next").addEventListener("click",function(){if(enPause||couvertureVisible)return; sonPage(); B4.nextPage(state); gesteFait=false; blocRougeChoisi=false; elizaDit=""; render();});
+document.getElementById("btn-prev").addEventListener("click",function(){if(enPause||couvertureVisible)return; sonPage(); B4.prevPage(state); gesteFait=false; blocRougeChoisi=false; elizaDit=""; render();});
+document.getElementById("btn-sommaire").addEventListener("click",function(){
+  var som=document.getElementById("sommaire"); som.hidden=!som.hidden; if(!som.hidden)renderSommaire();
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){if(enPause){reprendre();}else{mettrePause();}return;}
+  if(enPause||couvertureVisible)return;
+  if(e.key==="ArrowRight"){B4.nextPage(state); gesteFait=false; render();}
+  else if(e.key==="ArrowLeft"){B4.prevPage(state); gesteFait=false; render();}
+});
+var startX=null;
+document.addEventListener("touchstart",function(e){if(e.touches.length===1)startX=e.touches[0].clientX;},{passive:true});
+document.addEventListener("touchend",function(e){
+  if(enPause||couvertureVisible)return;
+  if(startX===null)return;
+  var dx=e.changedTouches[0].clientX-startX; startX=null;
+  if(dx<-50){B4.nextPage(state); gesteFait=false; render();}
+  else if(dx>50){B4.prevPage(state); gesteFait=false; render();}
+},{passive:true});
+try{
+  var d0=new Date().toISOString().slice(0,10);
+  var brut0=window.localStorage.getItem("hp-pont");
+  var ex0=brut0?JSON.parse(brut0):{};
+  window.localStorage.setItem("hp-pont",JSON.stringify(B4.markVisited(ex0,d0)));
+}catch(e){}
+render();
+(function initCouverture(){
+  var rec=recordB4(), pr=progresB4();
+  var ligne=document.getElementById("record-ligne");
+  if(ligne){
+    if(rec){ligne.textContent="Ton record : "+rec.etoiles+" / 19 étoiles, le "+rec.date+(rec.futur?" — ton futur préféré : "+rec.futur:"")+".";}
+    else if(pr&&pr.etoiles>0){ligne.textContent="Tu as déjà allumé "+pr.etoiles+" étoiles sur 19 — reprends où tu en étais !";}
+    else{ligne.textContent="Ton record : pas encore d'étoile — à toi de jouer !";}
+  }
+  var br=document.getElementById("btn-reprendre");
+  if(br&&pr&&pr.page>0){br.hidden=false;br.textContent="Reprendre à la page "+(pr.page+1)+" ("+pr.etoiles+" étoiles)";}
+  document.getElementById("btn-commencer").addEventListener("click",function(){ouvrirLivre(0);});
+  if(br)br.addEventListener("click",function(){var p=progresB4();ouvrirLivre(p?p.page:0);});
+  document.getElementById("btn-couverture-portail").addEventListener("click",function(){window.retourPortail();});
+})();
+})();
+</script>
+</body>
+</html>

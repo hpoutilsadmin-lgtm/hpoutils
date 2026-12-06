@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF3E4">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E3A5F">
+<title>F4 — La forêt des merveilles | HP Outils</title>
+<meta name="description" content="Traverse la forêt enchantée du grand nord du Québec : un labyrinthe qui se déplace pour te mélanger, trois énigmes, et au bout, le pôle Nord. 5 à 10 minutes de grand émerveillement.">
+<meta property="og:title" content="F4 — La forêt des merveilles">
+<meta property="og:description" content="Un labyrinthe qui se déplace, trois énigmes, et le pôle Nord au bout. Bats mon score !">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hp-outils.com/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="F4 — La forêt des merveilles">
+<meta name="twitter:description" content="Un labyrinthe qui se déplace, trois énigmes, et le pôle Nord au bout. Bats mon score !">
+<link rel="canonical" href="https://www.hp-outils.com/">
+<style>
+/* Palette fermée HP : #D9A860 #8A5A2B #C9973F #FAF3E4 #1E3A5F #C0392B — rien d'autre. */
+:root{
+  --or:#D9A860; --bois:#8A5A2B; --or-fonce:#C9973F; --creme:#FAF3E4;
+  --nuit:#1E3A5F; --rouge:#C0392B;
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+}
+*{box-sizing:border-box}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{margin:0;background:var(--nuit);color:var(--creme);
+  font-family:Georgia,"Times New Roman",serif;font-size:16px;line-height:1.5;min-height:100dvh}
+h1,h2,h3,.titre{font-family:"Trebuchet MS","Comic Sans MS","Chalkboard SE",sans-serif;letter-spacing:.5px}
+h1{font-size:26px;margin:8px 0 4px}
+h2{font-size:22px;margin:0 0 8px}
+h3{font-size:19px;margin:14px 0 6px}
+p{margin:8px 0}
+button{min-height:48px;min-width:48px;padding:12px 18px;font-size:17px;font-weight:700;
+  font-family:"Trebuchet MS","Comic Sans MS","Chalkboard SE",sans-serif;cursor:pointer;border-radius:12px;
+  border:3px solid var(--nuit);background:var(--or);color:var(--nuit);
+  box-shadow:4px 4px 0 rgba(30,58,95,.55);touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  transition:transform 140ms var(--ease-out),background-color 140ms ease,box-shadow 140ms var(--ease-out)}
+button:active{transform:scale(0.97);box-shadow:2px 2px 0 rgba(30,58,95,.55)}
+button:focus-visible{outline:4px solid var(--or-fonce);outline-offset:3px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.secondaire{background:var(--creme);color:var(--nuit)}
+button.danger{background:var(--rouge);color:var(--creme);border-color:var(--nuit)}
+@media (hover:hover) and (pointer:fine){button:hover{filter:brightness(1.06)}}
+a{color:var(--or)}
+/* --- Barre haute : portes visibles sans défiler --- */
+header.barre{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  padding:10px 12px calc(10px + env(safe-area-inset-top,0px));background:var(--bois);
+  border-bottom:3px solid var(--nuit)}
+header.barre .titre{font-size:19px;font-weight:700;color:var(--creme);flex:1 1 auto;min-width:120px}
+header.barre .hud{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pilule{background:var(--creme);color:var(--nuit);border:2px solid var(--nuit);border-radius:999px;
+  padding:6px 12px;font-size:15px;font-weight:700;font-family:"Trebuchet MS","Comic Sans MS",sans-serif;white-space:nowrap}
+.pilule b{color:var(--rouge)}
+header.barre a.retour,header.barre button.petit{min-height:48px;display:inline-flex;align-items:center;
+  padding:10px 14px;font-size:16px;font-weight:700;border-radius:12px;border:3px solid var(--nuit);
+  background:var(--creme);color:var(--nuit);text-decoration:none;box-shadow:3px 3px 0 rgba(30,58,95,.55);
+  font-family:"Trebuchet MS","Comic Sans MS",sans-serif;cursor:pointer}
+header.barre a.retour:active,header.barre button.petit:active{transform:scale(0.97)}
+.barre-chaleur{display:inline-block;vertical-align:middle;width:110px;height:16px;border:2px solid var(--nuit);border-radius:999px;background:var(--creme);overflow:hidden}
+.barre-chaleur>span{display:block;height:100%;background:var(--rouge);transition:width 250ms var(--ease-out)}
+main{max-width:720px;margin:0 auto;padding:12px 14px calc(28px + env(safe-area-inset-bottom,0px))}
+/* --- Accueil (héros 100svh) --- */
+#ecran-accueil{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.carte{background:var(--creme);color:var(--nuit);border:3px solid var(--nuit);border-radius:16px;
+  box-shadow:6px 6px 0 rgba(30,58,95,.4);padding:16px;margin:12px 0}
+.carte.bois{background:var(--bois);color:var(--creme)}
+.etiquette{display:inline-block;background:var(--rouge);color:var(--creme);border-radius:8px;
+  padding:2px 10px;font-size:14px;margin-right:6px;border:2px solid var(--nuit);
+  font-family:"Trebuchet MS","Comic Sans MS",sans-serif;font-weight:700}
+.etiquette.bleu{background:var(--nuit)}
+.etiquette.bois{background:var(--bois)}
+.portrait-gepeto{display:flex;gap:14px;align-items:center}
+.portrait-gepeto img{width:110px;height:118px;object-fit:cover;border-radius:14px;
+  border:3px solid var(--nuit);box-shadow:4px 4px 0 rgba(30,58,95,.4);background:var(--or);flex:none}
+.portrait-gepeto .parole{font-size:17px}
+.portrait-gepeto .parole b{color:var(--rouge)}
+.grand-bouton{width:100%;font-size:20px;padding:16px 18px;margin-top:10px}
+.liste-merveilles{margin:8px 0;padding-left:22px}
+.liste-merveilles li{margin:4px 0;font-size:16px}
+.note{font-size:14px;opacity:.92}
+/* --- Labyrinthe --- */
+#zone-jeu{display:none}
+#zone-jeu.visible{display:block}
+#labyrinthe{position:relative;width:100%;max-width:560px;margin:10px auto;aspect-ratio:1/1;
+  display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);
+  background:var(--creme);border:4px solid var(--nuit);border-radius:14px;
+  box-shadow:6px 6px 0 rgba(30,58,95,.4);overflow:hidden;touch-action:pan-y}
+#labyrinthe.fremit{animation:fremit 250ms var(--ease-out) 3}
+@keyframes fremit{0%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}100%{transform:translateX(0)}}
+.case{position:relative;border:0;background:var(--creme)}
+.case.mur-n{border-top:4px solid var(--bois)}
+.case.mur-e{border-right:4px solid var(--bois)}
+.case.mur-s{border-bottom:4px solid var(--bois)}
+.case.mur-o{border-left:4px solid var(--bois)}
+.case.change{animation:change-mur 900ms var(--ease-out)}
+@keyframes change-mur{0%{background:var(--or)}100%{background:var(--creme)}}
+.case .piece{position:absolute;inset:18%;border-radius:6px;display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;font-family:"Trebuchet MS","Comic Sans MS",sans-serif;color:var(--nuit)}
+.piece.canne{background:repeating-linear-gradient(45deg,var(--rouge) 0 6px,var(--creme) 6px 12px);
+  border:2px solid var(--nuit)}
+.piece.buche{background:var(--bois);color:var(--creme);border:2px solid var(--nuit);border-radius:999px}
+.piece.porte{background:var(--or-fonce);border:2px solid var(--nuit);font-size:15px}
+.piece.porte.ouverte{background:var(--or);opacity:.55}
+.piece.sortie{background:var(--nuit);color:var(--or);border:2px solid var(--or);font-size:18px;text-align:center;line-height:1}
+.joueur{position:absolute;inset:12%;border-radius:50%;z-index:3;
+  background:radial-gradient(circle at 35% 30%,var(--creme),var(--or) 55%,var(--or-fonce));
+  border:3px solid var(--nuit);box-shadow:0 0 0 3px rgba(217,168,96,.55);
+  display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:var(--nuit);
+  font-family:"Trebuchet MS","Comic Sans MS",sans-serif;
+  transition:left 180ms var(--ease-out),top 180ms var(--ease-out)}
+.joueur.bloque{animation:toc 160ms var(--ease-out)}
+@keyframes toc{0%{transform:translateX(0)}30%{transform:translateX(3px)}60%{transform:translateX(-3px)}100%{transform:translateX(0)}}
+/* --- Parole de Gepeto --- */
+.parole-gepeto{background:var(--bois);border:3px solid var(--nuit);border-radius:14px;
+  box-shadow:4px 4px 0 rgba(30,58,95,.4);padding:12px 16px;margin:12px 0;min-height:64px}
+.parole-gepeto b{color:var(--or)}
+/* --- Pavé directionnel --- */
+.pave{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,64px);gap:8px;
+  justify-content:center;margin:14px auto 6px}
+.pave button{font-size:24px;padding:0;display:flex;align-items:center;justify-content:center}
+.pave .haut{grid-column:2;grid-row:1}
+.pave .gauche{grid-column:1;grid-row:2}
+.pave .bas{grid-column:2;grid-row:2}
+.pave .droite{grid-column:3;grid-row:2}
+.aide-geste{text-align:center;font-size:14px;margin:4px 0 0}
+/* --- Modales : énigme, pause, fin --- */
+.voile{position:fixed;inset:0;z-index:40;background:rgba(30,58,95,.82);display:none;
+  align-items:flex-start;justify-content:center;padding:24px 12px;overflow-y:auto}
+.voile.visible{display:flex}
+.boite{background:var(--creme);color:var(--nuit);border:3px solid var(--nuit);border-radius:16px;
+  box-shadow:8px 8px 0 rgba(30,58,95,.5);padding:18px;max-width:560px;width:100%;margin:auto}
+.boite h2{margin-top:0}
+.boite .choix{display:block;width:100%;text-align:left;margin:8px 0;background:var(--creme);color:var(--nuit)}
+.boite .choix.bonne{background:var(--or)}
+.boite .choix.mauvaise{background:var(--rouge);color:var(--creme)}
+.scene-observation{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.scene-observation .objet{aspect-ratio:1/1;border:3px solid var(--nuit);border-radius:12px;background:var(--creme);
+  display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;text-align:center;
+  font-family:"Trebuchet MS","Comic Sans MS",sans-serif}
+.scene-observation .objet.canne{background:repeating-linear-gradient(45deg,var(--rouge) 0 8px,var(--creme) 8px 16px)}
+.scene-observation .objet.buche{background:var(--bois);color:var(--creme);border-radius:999px}
+.scene-observation .objet.sapin{background:var(--or);font-size:26px}
+.bilan{font-size:17px}
+.bilan li{margin:5px 0}
+.record-neuf{display:inline-block;background:var(--rouge);color:var(--creme);border-radius:8px;
+  padding:2px 10px;font-size:15px;border:2px solid var(--nuit);font-weight:700;
+  font-family:"Trebuchet MS","Comic Sans MS",sans-serif}
+/* --- Aurore boréale : le seul moment fort, à l'arrivée au pôle Nord --- */
+.aurore{height:110px;border-radius:14px;border:3px solid var(--nuit);margin:10px 0;overflow:hidden;position:relative;
+  background:linear-gradient(180deg,var(--nuit),var(--bois))}
+.aurore span{position:absolute;inset:-40% -10%;opacity:.85;
+  background:linear-gradient(100deg,transparent 20%,var(--or) 38%,var(--creme) 50%,var(--or-fonce) 62%,transparent 80%);
+  animation:aurore 900ms var(--ease-out) 1}
+@keyframes aurore{0%{transform:translateX(-70%) skewX(-12deg);opacity:0}100%{transform:translateX(0) skewX(-12deg);opacity:.85}}
+.cache{display:none !important}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  #labyrinthe.fremit{animation:none}
+}
+@media (max-width:420px){
+  h1{font-size:23px}
+  header.barre{padding:8px;gap:6px}
+  header.barre .titre{font-size:16px}
+  .pilule{font-size:14px;padding:4px 9px}
+  .portrait-gepeto img{width:88px;height:94px}
+  .pave{grid-template-columns:repeat(3,60px);grid-template-rows:repeat(2,60px)}
+  .barre-chaleur{width:70px}
+}
+</style>
+</head>
+<body>
+<header class="barre">
+  <a class="retour" href="../portail/index.html">← Retour au portail</a>
+  <span class="titre">F4 — La forêt des merveilles</span>
+  <span class="hud">
+    <span class="pilule">Score : <b id="hud-score">0</b></span>
+    <span class="pilule">Chaleur <span class="barre-chaleur" role="img" aria-label="Jauge de chaleur"><span id="hud-chaleur" style="width:100%"></span></span> <b id="hud-chaleur-txt">100</b></span>
+    <span class="pilule">Temps : <b id="hud-temps">0:00</b></span>
+    <button class="petit" id="btn-pause" type="button" aria-label="Mettre le jeu en pause">Pause</button>
+    <button class="petit" id="btn-son" type="button" aria-pressed="true" aria-label="Activer ou couper le son">Son : oui</button>
+  </span>
+</header>
+<main>
+  <!-- ============ ACCUEIL ============ -->
+  <section id="ecran-accueil" aria-label="Accueil du jeu">
+    <div class="carte">
+      <span class="etiquette">Fêtes · dès novembre</span>
+      <span class="etiquette bleu">5 à 10 minutes</span>
+      <span class="etiquette bois">Mène au pôle Nord</span>
+      <h1>La forêt des merveilles</h1>
+      <div class="portrait-gepeto">
+        <img src="assets/gepeto-tete.png" alt="Sir H. Gepeto, ton guide dans la forêt" width="110" height="118">
+        <p class="parole"><b>Sir H. Gepeto :</b> « Tu entres dans ma forêt enchantée, tout au nord du Québec. Elle se déplace pour te mélanger, alors garde ton sang-froid ! Trois portes, trois énigmes, et au bout : le pôle Nord. »</p>
+      </div>
+      <p>Avance au doigt, une case à la fois. Les arbres sont des <b>cannes de Noël</b> et des <b>bûches de gâteau</b> : croque-les pour te réchauffer et marquer des points. Mais attention : la forêt bouge, et le froid, lui, ne pardonne pas. Si ta chaleur tombe à zéro, tu deviens un bonhomme de neige !</p>
+      <ul class="liste-merveilles" id="liste-merveilles"></ul>
+      <p class="note" id="ligne-record">Ton record : 0 point. Une nouvelle forêt chaque jour — reviens demain, elle aura encore bougé !</p>
+      <button class="grand-bouton" id="btn-entrer" type="button">Entrer dans la forêt</button>
+      <p class="note">Sauvegarde sur cet appareil seulement (clé hp-pont). Rien ne part nulle part.</p>
+    </div>
+  </section>
+
+  <!-- ============ JEU ============ -->
+  <section id="zone-jeu" aria-label="La forêt">
+    <div class="parole-gepeto" id="parole" aria-live="polite"><b>Sir H. Gepeto :</b> « Avance, je te guide ! La première porte est quelque part par là… »</div>
+    <div id="labyrinthe" role="application" aria-label="Labyrinthe de la forêt des merveilles. Utilise les flèches pour avancer."></div>
+    <div class="pave" role="group" aria-label="Te déplacer">
+      <button class="haut" id="btn-haut" type="button" aria-label="Avancer vers le haut">↑</button>
+      <button class="gauche" id="btn-gauche" type="button" aria-label="Avancer vers la gauche">←</button>
+      <button class="bas" id="btn-bas" type="button" aria-label="Avancer vers le bas">↓</button>
+      <button class="droite" id="btn-droite" type="button" aria-label="Avancer vers la droite">→</button>
+    </div>
+    <p class="aide-geste">Tu peux aussi glisser ton doigt sur la forêt, ou utiliser les flèches du clavier.</p>
+    <div class="carte">
+      <h3>Ce que tu trouves dans la forêt</h3>
+      <p><b>Canne de Noël</b> (rayée rouge et blanche) : +50 points, +5 de chaleur. &nbsp; <b>Bûche de gâteau</b> (ronde et brune) : +100 points, +10 de chaleur.<br>
+      <b>Porte numérotée</b> (chiffre doré) : une énigme à résoudre pour passer. &nbsp; <b>Sortie</b> (étoile dorée) : le pôle Nord, après la 3<sup>e</sup> porte.<br>
+      La forêt bouge toute seule : un mur s'ouvre, un autre se ferme. Ça te coûte 5 de chaleur — alors ne traîne pas !</p>
+    </div>
+  </section>
+</main>
+
+<!-- ============ ÉNIGME ============ -->
+<div class="voile" id="voile-enigme" role="dialog" aria-modal="true" aria-labelledby="enigme-titre">
+  <div class="boite">
+    <h2 id="enigme-titre">Porte nº 1</h2>
+    <p id="enigme-sorte"></p>
+    <p id="enigme-question" style="font-size:18px"></p>
+    <div id="enigme-scene" class="scene-observation cache" aria-label="Scène à observer"></div>
+    <div id="enigme-choix"></div>
+    <p id="enigme-retour" aria-live="polite"></p>
+    <button class="secondaire" id="btn-fermer-enigme" type="button">Revenir dans la forêt</button>
+  </div>
+</div>
+
+<!-- ============ PAUSE ============ -->
+<div class="voile" id="voile-pause" role="dialog" aria-modal="true" aria-labelledby="pause-titre">
+  <div class="boite">
+    <h2 id="pause-titre">Pause</h2>
+    <p>La forêt t'attend. Ton temps est arrêté, ta chaleur ne bouge pas.</p>
+    <button id="btn-reprendre" type="button">Reprendre</button>
+    <button class="secondaire" id="btn-quitter-pause" type="button">Retour au portail</button>
+  </div>
+</div>
+
+<!-- ============ FIN ============ -->
+<div class="voile" id="voile-fin" role="dialog" aria-modal="true" aria-labelledby="fin-titre">
+  <div class="boite">
+    <div class="aurore cache" id="aurore" aria-hidden="true"><span></span></div>
+    <h2 id="fin-titre">Tu l'as fait !</h2>
+    <div id="fin-texte"></div>
+    <ul class="bilan" id="fin-bilan"></ul>
+    <p id="fin-record"></p>
+    <button id="btn-partager" type="button">Partager — bats mon score !</button>
+    <button class="secondaire" id="btn-rejouer" type="button">Rejouer — nouvelle forêt</button>
+    <a class="retour" href="../portail/index.html" style="display:inline-flex;min-height:48px;align-items:center;padding:10px 14px;font-size:16px;font-weight:700;border-radius:12px;border:3px solid var(--nuit);background:var(--creme);color:var(--nuit);text-decoration:none;font-family:'Trebuchet MS','Comic Sans MS',sans-serif">← Retour au portail</a>
+    <p class="note" id="fin-partage-retour" aria-live="polite"></p>
+  </div>
+</div>
+<script>
+/* =====================================================================
+   F4 — LOGIQUE PURE (aucun accès au DOM : testable en node, voir tests/)
+   Labyrinthe n×n. Murs horizontaux h[r][c] (r = 0..n, c = 0..n-1) :
+   h[r][c] vrai = mur entre (r-1,c) et (r,c). Murs verticaux v[r][c]
+   (r = 0..n-1, c = 0..n) : v[r][c] vrai = mur entre (r,c-1) et (r,c).
+   ===================================================================== */
+'use strict';
+var F4LOGIQUE = (function () {
+  var N = 9;
+  var DEPART = { r: 8, c: 0 };
+  var SORTIE = { r: 0, c: 8 };
+  var PORTES = [{ r: 6, c: 5, n: 1 }, { r: 3, c: 3, n: 2 }, { r: 1, c: 6, n: 3 }];
+  var INTERVALLE_DEPLACEMENT = [9, 7, 5]; /* une seule variable de difficulté : la forêt bouge de plus en plus vite */
+
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function graineDuJour(date) {
+    return date.getFullYear() * 10000 + (date.getMonth() + 1) * 100 + date.getDate();
+  }
+  function genererLabyrinthe(n, graine) {
+    var rng = mulberry32(graine);
+    var h = [], v = [], r, c;
+    for (r = 0; r <= n; r++) { h.push([]); for (c = 0; c < n; c++) h[r][c] = true; }
+    for (r = 0; r < n; r++) { v.push([]); for (c = 0; c <= n; c++) v[r][c] = true; }
+    var vu = [];
+    for (r = 0; r < n; r++) { vu.push([]); for (c = 0; c < n; c++) vu[r][c] = false; }
+    var pile = [{ r: 0, c: 0 }]; vu[0][0] = true;
+    while (pile.length) {
+      var t = pile[pile.length - 1];
+      var voisins = [];
+      if (t.r > 0 && !vu[t.r - 1][t.c]) voisins.push({ r: t.r - 1, c: t.c, mur: 'h', mr: t.r, mc: t.c });
+      if (t.r < n - 1 && !vu[t.r + 1][t.c]) voisins.push({ r: t.r + 1, c: t.c, mur: 'h', mr: t.r + 1, mc: t.c });
+      if (t.c > 0 && !vu[t.r][t.c - 1]) voisins.push({ r: t.r, c: t.c - 1, mur: 'v', mr: t.r, mc: t.c });
+      if (t.c < n - 1 && !vu[t.r][t.c + 1]) voisins.push({ r: t.r, c: t.c + 1, mur: 'v', mr: t.r, mc: t.c + 1 });
+      if (!voisins.length) { pile.pop(); continue; }
+      var ch = voisins[Math.floor(rng() * voisins.length)];
+      if (ch.mur === 'h') h[ch.mr][ch.mc] = false; else v[ch.mr][ch.mc] = false;
+      vu[ch.r][ch.c] = true; pile.push({ r: ch.r, c: ch.c });
+    }
+    return { h: h, v: v, n: n };
+  }
+  function peutPasser(lab, a, b) {
+    if (b.r === a.r - 1 && b.c === a.c) return !lab.h[a.r][a.c];
+    if (b.r === a.r + 1 && b.c === a.c) return !lab.h[a.r + 1][a.c];
+    if (b.r === a.r && b.c === a.c - 1) return !lab.v[a.r][a.c];
+    if (b.r === a.r && b.c === a.c + 1) return !lab.v[a.r][a.c + 1];
+    return false;
+  }
+  function chemin(lab, depart, arrivee, bloquees) {
+    /* BFS. bloquees : tableau "r,c" de cases interdites (portes verrouillées). */
+    var bloq = {};
+    (bloquees || []).forEach(function (k) { bloq[k] = true; });
+    var cle = function (p) { return p.r + ',' + p.c; };
+    if (bloq[cle(arrivee)]) return null;
+    var file = [depart], vu = {}, prec = {};
+    vu[cle(depart)] = true;
+    var dirs = [{ r: -1, c: 0 }, { r: 1, c: 0 }, { r: 0, c: -1 }, { r: 0, c: 1 }];
+    while (file.length) {
+      var t = file.shift();
+      if (t.r === arrivee.r && t.c === arrivee.c) {
+        var pas = [t], k = cle(t);
+        while (prec[k]) { t = prec[k]; pas.unshift(t); k = cle(t); }
+        return pas;
+      }
+      for (var i = 0; i < 4; i++) {
+        var s = { r: t.r + dirs[i].r, c: t.c + dirs[i].c };
+        if (s.r < 0 || s.r >= lab.n || s.c < 0 || s.c >= lab.n) continue;
+        if (vu[cle(s)] || bloq[cle(s)]) continue;
+        if (!peutPasser(lab, t, s)) continue;
+        vu[cle(s)] = true; prec[cle(s)] = t; file.push(s);
+      }
+    }
+    return null;
+  }
+  function deplacer(lab, pos, dir) {
+    var d = { haut: { r: -1, c: 0 }, bas: { r: 1, c: 0 }, gauche: { r: 0, c: -1 }, droite: { r: 0, c: 1 } }[dir];
+    if (!d) return null;
+    var s = { r: pos.r + d.r, c: pos.c + d.c };
+    if (s.r < 0 || s.r >= lab.n || s.c < 0 || s.c >= lab.n) return null;
+    if (!peutPasser(lab, pos, s)) return null;
+    return s;
+  }
+  function murEntre(p, q) {
+    if (q.r === p.r - 1) return { type: 'h', r: p.r, c: p.c };
+    if (q.r === p.r + 1) return { type: 'h', r: p.r + 1, c: p.c };
+    if (q.c === p.c - 1) return { type: 'v', r: p.r, c: p.c };
+    return { type: 'v', r: p.r, c: p.c + 1 };
+  }
+  function cheminSans(lab, depart, arrivee, murInterdit) {
+    /* BFS comme chemin(), mais sans jamais traverser murInterdit. */
+    var cle = function (p) { return p.r + ',' + p.c; };
+    var file = [depart], vu = {}, prec = {};
+    vu[cle(depart)] = true;
+    var dirs = [{ r: -1, c: 0 }, { r: 1, c: 0 }, { r: 0, c: -1 }, { r: 0, c: 1 }];
+    while (file.length) {
+      var t = file.shift();
+      if (t.r === arrivee.r && t.c === arrivee.c) {
+        var pas = [t], k = cle(t);
+        while (prec[k]) { t = prec[k]; pas.unshift(t); k = cle(t); }
+        return pas;
+      }
+      for (var i = 0; i < 4; i++) {
+        var s = { r: t.r + dirs[i].r, c: t.c + dirs[i].c };
+        if (s.r < 0 || s.r >= lab.n || s.c < 0 || s.c >= lab.n) continue;
+        if (vu[cle(s)]) continue;
+        var mur = murEntre(t, s);
+        if (mur.type === murInterdit.type && mur.r === murInterdit.r && mur.c === murInterdit.c) continue;
+        if (!peutPasser(lab, t, s)) continue;
+        vu[cle(s)] = true; prec[cle(s)] = t; file.push(s);
+      }
+    }
+    return null;
+  }
+  function deplacerLaForet(lab, joueur, sortie, portesVerrouillees, rng) {
+    /* La forêt se déplace : on ouvre un mur fermé au hasard, ce qui crée
+       un cycle ; on referme un mur ouvert pris sur ce cycle. Le labyrinthe
+       reste parfait (80 murs ouverts, tout connexe) : la sortie et la
+       prochaine porte restent toujours atteignables, par construction.
+       Vérification BFS en filet de sécurité avant de valider. */
+    var n = lab.n;
+    for (var essai = 0; essai < 40; essai++) {
+      var ouvrir = null, a = null, b = null;
+      if (rng() < 0.5) {
+        var r = 1 + Math.floor(rng() * (n - 1)), c = Math.floor(rng() * n);
+        if (!lab.h[r][c]) continue;
+        ouvrir = { type: 'h', r: r, c: c }; a = { r: r - 1, c: c }; b = { r: r, c: c };
+      } else {
+        var r2 = Math.floor(rng() * n), c2 = 1 + Math.floor(rng() * (n - 1));
+        if (!lab.v[r2][c2]) continue;
+        ouvrir = { type: 'v', r: r2, c: c2 }; a = { r: r2, c: c2 - 1 }; b = { r: r2, c: c2 };
+      }
+      if (ouvrir.type === 'h') lab.h[ouvrir.r][ouvrir.c] = false; else lab.v[ouvrir.r][ouvrir.c] = false;
+      var cycle = cheminSans(lab, a, b, ouvrir);
+      if (!cycle || cycle.length < 2) {
+        if (ouvrir.type === 'h') lab.h[ouvrir.r][ouvrir.c] = true; else lab.v[ouvrir.r][ouvrir.c] = true;
+        continue;
+      }
+      var idx = Math.floor(rng() * (cycle.length - 1));
+      var fermer = murEntre(cycle[idx], cycle[idx + 1]);
+      if (fermer.type === 'h') lab.h[fermer.r][fermer.c] = true; else lab.v[fermer.r][fermer.c] = true;
+      /* Filet de sécurité : la sortie reste atteignable (les portes hors
+         ordre ne bloquent jamais le passage, voir le jeu). */
+      var ok = chemin(lab, joueur, sortie, []) !== null;
+      if (ok) return { ouvrir: ouvrir, fermer: fermer };
+      if (ouvrir.type === 'h') lab.h[ouvrir.r][ouvrir.c] = true; else lab.v[ouvrir.r][ouvrir.c] = true;
+      if (fermer.type === 'h') lab.h[fermer.r][fermer.c] = false; else lab.v[fermer.r][fermer.c] = false;
+    }
+    return null;
+  }
+  function placerFriandises(lab, rng) {
+    /* 6 cannes (+50, +5 chaleur), 3 bûches (+100, +10 chaleur).
+       Jamais sur le départ, la sortie ni une porte. */
+    var interdites = {};
+    interdites[DEPART.r + ',' + DEPART.c] = true;
+    interdites[SORTIE.r + ',' + SORTIE.c] = true;
+    PORTES.forEach(function (p) { interdites[p.r + ',' + p.c] = true; });
+    var libres = [];
+    for (var r = 0; r < lab.n; r++) for (var c = 0; c < lab.n; c++) {
+      if (!interdites[r + ',' + c]) libres.push({ r: r, c: c });
+    }
+    for (var i = libres.length - 1; i > 0; i--) { var j = Math.floor(rng() * (i + 1)); var t = libres[i]; libres[i] = libres[j]; libres[j] = t; }
+    var friandises = {};
+    libres.slice(0, 6).forEach(function (p) { friandises[p.r + ',' + p.c] = 'canne'; });
+    libres.slice(6, 9).forEach(function (p) { friandises[p.r + ',' + p.c] = 'buche'; });
+    return friandises;
+  }
+  function calculerScore(ev) {
+    /* ev : {portesPremierCoup, cannes, buches, secondes, gagne} — un seul score, zéro bonus mort. */
+    var s = ev.portesPremierCoup * 300 + (ev.portes - ev.portesPremierCoup) * 150
+      + ev.cannes * 50 + ev.buches * 100;
+    if (ev.gagne) s += Math.max(0, 900 - ev.secondes * 2);
+    return s;
+  }
+  var ENIGMES = [
+    { n: 1, sorte: 'Énigme de Noël', question: 'Je suis rouge et blanche, je me tiens droite dans ton bas de Noël, et je fonds doucement dans ta bouche. Qui suis-je ?',
+      choix: ['La canne de Noël', 'Le bâton de ski', 'Le crayon rouge'], bonne: 0,
+      bravo: 'Une canne de Noël, bien sûr ! Tu croques dans la bonne réponse !',
+      rate: 'Non ! La forêt te regarde… essaie encore, tu vas la trouver.' },
+    { n: 2, sorte: 'Énigme de logique', question: 'Trois boîtes : une rouge, une bleue, une dorée. Dans la rouge, un train. Dans la bleue, une poupée. Dans la dorée, un tambour. Le lutin échange la rouge et la dorée, puis la bleue et la rouge. Dans quelle boîte est le train ?',
+      choix: ['La dorée', 'La bleue', 'La rouge'], bonne: 0,
+      bravo: 'Bien vu ! Le train a suivi les échanges jusqu’à la boîte dorée.',
+      rate: 'Non ! Refais les échanges doucement, boîte par boîte…' },
+    { n: 3, sorte: 'Énigme d’observation', question: 'Compte bien : combien de bûches de gâteau vois-tu dans cette clairière ?',
+      choix: ['5', '3', '7'], bonne: 0, scene: ['buche', 'canne', 'sapin', 'buche', 'canne', 'buche', 'sapin', 'buche', 'buche'],
+      bravo: 'Cinq bûches, exactement ! Tu as l’œil d’un vrai lutin observateur.',
+      rate: 'Non ! Recompte doucement, une bûche à la fois…' }
+  ];
+  var MERVEILLES = [
+    { porte: 1, nom: 'Le sapin géant de cannes', texte: 'Un sapin fait de cannes de Noël, grand comme une maison !' },
+    { porte: 2, nom: 'La clairière des bûches', texte: 'Des bûches de gâteau grosses comme des troncs, qui sentent bon le chocolat.' },
+    { porte: 3, nom: 'L’aurore boréale du pôle Nord', texte: 'Le ciel qui danse en or et en crème au-dessus du pôle Nord.' }
+  ];
+  var REPLIQUES_DEPLACEMENT = [
+    'La forêt bouge ! Elle te mélange, la coquine !',
+    'Les arbres changent de place… tiens-toi bien !',
+    'Oh ! La forêt a bougé. Tu te souviens encore du chemin, toi ?',
+    'La forêt se déplace pour te mélanger. Maligne, hein ?'
+  ];
+  var REPLIQUES_FREMISSEMENT = [
+    'Chut… la forêt frémit. Elle va bouger !',
+    'Tu entends ? Les arbres chuchotent… ça va bouger !'
+  ];
+  return {
+    N: N, DEPART: DEPART, SORTIE: SORTIE, PORTES: PORTES,
+    INTERVALLE_DEPLACEMENT: INTERVALLE_DEPLACEMENT,
+    mulberry32: mulberry32, graineDuJour: graineDuJour,
+    genererLabyrinthe: genererLabyrinthe, peutPasser: peutPasser,
+    chemin: chemin, deplacer: deplacer, deplacerLaForet: deplacerLaForet,
+    placerFriandises: placerFriandises, calculerScore: calculerScore,
+    ENIGMES: ENIGMES, MERVEILLES: MERVEILLES,
+    REPLIQUES_DEPLACEMENT: REPLIQUES_DEPLACEMENT,
+    REPLIQUES_FREMISSEMENT: REPLIQUES_FREMISSEMENT
+  };
+})();
+if (typeof window !== 'undefined') { window.F4LOGIQUE = F4LOGIQUE; }
+if (typeof module !== 'undefined' && module.exports) { module.exports = F4LOGIQUE; }
+</script>
+<script>
+/* =====================================================================
+   F4 — JEU (DOM). Sauvegarde : clé unique hp-pont, fusion, jamais
+   d'effacement. Visited/terminé, record, merveilles débloquées.
+   ===================================================================== */
+(function () {
+  if (typeof document === 'undefined') return;
+  var L = window.F4LOGIQUE;
+  var CLE = 'hp-pont';
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- sauvegarde ---------- */
+  function lireSauvegarde() {
+    try { return JSON.parse(window.localStorage.getItem(CLE) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function ecrireSauvegarde(s) {
+    try { window.localStorage.setItem(CLE, JSON.stringify(s)); } catch (e) { /* appareil sans stockage : le jeu continue */ }
+  }
+  function marquerVisite() {
+    var s = lireSauvegarde();
+    s.visited = s.visited || {}; s.visited.F4 = true;
+    if (typeof s.recordF4 !== 'number') s.recordF4 = 0;
+    if (!Array.isArray(s.merveillesF4)) s.merveillesF4 = [];
+    ecrireSauvegarde(s);
+  }
+
+  /* ---------- sons WebAudio : originaux, créés au premier geste ---------- */
+  var ctxAudio = null, sonOn = true;
+  function audio() {
+    if (!ctxAudio) { try { ctxAudio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } }
+    if (ctxAudio && ctxAudio.state === 'suspended') ctxAudio.resume();
+    return ctxAudio;
+  }
+  function note(freq, debut, duree, type, volume) {
+    if (!sonOn) return;
+    var c = audio(); if (!c) return;
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(freq, c.currentTime + debut);
+    g.gain.setValueAtTime(0.0001, c.currentTime + debut);
+    g.gain.exponentialRampToValueAtTime(volume || 0.18, c.currentTime + debut + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + debut + duree);
+    o.connect(g); g.connect(c.destination);
+    o.start(c.currentTime + debut); o.stop(c.currentTime + debut + duree + 0.05);
+  }
+  var sons = {
+    pas: function () { note(340, 0, 0.09, 'triangle', 0.12); },
+    bloque: function () { note(140, 0, 0.12, 'square', 0.08); },
+    friandise: function () { note(660, 0, 0.1, 'sine', 0.16); note(880, 0.08, 0.14, 'sine', 0.16); },
+    bouge: function () { note(220, 0, 0.35, 'sawtooth', 0.07); note(165, 0.1, 0.35, 'sawtooth', 0.07); },
+    bonne: function () { note(523, 0, 0.12, 'sine', 0.18); note(659, 0.1, 0.12, 'sine', 0.18); note(784, 0.2, 0.22, 'sine', 0.18); },
+    mauvaise: function () { note(392, 0, 0.16, 'triangle', 0.15); note(311, 0.14, 0.28, 'triangle', 0.15); },
+    victoire: function () { [523, 659, 784, 1047].forEach(function (f, i) { note(f, i * 0.13, 0.22, 'sine', 0.18); }); },
+    defaite: function () { [330, 294, 262, 196].forEach(function (f, i) { note(f, i * 0.16, 0.24, 'triangle', 0.13); }); }
+  };
+  document.addEventListener('pointerdown', function () { audio(); }, { once: true });
+  document.addEventListener('keydown', function () { audio(); }, { once: true });
+
+  /* ---------- état ---------- */
+  var etat = 'accueil';
+  var lab, rng, joueur, friandises, portesResolues, essaisPorte, premierCoup;
+  var score, chaleur, secondes, minuteur, coupsDepuisBouge, cannes, buches, enigmeCourante;
+  var grainePartie = 0, rejoues = 0;
+  var casesEls = {}, joueurEl = null;
+
+  /* ---------- accueil ---------- */
+  function afficherAccueil() {
+    var s = lireSauvegarde();
+    var rec = typeof s.recordF4 === 'number' ? s.recordF4 : 0;
+    $('ligne-record').textContent = rec > 0
+      ? 'Ton record : ' + rec + ' points. Une nouvelle forêt chaque jour — reviens demain, elle aura encore bougé !'
+      : 'Pas encore de record — ta première traversée t’attend ! Une nouvelle forêt chaque jour.';
+    var merveilles = Array.isArray(s.merveillesF4) ? s.merveillesF4 : [];
+    var html = '<li><b>Tes merveilles découvertes : ' + merveilles.length + ' / 3</b></li>';
+    L.MERVEILLES.forEach(function (m) {
+      var vue = merveilles.indexOf(m.nom) !== -1;
+      html += '<li>' + (vue ? '✦ ' + m.nom + ' — ' + m.texte : '· Une merveille à découvrir…') + '</li>';
+    });
+    $('liste-merveilles').innerHTML = html;
+  }
+
+  /* ---------- construction du labyrinthe ---------- */
+  function construireGrille() {
+    var zone = $('labyrinthe');
+    zone.innerHTML = ''; casesEls = {};
+    for (var r = 0; r < L.N; r++) {
+      for (var c = 0; c < L.N; c++) {
+        var d = document.createElement('div');
+        d.className = 'case'; d.id = 'case-' + r + '-' + c;
+        d.dataset.r = r; d.dataset.c = c;
+        zone.appendChild(d); casesEls[r + ',' + c] = d;
+      }
+    }
+    joueurEl = document.createElement('div');
+    joueurEl.className = 'joueur'; joueurEl.textContent = 'TU'; joueurEl.setAttribute('aria-label', 'Toi, dans la forêt');
+  }
+  function peindreMurs() {
+    for (var r = 0; r < L.N; r++) {
+      for (var c = 0; c < L.N; c++) {
+        var el = casesEls[r + ',' + c];
+        el.classList.toggle('mur-n', !!lab.h[r][c]);
+        el.classList.toggle('mur-e', !!lab.v[r][c + 1]);
+        el.classList.toggle('mur-s', !!lab.h[r + 1][c]);
+        el.classList.toggle('mur-o', !!lab.v[r][c]);
+      }
+    }
+  }
+  function peindrePieces() {
+    for (var k in casesEls) {
+      var el = casesEls[k];
+      var vieux = el.querySelector('.piece');
+      if (vieux) vieux.remove();
+    }
+    Object.keys(friandises).forEach(function (k) {
+      var p = document.createElement('div');
+      p.className = 'piece ' + (friandises[k] === 'canne' ? 'canne' : 'buche');
+      /* Forme seule, sans texte : à 360 px une étiquette déborderait de
+         la case. La légende sous la forêt dit ce que chaque forme vaut. */
+      p.setAttribute('aria-label', friandises[k] === 'canne' ? 'Canne de Noël : +50 points, +5 de chaleur' : 'Bûche de gâteau : +100 points, +10 de chaleur');
+      casesEls[k].appendChild(p);
+    });
+    L.PORTES.forEach(function (porte) {
+      var p = document.createElement('div');
+      var ouverte = portesResolues.indexOf(porte.n) !== -1;
+      p.className = 'piece porte' + (ouverte ? ' ouverte' : '');
+      p.textContent = ouverte ? '✓' : String(porte.n);
+      p.setAttribute('aria-label', 'Porte nº ' + porte.n + (ouverte ? ' ouverte' : ' : une énigme à résoudre'));
+      casesEls[porte.r + ',' + porte.c].appendChild(p);
+    });
+    var s = document.createElement('div');
+    s.className = 'piece sortie'; s.textContent = '★'; s.setAttribute('aria-label', 'Pôle Nord : la sortie');
+    casesEls[L.SORTIE.r + ',' + L.SORTIE.c].appendChild(s);
+  }
+  function placerJoueur() { casesEls[joueur.r + ',' + joueur.c].appendChild(joueurEl); }
+
+  /* ---------- HUD ---------- */
+  function majHud() {
+    $('hud-score').textContent = score;
+    $('hud-chaleur').style.width = Math.max(0, chaleur) + '%';
+    $('hud-chaleur-txt').textContent = Math.max(0, chaleur);
+    $('hud-temps').textContent = Math.floor(secondes / 60) + ':' + String(secondes % 60).padStart(2, '0');
+  }
+  function dire(texte) { $('parole').innerHTML = '<b>Sir H. Gepeto :</b> « ' + texte + ' »'; }
+
+  /* ---------- partie ---------- */
+  function demarrerPartie(nouvelleGraine) {
+    grainePartie = nouvelleGraine ? Math.floor(Math.random() * 1000000000) : L.graineDuJour(new Date());
+    rng = L.mulberry32(grainePartie);
+    lab = L.genererLabyrinthe(L.N, grainePartie);
+    joueur = { r: L.DEPART.r, c: L.DEPART.c };
+    friandises = L.placerFriandises(lab, rng);
+    portesResolues = []; essaisPorte = {}; premierCoup = 0;
+    score = 0; chaleur = 100; secondes = 0; coupsDepuisBouge = 0; cannes = 0; buches = 0;
+    marquerVisite();
+    construireGrille(); peindreMurs(); peindrePieces(); placerJoueur(); majHud();
+    $('ecran-accueil').classList.add('cache');
+    $('zone-jeu').classList.add('visible');
+    etat = 'jeu';
+    window.scrollTo(0, 0); /* l'accueil faisait 100svh : on revient en haut, sur la parole et la forêt */
+    dire('Avance, je te guide ! La première porte est quelque part par là…');
+    clearInterval(minuteur);
+    minuteur = setInterval(function () { if (etat === 'jeu') { secondes++; majHud(); } }, 1000);
+    document.title = 'F4 — La forêt des merveilles';
+  }
+  function portesVerrouilleesCle() {
+    var cles = [];
+    L.PORTES.forEach(function (p) { if (portesResolues.indexOf(p.n) === -1) cles.push(p.r + ',' + p.c); });
+    return cles;
+  }
+  function prochainePorte() {
+    for (var i = 0; i < L.PORTES.length; i++) if (portesResolues.indexOf(L.PORTES[i].n) === -1) return L.PORTES[i];
+    return null;
+  }
+  function intervalleBouge() { return L.INTERVALLE_DEPLACEMENT[Math.min(portesResolues.length, 2)]; }
+
+  function avancer(dir) {
+    if (etat !== 'jeu') return;
+    var cible = L.deplacer(lab, joueur, dir);
+    if (!cible) { sons.bloque(); joueurEl.classList.remove('bloque'); void joueurEl.offsetWidth; joueurEl.classList.add('bloque'); return; }
+    /* Porte verrouillée hors ordre : elle dort, on passe devant sans
+       pouvoir l'ouvrir — jamais de blocage (une porte ne rend jamais
+       la forêt impossible à traverser). */
+    var porteIci = null;
+    L.PORTES.forEach(function (p) { if (p.r === cible.r && p.c === cible.c) porteIci = p; });
+    /* Sortie : fermée tant que les 3 portes ne sont pas résolues. */
+    if (cible.r === L.SORTIE.r && cible.c === L.SORTIE.c && portesResolues.length < 3) {
+      sons.bloque();
+      dire('Le pôle Nord dort encore… résous les 3 portes et il s’ouvrira !');
+      return;
+    }
+    joueur = cible; placerJoueur(); sons.pas();
+    coupsDepuisBouge++;
+    var cle = joueur.r + ',' + joueur.c;
+    if (friandises[cle]) {
+      if (friandises[cle] === 'canne') { cannes++; score += 50; chaleur = Math.min(100, chaleur + 5); dire('Miam, une canne de Noël ! +50 points, et ça réchauffe !'); }
+      else { buches++; score += 100; chaleur = Math.min(100, chaleur + 10); dire('Une bûche de gâteau ! +100 points, et quelle chaleur douce…'); }
+      delete friandises[cle]; peindrePieces(); sons.friandise();
+    }
+    majHud();
+    /* La forêt frémit un coup avant de bouger. */
+    if (coupsDepuisBouge === intervalleBouge() - 1) {
+      $('labyrinthe').classList.add('fremit');
+      dire(L.REPLIQUES_FREMISSEMENT[Math.floor(Math.random() * L.REPLIQUES_FREMISSEMENT.length)]);
+      setTimeout(function () { $('labyrinthe').classList.remove('fremit'); }, 800);
+    }
+    if (coupsDepuisBouge >= intervalleBouge()) {
+      coupsDepuisBouge = 0;
+      var changement = L.deplacerLaForet(lab, joueur, L.SORTIE, portesVerrouilleesCle(), rng);
+      if (changement) {
+        peindreMurs();
+        chaleur -= 5;
+        [changement.ouvrir, changement.fermer].forEach(function (mur) {
+          var cellules = [];
+          if (mur.type === 'h') { cellules.push((mur.r - 1) + ',' + mur.c); if (mur.r < L.N) cellules.push(mur.r + ',' + mur.c); }
+          else { cellules.push(mur.r + ',' + (mur.c - 1)); if (mur.c < L.N) cellules.push(mur.r + ',' + mur.c); }
+          cellules.forEach(function (k) { var el = casesEls[k]; if (el) { el.classList.remove('change'); void el.offsetWidth; el.classList.add('change'); } });
+        });
+        sons.bouge();
+        dire(L.REPLIQUES_DEPLACEMENT[Math.floor(Math.random() * L.REPLIQUES_DEPLACEMENT.length)]);
+        majHud();
+        if (chaleur <= 0) { terminer(false, 'gel'); return; }
+      }
+    }
+    if (porteIci && portesResolues.indexOf(porteIci.n) === -1) {
+      if (porteIci.n === prochainePorte().n) { ouvrirEnigme(porteIci.n); return; }
+      dire('Cette porte dort encore… trouve d’abord la porte nº ' + prochainePorte().n + ' !');
+    }
+    if (joueur.r === L.SORTIE.r && joueur.c === L.SORTIE.c && portesResolues.length === 3) { terminer(true, ''); }
+  }
+
+  /* ---------- énigmes ---------- */
+  function ouvrirEnigme(n) {
+    var e = L.ENIGMES[n - 1];
+    enigmeCourante = n;
+    essaisPorte[n] = (essaisPorte[n] || 0) + 1;
+    $('enigme-titre').textContent = 'Porte nº ' + n + ' — ' + e.sorte;
+    $('enigme-sorte').textContent = e.sorte === 'Énigme d’observation'
+      ? 'Observe bien la clairière, puis réponds.'
+      : 'Sir H. Gepeto te pose une énigme…';
+    $('enigme-question').textContent = e.question;
+    $('enigme-retour').textContent = '';
+    var scene = $('enigme-scene');
+    scene.innerHTML = ''; scene.classList.add('cache');
+    if (e.scene) {
+      scene.classList.remove('cache');
+      e.scene.forEach(function (objet) {
+        var d = document.createElement('div');
+        d.className = 'objet ' + objet;
+        d.textContent = objet === 'buche' ? 'Bûche de gâteau' : objet === 'canne' ? 'Canne de Noël' : 'Sapin';
+        scene.appendChild(d);
+      });
+    }
+    var choix = $('enigme-choix');
+    choix.innerHTML = '';
+    e.choix.forEach(function (texte, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'choix'; b.textContent = texte;
+      b.addEventListener('click', function () { repondreEnigme(n, i, b); });
+      choix.appendChild(b);
+    });
+    etat = 'enigme';
+    $('voile-enigme').classList.add('visible');
+  }
+  function repondreEnigme(n, i, bouton) {
+    var e = L.ENIGMES[n - 1];
+    if (i === e.bonne) {
+      bouton.classList.add('bonne');
+      var premier = essaisPorte[n] === 1;
+      if (premier) { premierCoup++; score += 300; } else { score += 150; }
+      chaleur = Math.min(100, chaleur + 15); /* la porte ouverte te réchauffe */
+      majHud(); sons.bonne();
+      $('enigme-retour').textContent = e.bravo + ' (+15 de chaleur !)';
+      var merveille = L.MERVEILLES[n - 1];
+      var s = lireSauvegarde();
+      if (!Array.isArray(s.merveillesF4)) s.merveillesF4 = [];
+      if (s.merveillesF4.indexOf(merveille.nom) === -1) { s.merveillesF4.push(merveille.nom); ecrireSauvegarde(s); }
+      setTimeout(function () {
+        $('voile-enigme').classList.remove('visible');
+        portesResolues.push(n);
+        peindrePieces();
+        etat = 'jeu';
+        if (n < 3) dire('Porte nº ' + n + ' ouverte ! ' + merveille.texte + ' La porte nº ' + (n + 1) + ' t’attend…');
+        else dire('Les 3 portes sont ouvertes ! Le pôle Nord est tout là-bas, en haut à droite. Vas-y !');
+      }, 1100);
+    } else {
+      bouton.classList.add('mauvaise'); bouton.disabled = true;
+      chaleur -= 10; majHud(); sons.mauvaise();
+      $('enigme-retour').textContent = e.rate + ' (Ta chaleur baisse de 10… réchauffe-toi avec des cannes et des bûches !)';
+      if (chaleur <= 0) {
+        setTimeout(function () { $('voile-enigme').classList.remove('visible'); terminer(false, 'gel'); }, 900);
+      }
+    }
+  }
+  $('btn-fermer-enigme').addEventListener('click', function () {
+    $('voile-enigme').classList.remove('visible');
+    if (etat === 'enigme') etat = 'jeu';
+  });
+
+  /* ---------- fin ---------- */
+  function formaterTemps(s) { return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  function terminer(gagne, raison) {
+    clearInterval(minuteur);
+    etat = 'fin';
+    var s = lireSauvegarde();
+    var bilan = '';
+    if (gagne) {
+      var bonusTemps = Math.max(0, 900 - secondes * 2);
+      var total = L.calculerScore({ portes: 3, portesPremierCoup: premierCoup, cannes: cannes, buches: buches, secondes: secondes, gagne: true });
+      score = total;
+      s.visited = s.visited || {}; s.visited.F4 = true;
+      s.termine = s.termine || {}; s.termine.F4 = true;
+      var recordAvant = typeof s.recordF4 === 'number' ? s.recordF4 : 0;
+      var nouveauRecord = total > recordAvant;
+      if (nouveauRecord) s.recordF4 = total;
+      ecrireSauvegarde(s);
+      majHud();
+      sons.victoire();
+      $('aurore').classList.remove('cache');
+      $('fin-titre').textContent = 'Tu l’as fait — le pôle Nord !';
+      $('fin-texte').innerHTML = '<p><b>Sir H. Gepeto :</b> « Tu as traversé ma forêt qui bouge, résolu mes trois énigmes, et te voilà au pôle Nord, sous l’aurore boréale. Que du GRAND émerveillement, hein ? »</p>';
+      bilan = '<li><b>Score : ' + total + ' points</b></li>'
+        + '<li>Temps : ' + formaterTemps(secondes) + ' (bonus de rapidité : +' + bonusTemps + ')</li>'
+        + '<li>Énigmes du premier coup : ' + premierCoup + ' / 3</li>'
+        + '<li>Cannes croquées : ' + cannes + ' · Bûches dégustées : ' + buches + '</li>'
+        + '<li>Merveilles découvertes : ' + (Array.isArray(s.merveillesF4) ? s.merveillesF4.length : 0) + ' / 3</li>';
+      $('fin-record').innerHTML = nouveauRecord
+        ? '<span class="record-neuf">Nouveau record !</span> Ton ancien record était de ' + recordAvant + ' points.'
+        : 'Ton record reste de ' + recordAvant + ' points. Reviens demain : la forêt aura bougé !';
+    } else {
+      $('aurore').classList.add('cache');
+      $('fin-titre').textContent = 'Oh ! Bonhomme de neige !';
+      $('fin-texte').innerHTML = '<p><b>Sir H. Gepeto :</b> « Oh ! Tu es devenu un bonhomme de neige ! La forêt t’a gelé sur place. Reviens te réchauffer… et réessaie, la forêt t’attend ! »</p>';
+      bilan = '<li><b>Score : ' + score + ' points</b> (gardé pour ta prochaine tentative)</li>'
+        + '<li>Portes ouvertes : ' + portesResolues.length + ' / 3</li>'
+        + '<li>Cannes croquées : ' + cannes + ' · Bûches dégustées : ' + buches + '</li>'
+        + '<li>Temps passé dans la forêt : ' + formaterTemps(secondes) + '</li>';
+      $('fin-record').textContent = 'Ton record reste de ' + (typeof s.recordF4 === 'number' ? s.recordF4 : 0) + ' points.';
+      sons.defaite();
+    }
+    $('fin-bilan').innerHTML = bilan;
+    $('fin-partage-retour').textContent = '';
+    $('voile-fin').classList.add('visible');
+  }
+
+  /* ---------- partage ---------- */
+  $('btn-partager').addEventListener('click', function () {
+    var texte = 'J’ai traversé la forêt des merveilles en ' + formaterTemps(secondes)
+      + ' ! Mon score : ' + score + ' points. Bats mon score, si tu es game !';
+    var url = 'https://www.hp-outils.com/';
+    var retour = $('fin-partage-retour');
+    if (navigator.share) {
+      navigator.share({ title: 'La forêt des merveilles', text: texte, url: url })
+        .then(function () { retour.textContent = 'Partagé ! À ton ami de faire mieux…'; })
+        .catch(function () { retour.textContent = 'Partage annulé — ton score reste à toi !'; });
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texte + ' ' + url)
+        .then(function () { retour.textContent = 'Copié dans ton presse-papiers — colle-le où tu veux !'; })
+        .catch(function () { retour.textContent = texte; });
+    } else {
+      retour.textContent = texte + ' ' + url;
+    }
+  });
+  $('btn-rejouer').addEventListener('click', function () {
+    $('voile-fin').classList.remove('visible');
+    rejoues++;
+    demarrerPartie(true);
+  });
+
+  /* ---------- pause ---------- */
+  function mettrePause(auto) {
+    if (etat !== 'jeu') return;
+    etat = 'pause';
+    $('voile-pause').classList.add('visible');
+    if (auto) dire('Pause — la forêt t’attend patiemment.');
+  }
+  function reprendre() {
+    if (etat !== 'pause') return;
+    etat = 'jeu';
+    $('voile-pause').classList.remove('visible');
+  }
+  $('btn-pause').addEventListener('click', function () { if (etat === 'jeu') mettrePause(false); else if (etat === 'pause') reprendre(); });
+  $('btn-reprendre').addEventListener('click', reprendre);
+  $('btn-quitter-pause').addEventListener('click', function () { window.location.href = '../portail/index.html'; });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) mettrePause(true); });
+
+  /* ---------- son ---------- */
+  $('btn-son').addEventListener('click', function () {
+    sonOn = !sonOn;
+    this.textContent = 'Son : ' + (sonOn ? 'oui' : 'non');
+    this.setAttribute('aria-pressed', String(sonOn));
+    if (sonOn) sons.pas();
+  });
+
+  /* ---------- contrôles : pavé, glisser, clavier ---------- */
+  function lierDirection(id, dir) {
+    var b = $(id);
+    b.addEventListener('pointerdown', function (e) { e.preventDefault(); avancer(dir); });
+  }
+  lierDirection('btn-haut', 'haut'); lierDirection('btn-bas', 'bas');
+  lierDirection('btn-gauche', 'gauche'); lierDirection('btn-droite', 'droite');
+  var debutGlisse = null;
+  $('labyrinthe').addEventListener('pointerdown', function (e) { debutGlisse = { x: e.clientX, y: e.clientY }; });
+  $('labyrinthe').addEventListener('pointerup', function (e) {
+    if (!debutGlisse) return;
+    var dx = e.clientX - debutGlisse.x, dy = e.clientY - debutGlisse.y;
+    debutGlisse = null;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+    avancer(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'droite' : 'gauche') : (dy > 0 ? 'bas' : 'haut'));
+  });
+  document.addEventListener('keydown', function (e) {
+    if (etat !== 'jeu') return;
+    var dirs = { ArrowUp: 'haut', ArrowDown: 'bas', ArrowLeft: 'gauche', ArrowRight: 'droite', w: 'haut', s: 'bas', a: 'gauche', d: 'droite', W: 'haut', S: 'bas', A: 'gauche', D: 'droite' };
+    if (dirs[e.key]) { e.preventDefault(); avancer(dirs[e.key]); }
+    if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') mettrePause(false);
+  });
+
+  /* ---------- entrée ---------- */
+  $('btn-entrer').addEventListener('click', function () { demarrerPartie(false); });
+  afficherAccueil();
+  marquerVisite();
+})();
+</script>
+</body>
+</html>

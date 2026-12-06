@@ -1,0 +1,132 @@
+/* portail.css — FINAL, portail L'Étincelle — Fissure (3 déc. 2026).
+   Base : étape 7 (19 nov. 2026). Changements finaux :
+   - Palette fermée HP : #D9A860, #8A5A2B, #C9973F, #FAF3E4, #1E3A5F, #C0392B.
+     Le fond de page devient crème (#FAF3E4), la scène reste bleu nuit (#1E3A5F,
+     dans la palette) ; l'or #ffd66b ne subsiste que pour Étincelle elle-même
+     (apparence officielle Q66, décidée par HP) et le portrait Gepeto (vrai visuel).
+   - Correctif 360 px (3 déc. 2026) : à ≤ 480 px la scène abandonne la carte
+     absolue (cases de 54 px où le bouton « Jouer » de 69 px était tronqué en
+     « Joue ») et devient une liste empilée 1 colonne, zones pleine largeur,
+     boutons « Jouer » pleine largeur. Les personnages passent en rangée en
+     haut de la scène (enveloppe #personnages, transform neutralisé).
+   - Boutons : :active scale(0.97), transitions transform/opacity < 300 ms
+     ease-out ; survol derrière (hover:hover) and (pointer:fine) ; champs 16 px ;
+     zones sûres (viewport-fit=cover dans index.html).
+   Standard confort HP (3 formats) : boutons ≥ 48 px, textes ≥ 12,5 px,
+   1 colonne à 360 px, 2 colonnes à 768 px, multi-colonnes à 1920 px.
+   Mouvement réduit : animations coupées, traversées instantanées (règle Q84). */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+* { box-sizing: border-box; }
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+html, body { margin: 0; background: #FAF3E4; color: #1E3A5F; font: 16px/1.5 system-ui, sans-serif; }
+body { padding: 0 14px calc(28px + env(safe-area-inset-bottom, 0px)); }
+header { padding: 12px 2px; border-bottom: 2px solid #C9973F; }
+header h1 { font-size: 20px; margin: 0 0 6px; color: #8A5A2B; }
+header p { margin: 4px 0; font-size: 13px; line-height: 1.5; }
+h2 { font-size: 18px; margin: 16px 0 8px; color: #8A5A2B; }
+.etiquette { display: inline-block; background: #D9A860; color: #1E3A5F; font-weight: 700;
+  font-size: 12.5px; padding: 2px 6px; border-radius: 4px; margin-right: 6px; }
+.note { font-size: 13px; line-height: 1.5; opacity: .85; }
+.note code { background: #1E3A5F; color: #FAF3E4; padding: 2px 6px; border-radius: 4px; }
+#score { font-size: 14px; font-weight: 700; background: #D9A860; color: #1E3A5F;
+  padding: 10px 12px; border-radius: 8px; border: 2px solid #C9973F; }
+.bar-haut, .bar { display: flex; flex-wrap: wrap; gap: 8px; margin: .6em 0; }
+
+/* Étape 7 (19 nov. 2026) : scène plus haute — une 4e rangée (T1, top 82 % + haut. 16 %)
+   sous les 3 rangées existantes. Les positions des zones sont en % : rien ne bouge. */
+#scene { position: relative; width: 100%; height: 86vh; min-height: 540px; overflow: hidden;
+  border: 2px solid #C9973F; border-radius: 16px; background: #1E3A5F; margin-top: 12px; }
+.zone { position: absolute; border: 2px dashed #C9973F; border-radius: 12px; color: #FAF3E4;
+  background: rgba(217, 168, 96, .12);
+  padding: 8px; font-size: 13px; line-height: 1.4; box-sizing: border-box; overflow: auto; }
+.zone b { display: block; font-size: 13.5px; }
+.zone.hub { border-style: solid; border-color: #D9A860; }
+.zone.jouable { border-style: solid; border-color: #D9A860; background: rgba(217, 168, 96, .18); }
+.zone details { font-size: 12.5px; margin-top: 4px; }
+.zone summary { cursor: pointer; min-height: 24px; }
+.note-lieu { display: block; font-size: 12.5px; opacity: .8; margin-top: 4px; }
+#personnages { position: absolute; inset: 0; pointer-events: none; }
+.personnage { position: absolute; left: 0; top: 0; will-change: transform; text-align: center; }
+.personnage img { display: block; width: 72px; height: 72px; object-fit: contain; }
+.personnage .nom { font-size: 12.5px; color: #FAF3E4; background: rgba(30, 58, 95, .85); padding: 2px 6px; border-radius: 4px; }
+
+.btn-jouer { display: inline-block; min-height: 48px; line-height: 48px; padding: 0 12px; margin-top: 8px;
+  background: #D9A860; color: #1E3A5F; border-radius: 8px; font-weight: 700; font-size: 13.5px; text-decoration: none;
+  transition: transform 150ms var(--ease-out); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.btn-jouer:active { transform: scale(0.97); }
+
+#ponts { margin-top: 16px; }
+.etapes { list-style: none; margin: .4em 0; padding: 0; display: grid; gap: 8px; }
+.etapes button { width: 100%; text-align: left; }
+.etapes button[aria-current="true"] { border-color: #C0392B; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; margin: .6em 0; }
+#sc { width: 100%; max-height: 68vh; display: block; border: 1px solid #C9973F; border-radius: 16px; background: #1E3A5F; }
+#st { min-height: 1.6em; margin: .6em 0; font-size: 13px; }
+#res { font-family: ui-monospace, monospace; font-size: 13px; word-break: break-word; }
+
+#fun-defi, #fun-table { font-size: 13.5px; }
+#fun-table .n { font-size: 13px; }
+#fun-souvenir img { width: 100%; border-radius: 10px; border: 2px solid #8A5A2B; margin-top: 8px; }
+
+#progression ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+#progression li { font-size: 13px; padding: 8px 10px; border: 1px solid #C9973F; border-radius: 8px; background: #FAF3E4; }
+#progression li.visite { border-color: #8A5A2B; border-width: 2px; background: #D9A860; color: #1E3A5F; }
+
+/* Correctif d'hôte (module ME01-C verbatim, jamais modifié) : la légende des
+   dessins est à 12 px dans CSS_DESSINS ; le standard HP exige ≥ 12,5 px. */
+#decor-fetes .dessins-grille figcaption { font-size: 12.5px; }
+
+button { font: inherit; min-height: 48px; min-width: 48px; padding: 10px 14px; font-size: 14px;
+  background: #D9A860; color: #1E3A5F; border: 2px solid #8A5A2B; border-radius: 8px; font-weight: 700; cursor: pointer;
+  transition: transform 150ms var(--ease-out); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+button:active { transform: scale(0.97); }
+button[aria-pressed="true"] { background: #8A5A2B; color: #FAF3E4; }
+@media (hover: hover) and (pointer: fine) {
+  button:hover, .btn-jouer:hover { filter: brightness(1.06); }
+}
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #C0392B; outline-offset: 2px; }
+input, textarea, select { font-size: 16px; }
+#controles { padding: 12px 0; display: flex; flex-wrap: wrap; gap: 8px; }
+#etat { font-size: 13px; }
+#etat code { background: #1E3A5F; color: #FAF3E4; padding: 2px 6px; border-radius: 4px; }
+
+/* 360 px — téléphone : 1 colonne, scène en liste empilée (correctif 3 déc. 2026).
+   Les zones absolues en % donnaient des cases de 54 px où le bouton « Jouer »
+   (69 px) était tronqué en « Joue » : en liste, chaque zone est pleine largeur
+   et son bouton « Jouer » aussi. Les personnages passent en rangée en haut. */
+@media (max-width: 480px) {
+  body { padding: 0 10px calc(24px + env(safe-area-inset-bottom, 0px)); }
+  #scene { display: flex; flex-direction: column; gap: 8px; height: auto; min-height: 0;
+    overflow: visible; padding: 8px; }
+  #personnages { position: static; order: -1; display: flex; gap: 8px; justify-content: center;
+    pointer-events: auto; padding: 4px 0; }
+  .personnage { position: static; transform: none !important; flex: 1 1 0; min-width: 0; }
+  .personnage .nom { display: block; overflow-wrap: break-word; }
+  .zone { position: static !important; width: auto !important; height: auto !important;
+    overflow: visible; flex: 0 0 auto; }
+  .btn-jouer { display: block; width: 100%; text-align: center; }
+  #vieilles-consoles { display: none; } /* vignette B1 masquée sur téléphone (nuance ME01-D) */
+}
+
+/* 768 px — tablette : 2 colonnes pour les étapes et la progression. */
+@media (min-width: 768px) {
+  .etapes { grid-template-columns: 1fr 1fr; }
+  #progression ul { grid-template-columns: 1fr 1fr; }
+}
+
+/* 1920 px — bureau : page centrée, 3 colonnes pour les étapes et la progression. */
+@media (min-width: 1200px) {
+  body { max-width: 1100px; margin: 0 auto; }
+  .etapes { grid-template-columns: 1fr 1fr 1fr; }
+  #progression ul { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

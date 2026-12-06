@@ -3,98 +3,112 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"/>
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF3E4"/>
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E3A5F"/>
 <title>Cherche &amp; Trouve — Édition des Fêtes</title>
-<meta name="description" content="Jeu d'observation des Fêtes : trouve un chocolat chaud, une décoration, compte 5 lumières dehors — et attention, l'étincelle bloque des touches en rigolant.">
 <style>
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{margin:0;padding:0;}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#FFF6E5;color:#16213A;touch-action:manipulation;}
-#app{max-width:560px;margin:0 auto;padding:16px 16px 48px;min-height:100vh;}
+html{overscroll-behavior:none;-webkit-text-size-adjust:100%;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#FAF3E4;color:#1E3A5F;touch-action:manipulation;}
+button,a,[role="button"]{touch-action:manipulation;}
+button,[role="button"]{user-select:none;-webkit-user-select:none;}
+#app{max-width:560px;margin:0 auto;padding:16px 16px 48px;min-height:100vh;min-height:100dvh;}
 .ecran{display:none;}
-.ecran.actif{display:block;animation:apparition .25s ease;}
+.ecran.actif{display:block;animation:apparition .25s var(--ease-out);}
 @keyframes apparition{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
 h1{font-size:2rem;text-align:center;line-height:1.15;margin:12px 0;}
-h1 .accent{color:#D90429;}
-.estampille-fetes{display:inline-block;margin:8px 0 10px;padding:6px 16px;border:3px solid #D90429;border-radius:8px;color:#D90429;background:#FFF7F0;font-weight:800;font-size:18px;letter-spacing:.06em;text-transform:uppercase;transform:rotate(-3deg);box-shadow:0 2px 0 rgba(217,4,41,.25)}
+h1 .accent{color:#C0392B;}
+.estampille-fetes{display:inline-block;margin:8px 0 10px;padding:6px 16px;border:3px solid #C0392B;border-radius:8px;color:#C0392B;background:#FAF3E4;font-weight:800;font-size:18px;letter-spacing:.06em;text-transform:uppercase;transform:rotate(-3deg);box-shadow:0 2px 0 rgba(192,57,43,.25)}
 .tagline{text-align:center;font-size:1.25rem;font-weight:700;margin:4px 0 12px;}
 .pitch{text-align:center;font-size:1.05rem;margin-bottom:28px;line-height:1.5;}
 .logo{font-size:4rem;text-align:center;}
 h2{font-size:1.5rem;margin:18px 0 10px;}
 h3{font-size:1.15rem;margin:18px 0 8px;}
-h3 small{font-weight:400;color:#5A6B8C;}
-.btn-big{display:block;width:100%;min-height:72px;font-size:1.35rem;font-weight:800;border:3px solid #16213A;border-radius:18px;margin:14px 0;cursor:pointer;font-family:inherit;}
-.btn-go{background:#FFC300;color:#16213A;}
+h3 small{font-weight:400;color:#8A5A2B;}
+.btn-big{display:block;width:100%;min-height:72px;font-size:1.35rem;font-weight:800;border:3px solid #1E3A5F;border-radius:18px;margin:14px 0;cursor:pointer;font-family:inherit;transition:transform 120ms var(--ease-out);}
+.btn-big:active,.choix:active,#btn-indice:active{transform:scale(.97);}
+a.btn-big{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;}
+.btn-go{background:#D9A860;color:#1E3A5F;}
 .btn-go:active{transform:scale(.97);}
-.btn-second{background:#fff;color:#16213A;}
-.btn-lien{background:none;border:none;color:#2A6FDB;font-size:1rem;text-decoration:underline;cursor:pointer;padding:10px;font-family:inherit;}
-.erreur{color:#D90429;font-weight:700;text-align:center;}
+.btn-second{background:#FAF3E4;color:#1E3A5F;}
+.btn-lien{background:none;border:none;color:#1E3A5F;font-size:1rem;text-decoration:underline;cursor:pointer;padding:10px;font-family:inherit;min-height:48px;display:inline-flex;align-items:center;justify-content:center;}
+/* Retour au portail — contrat Méga Jeux (3 déc. 2026) : visible sans défiler, en haut de chaque écran. */
+.barre-retour{margin:0 0 4px;}
+.btn-retour{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border:3px solid #1E3A5F;border-radius:999px;background:#FAF3E4;color:#1E3A5F;font-weight:800;font-size:1rem;text-decoration:none;font-family:inherit;}
+.btn-retour:active{transform:scale(.97);}
+.erreur{color:#C0392B;font-weight:700;text-align:center;}
 .grille{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-.choix{border:3px solid #16213A;border-radius:14px;background:#fff;padding:14px 8px;font-size:1.05rem;font-weight:700;cursor:pointer;text-align:center;font-family:inherit;color:#16213A;}
+.choix{border:3px solid #1E3A5F;border-radius:14px;background:#FAF3E4;padding:14px 8px;font-size:1.05rem;font-weight:700;cursor:pointer;text-align:center;font-family:inherit;color:#1E3A5F;min-height:48px;transition:transform 120ms var(--ease-out);}
 .choix .e{font-size:1.8rem;display:block;margin-bottom:4px;}
-.choix.sel{background:#16213A;color:#fff;}
+.choix.sel{background:#1E3A5F;color:#FAF3E4;}
 .rangee{display:flex;gap:10px;}
 .rangee .choix{flex:1;}
-.diff-desc{text-align:center;color:#5A6B8C;font-size:.95rem;min-height:1.4em;margin-top:6px;}
+.diff-desc{text-align:center;color:#8A5A2B;font-size:.95rem;min-height:1.4em;margin-top:6px;}
 #noms-joueurs{margin-top:10px;display:grid;gap:8px;}
-#noms-joueurs input{font-size:1.1rem;padding:12px;border:3px solid #16213A;border-radius:12px;width:100%;font-family:inherit;}
+#noms-joueurs input{font-size:1.1rem;padding:12px;border:3px solid #1E3A5F;border-radius:12px;width:100%;font-family:inherit;}
 .regles{list-style:none;padding:0;margin:0 0 8px;}
-.regles li{background:#fff;border:2px solid #16213A;border-radius:12px;padding:12px;margin-bottom:10px;font-size:1.02rem;line-height:1.45;}
-.regles.securite li{border-color:#D90429;background:#FFF0F0;}
-.alerte-route{background:#D90429;color:#fff;font-weight:700;border-radius:12px;padding:12px;margin:12px 0;font-size:1.02rem;line-height:1.4;}
-.hud-ligne{display:flex;gap:8px;margin-bottom:8px;}
-.chip{background:#16213A;color:#fff;border-radius:999px;padding:8px 14px;font-weight:800;font-size:.95rem;}
-.chip.joueur{background:#2A9D48;}
+.regles li{background:#FAF3E4;border:2px solid #1E3A5F;border-radius:12px;padding:12px;margin-bottom:10px;font-size:1.02rem;line-height:1.45;}
+.regles.securite li{border-color:#C0392B;background:rgba(192,57,43,.08);}
+.alerte-route{background:#C0392B;color:#FAF3E4;font-weight:700;border-radius:12px;padding:12px;margin:12px 0;font-size:1.02rem;line-height:1.4;}
+.hud-ligne{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;}
+.chip{background:#1E3A5F;color:#FAF3E4;border-radius:999px;padding:8px 14px;font-weight:800;font-size:.95rem;}
+.chip.joueur{background:#8A5A2B;}
 .scores{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
-.score-chip{background:#fff;border:2px solid #16213A;border-radius:999px;padding:6px 12px;font-weight:700;font-size:.9rem;}
-.score-chip.moi{background:#FFC300;}
-.carte{background:#fff;border:4px solid #16213A;border-radius:22px;padding:20px 16px;text-align:center;margin-bottom:16px;box-shadow:0 6px 0 #16213A;}
-.carte.finale{border-color:#D90429;box-shadow:0 6px 0 #D90429;}
-.carte-cat{display:inline-block;background:#EAF0FF;border-radius:999px;padding:6px 14px;font-weight:800;margin-bottom:10px;}
-.carte.finale .carte-cat{background:#FFE0E0;}
-.carte-titre{font-size:1.1rem;font-weight:800;letter-spacing:2px;color:#5A6B8C;}
-.carte.finale .carte-titre{color:#D90429;}
+.score-chip{background:#FAF3E4;border:2px solid #1E3A5F;border-radius:999px;padding:6px 12px;font-weight:700;font-size:.9rem;}
+.score-chip.moi{background:#D9A860;}
+.carte{background:#FAF3E4;border:4px solid #1E3A5F;border-radius:22px;padding:20px 16px;text-align:center;margin-bottom:16px;box-shadow:0 6px 0 #1E3A5F;}
+.carte.finale{border-color:#C0392B;box-shadow:0 6px 0 #C0392B;}
+.carte-cat{display:inline-block;background:rgba(30,58,95,.12);border-radius:999px;padding:6px 14px;font-weight:800;margin-bottom:10px;}
+.carte.finale .carte-cat{background:rgba(192,57,43,.12);}
+.carte-titre{font-size:1.1rem;font-weight:800;letter-spacing:2px;color:#8A5A2B;}
+.carte.finale .carte-titre{color:#C0392B;}
 .carte-texte{font-size:1.65rem;font-weight:800;line-height:1.3;margin:10px 0 14px;min-height:3.4em;display:flex;align-items:center;justify-content:center;}
-.chrono{display:inline-block;background:#FFC300;border:3px solid #16213A;border-radius:18px;font-size:3.2rem;font-weight:900;padding:4px 26px;font-variant-numeric:tabular-nums;min-width:170px;}
-.chrono.danger{background:#D90429;color:#fff;animation:pulse .5s infinite alternate;}
+.chrono{display:inline-block;background:#D9A860;border:3px solid #1E3A5F;border-radius:18px;font-size:3.2rem;font-weight:900;padding:4px 26px;font-variant-numeric:tabular-nums;min-width:170px;}
+.chrono.danger{background:#C0392B;color:#FAF3E4;animation:pulse .5s infinite alternate;}
 @keyframes pulse{from{transform:scale(1);}to{transform:scale(1.08);}}
-.btn-bingo{display:block;width:100%;min-height:100px;font-size:2.1rem;font-weight:900;background:#2A9D48;color:#fff;border:4px solid #16213A;border-radius:22px;box-shadow:0 6px 0 #16213A;cursor:pointer;margin:6px 0 4px;font-family:inherit;}
+.btn-bingo{display:block;width:100%;min-height:100px;font-size:2.1rem;font-weight:900;background:#8A5A2B;color:#FAF3E4;border:4px solid #1E3A5F;border-radius:22px;box-shadow:0 6px 0 #1E3A5F;cursor:pointer;margin:6px 0 4px;font-family:inherit;transition:transform 120ms var(--ease-out),box-shadow 120ms var(--ease-out);}
 .btn-bingo:active{transform:translateY(4px);box-shadow:none;}
 .sous-boutons{display:flex;justify-content:space-between;}
 .confirm-msg{font-weight:800;align-self:center;padding:0 6px;}
-.overlay{position:fixed;inset:0;background:rgba(10,14,30,.82);display:none;align-items:center;justify-content:center;z-index:50;padding:24px;}
+.overlay{position:fixed;inset:0;background:rgba(30,58,95,.85);display:none;align-items:center;justify-content:center;z-index:50;padding:24px;}
 .overlay.show{display:flex;}
-.overlay-msg{background:#fff;border:4px solid #16213A;border-radius:22px;padding:28px;font-size:1.9rem;font-weight:900;text-align:center;line-height:1.4;animation:pop .25s ease;max-width:440px;}
-@keyframes pop{from{transform:scale(.8);}to{transform:scale(1);}}
-.podium-ligne{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid #16213A;border-radius:14px;padding:12px 16px;margin-bottom:10px;font-size:1.25rem;font-weight:800;}
-.podium-ligne.premier{background:#FFC300;}
+.overlay-msg{background:#FAF3E4;border:4px solid #1E3A5F;border-radius:22px;padding:28px;font-size:1.9rem;font-weight:900;text-align:center;line-height:1.4;animation:pop .25s var(--ease-out);max-width:440px;}
+@keyframes pop{from{transform:scale(.95);opacity:0;}to{transform:scale(1);opacity:1;}}
+.podium-ligne{display:flex;align-items:center;gap:12px;background:#FAF3E4;border:3px solid #1E3A5F;border-radius:14px;padding:12px 16px;margin-bottom:10px;font-size:1.25rem;font-weight:800;}
+.podium-ligne.premier{background:#D9A860;}
 .podium-medaille{font-size:2rem;}
 .podium-score{margin-left:auto;font-variant-numeric:tabular-nums;}
-.fin-note{text-align:center;color:#5A6B8C;margin:8px 0 4px;}
-.version-badge{display:inline-block;background:#EAF0FF;border-radius:999px;padding:4px 14px;font-size:.9rem;font-weight:700;color:#5A6B8C;}
+.fin-note{text-align:center;color:#8A5A2B;margin:8px 0 4px;}
+.version-badge{display:inline-block;background:rgba(30,58,95,.12);border-radius:999px;padding:4px 14px;font-size:.9rem;font-weight:700;color:#8A5A2B;}
 /* ===== v1.1 — Mode Sprint ⚡ ===== */
-body.sprint .carte{border-color:#E8590C;box-shadow:0 6px 0 #E8590C;}
-body.sprint .btn-bingo{background:#E8590C;}
-body.sprint .btn-go{background:#FF922B;}
-.carte-bonus{border-color:#FAB005 !important;box-shadow:0 6px 0 #B8860B !important;}
-.carte-bonus .carte-cat{background:#FFF3BF;}
-.chrono-global{display:inline-block;background:#E8590C;color:#fff;border:3px solid #16213A;border-radius:18px;font-size:2.4rem;font-weight:900;padding:4px 22px;font-variant-numeric:tabular-nums;min-width:150px;text-align:center;}
+body.sprint .carte{border-color:#8A5A2B;box-shadow:0 6px 0 #8A5A2B;}
+body.sprint .btn-bingo{background:#8A5A2B;}
+body.sprint .btn-go{background:#C9973F;}
+.carte-bonus{border-color:#C9973F !important;box-shadow:0 6px 0 #8A5A2B !important;}
+.carte-bonus .carte-cat{background:rgba(217,168,96,.25);}
+.chrono-global{display:inline-block;background:#8A5A2B;color:#FAF3E4;border:3px solid #1E3A5F;border-radius:18px;font-size:2.4rem;font-weight:900;padding:4px 22px;font-variant-numeric:tabular-nums;min-width:150px;text-align:center;}
 #chrono-sprint[hidden]{display:none;}
-.chrono-global.danger{background:#D90429;animation:pulse .5s infinite alternate;}
-.chip-combo{background:#E8590C;display:none;}
-.chip-combo.visible{display:inline-block;animation:pop .3s ease;}
+.chrono-global.danger{background:#C0392B;animation:pulse .5s infinite alternate;}
+.chip-combo{background:#8A5A2B;display:none;}
+.chip-combo.visible{display:inline-block;animation:pop .25s var(--ease-out);}
+/* Pause manuelle — contrat Méga Jeux : vraie pause (bouton + pause auto onglet caché). */
+.chip-btn{border:none;cursor:pointer;font-family:inherit;min-height:48px;transition:transform 120ms var(--ease-out);}
+.chip-btn:active{transform:scale(.97);}
 body.sprint #ligne-chrono{display:none;}
-#btn-indice{display:none;width:100%;min-height:56px;font-size:1.15rem;font-weight:800;border:3px solid #16213A;border-radius:14px;background:#FFF3BF;color:#16213A;cursor:pointer;margin-bottom:12px;font-family:inherit;}
+#btn-indice{display:none;width:100%;min-height:56px;font-size:1.15rem;font-weight:800;border:3px solid #1E3A5F;border-radius:14px;background:rgba(217,168,96,.25);color:#1E3A5F;cursor:pointer;margin-bottom:12px;font-family:inherit;}
 body.sprint #btn-indice{display:block;}
 #btn-indice:disabled{opacity:.4;cursor:default;}
-#zone-indice{display:none;background:#FFF3BF;border:2px dashed #16213A;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:1.05rem;line-height:1.4;}
+#zone-indice{display:none;background:rgba(217,168,96,.25);border:2px dashed #1E3A5F;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:1.05rem;line-height:1.4;}
 #zone-indice.show{display:block;}
 .pastille-indice{font-size:1.2rem;margin-left:8px;}
-.stat-ligne{display:flex;align-items:center;gap:12px;background:#FFF3BF;border:3px solid #16213A;border-radius:14px;padding:10px 16px;margin-bottom:10px;font-size:1.15rem;font-weight:800;}
+.stat-ligne{display:flex;align-items:center;gap:12px;background:rgba(217,168,96,.25);border:3px solid #1E3A5F;border-radius:14px;padding:10px 16px;margin-bottom:10px;font-size:1.15rem;font-weight:800;}
 .stat-ligne .stat-val{margin-left:auto;font-variant-numeric:tabular-nums;}
-.record-banner{background:#FFC300;border:4px solid #16213A;border-radius:18px;padding:16px;text-align:center;font-size:1.5rem;font-weight:900;margin-bottom:16px;animation:pop .3s ease;}
+.record-banner{background:#D9A860;border:4px solid #1E3A5F;border-radius:18px;padding:16px;text-align:center;font-size:1.5rem;font-weight:900;margin-bottom:16px;animation:pop .25s var(--ease-out);}
 .mode-desc{font-weight:400;font-size:.85rem;display:block;margin-top:4px;color:inherit;}
-.choix.sel .mode-desc{color:#fff;}
+.choix.sel .mode-desc{color:#FAF3E4;}
 .hp-entete{display:flex;align-items:center;gap:10px;padding:8px 14px;min-height:56px}
 .hp-entete img{width:48px;height:48px;border-radius:50%;flex:none}
 .hp-entete .hp-entete-titre{font-weight:700;font-size:1.15rem}
@@ -114,10 +128,13 @@ body.sprint #btn-indice{display:block;}
 #etincelle-b7.etincelle-haut{transform:translate(-50%,0);}
 #etincelle-b7.etincelle-haut.envole{transform:translate(-50%,0);opacity:0;}
 #etincelle-b7 .etincelle-emoji{display:block;font-size:2rem;line-height:1.1;}
-#bulle-etincelle{display:block;background:#fff;border:3px solid #16213A;border-radius:18px;padding:8px 14px;font-weight:900;font-size:1.15rem;line-height:1.3;color:#16213A;max-width:min(280px,calc(100vw - 32px));margin:0 auto 6px;position:relative;box-shadow:0 4px 0 rgba(22,33,58,.2);}
-#bulle-etincelle::before{content:"";position:absolute;left:50%;bottom:-13px;margin-left:-10px;border:10px solid transparent;border-top-color:#16213A;border-bottom:0;}
+#bulle-etincelle{display:block;background:#fff;border:3px solid #1E3A5F;border-radius:18px;padding:8px 14px;font-weight:900;font-size:1.15rem;line-height:1.3;color:#1E3A5F;max-width:min(280px,calc(100vw - 32px));margin:0 auto 6px;position:relative;box-shadow:0 4px 0 rgba(30,58,95,.20);}
+#bulle-etincelle::before{content:"";position:absolute;left:50%;bottom:-13px;margin-left:-10px;border:10px solid transparent;border-top-color:#1E3A5F;border-bottom:0;}
 #bulle-etincelle::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-7px;border:7px solid transparent;border-top-color:#fff;border-bottom:0;}
 @media (prefers-reduced-motion: reduce){
+  .ecran.actif{animation:none;}
+  .overlay-msg,.record-banner,.chip-combo.visible{animation:none;}
+  .chrono.danger,.chrono-global.danger{animation:none;}
   #etincelle-b7{transition:none;}
   #etincelle-b7.envole{transform:translate(-50%,-100%);opacity:0;}
   #etincelle-b7.etincelle-haut.envole{transform:translate(-50%,0);opacity:0;}
@@ -135,10 +152,11 @@ body.sprint #btn-indice{display:block;}
 <meta name="twitter:title" content="Cherche &amp; Trouve — Édition des Fêtes" />
 <meta name="twitter:description" content="Un cherche-et-trouve gratuit dans des scènes de la vraie vie : 3 manches + 1 manche Fêtes, 20 défis." />
 <meta name="twitter:image" content="https://www.hp-outils.com/images/share-hp.jpg" />
-<link rel="canonical" href="https://www.hp-outils.com/apps/cherche-trouve-la-vraie-vie/cherche-trouve-fetes-v1.0.html" />
+<link rel="canonical" href="https://www.hp-outils.com/apps/cherche-trouve-fetes" />
 </head>
 <body>
 <div id="app">
+<div class="barre-retour"><a class="btn-retour" href="/apps/megajeu/portail/index.html">← Retour au portail</a></div>
 <header class="hp-entete"><img src="/hgpto/gepeto/tete-144.png" width="48" height="48" alt="Sir H. Gepeto"><span class="hp-entete-titre">Cherche &amp; Trouve — Édition des Fêtes</span></header>
 
 <section id="ecran-accueil" class="ecran actif">
@@ -148,12 +166,13 @@ body.sprint #btn-indice{display:block;}
   <p class="tagline">Regarde mieux. Trouve plus vite.</p>
   <p class="pitch">Le jeu qui se joue <strong>autour de toi</strong>, pas à l'écran.<br/>3 manches + 1 manche Fêtes 🎄 • 20 défis • 1 chrono par défi.<br/>Trouve avant la fin… et tape <strong>BINGO! 🎯</strong></p>
   <p style="text-align:center"><span class="version-badge">v1.0 — Édition des Fêtes 🎄</span></p>
+  <p id="records-accueil" class="fin-note" hidden></p>
   <button class="btn-big btn-go" onclick="allerConfig(this)">▶ JOUER</button>
 </section>
 
 <section id="ecran-config" class="ecran">
   <h2>⚙️ Nouvelle partie</h2>
-  <h3>Où jouez-vous ?</h3>
+  <h3>Où joues-tu ?</h3>
   <div id="choix-lieu" class="grille"></div>
   <div id="alerte-route" class="alerte-route" hidden>🚗 En route : passager seulement, <strong>JAMAIS</strong> en conduisant !</div>
   <h3>Joueurs <small>— à tour de rôle, sur ce téléphone</small></h3>
@@ -165,6 +184,7 @@ body.sprint #btn-indice{display:block;}
   <h3>Mode de jeu</h3>
   <div id="choix-mode" class="rangee"></div>
   <p id="record-sprint" class="fin-note" hidden></p>
+  <p id="record-classique" class="fin-note" hidden></p>
   <button class="btn-big btn-go" onclick="allerRegles(this)">VOIR LES RÈGLES →</button>
   <p id="erreur-config" class="erreur" hidden>👆 Choisis d'abord un lieu pour commencer !</p>
 </section>
@@ -199,6 +219,7 @@ body.sprint #btn-indice{display:block;}
       <span id="hud-carte" class="chip"></span>
       <span id="hud-joueur" class="chip joueur"></span>
       <span id="hud-combo" class="chip chip-combo"></span>
+      <button id="btn-pause" class="chip chip-btn" onclick="mettreEnPause()">⏸ Pause</button>
     </div>
     <div id="hud-scores" class="scores"></div>
     <div style="text-align:center;margin-bottom:8px"><span id="chrono-sprint" class="chrono-global" hidden></span></div>
@@ -227,6 +248,8 @@ body.sprint #btn-indice{display:block;}
   <div id="stats-sprint"></div>
   <p class="fin-note">Chaque partie pioche de nouveaux défis.<br/>Les défis déjà joués ne reviennent pas tout de suite. 🔄</p>
   <button id="btn-rejouer" class="btn-big btn-go" onclick="rejouer()">🔁 REJOUER</button>
+  <button id="btn-partager" class="btn-big btn-second" onclick="partagerScore()">🏆 Partager — bats mon score !</button>
+  <a class="btn-big btn-second" href="/apps/megajeu/portail/index.html">← Retour au portail</a>
   <button class="btn-big btn-second" onclick="montrer('ecran-config')">⚙️ CHANGER LES RÉGLAGES</button>
 </section>
 
@@ -656,6 +679,8 @@ var CLEF_USED = "ctv_fetes_used_v1"; // Édition des Fêtes — clé séparée d
 
 /* ===== v1.1 — Mode Sprint ⚡ ===== */
 var CLEF_SPRINT_BEST = "ctv_fetes_sprint_best_v1"; // Édition des Fêtes — clé séparée de l'original (Q-B7-4)
+var CLEF_CLASSIQUE_BEST = "ctv_fetes_classique_best_v1"; // Édition des Fêtes — record Classique (finition 3 déc. 2026 : le mode Classique n'en avait pas)
+var CLEF_PONT = "hp-pont"; // Contrat Méga Jeux (3 déc. 2026) : visited.b7 / termine.b7 — fusion, jamais d'effacement
 var SPRINT_DUREE_MS = 180000; // 3 minutes
 var SPRINT_CARTES = 30;       // assez pour tenir 3 minutes
 var INDICES_GENERIQUES = {
@@ -680,11 +705,34 @@ var MODES = {
 
 var state = {
   lieu: null, difficulte: 2, nbJoueurs: 2, mode: "classique",
-  joueurs: [], cartes: [], index: 0,
+  joueurs: [], cartes: [], index: 0, reussis: 0,
   timerId: null, finChrono: 0, verrou: false,
   sprint: null, sprintTimerId: null, finSprint: 0,
   enPause: false, restePause: 0
 };
+
+/* ---------- Contrat portail hp-pont (3 déc. 2026) ----------
+   Clé unique "hp-pont" : { visited: { b7: true }, termine: { b7: true } }.
+   On fusionne avec ce qui existe déjà (autres jeux) — on n'efface jamais. */
+function pontLire() {
+  try { var v = JSON.parse(localStorage.getItem(CLEF_PONT) || "{}"); return (v && typeof v === "object") ? v : {}; }
+  catch (e) { return {}; }
+}
+function pontEcrire(o) {
+  try { localStorage.setItem(CLEF_PONT, JSON.stringify(o)); } catch (e) {}
+}
+function pontVisite() {
+  var o = pontLire();
+  o.visited = o.visited || {};
+  o.visited.b7 = true;
+  pontEcrire(o);
+}
+function pontTermine() {
+  var o = pontLire();
+  o.termine = o.termine || {};
+  o.termine.b7 = true;
+  pontEcrire(o);
+}
 
 function $(id) { return document.getElementById(id); }
 
@@ -884,6 +932,15 @@ function construireConfig() {
   } else {
     zr.hidden = true;
   }
+  var recC = lireRecordClassique();
+  var zrc = $("record-classique");
+  if (state.mode === "classique" && recC !== null) {
+    zrc.hidden = false;
+    zrc.textContent = "🏅 Ton record Classique : " + recC + " pts";
+  } else {
+    zrc.hidden = true;
+  }
+  majRecordsAccueil();
 }
 
 function lireRecordSprint() {
@@ -895,6 +952,29 @@ function lireRecordSprint() {
 
 function sauverRecordSprint(pts) {
   try { localStorage.setItem(CLEF_SPRINT_BEST, String(pts)); } catch (e) {}
+}
+
+function lireRecordClassique() {
+  try {
+    var v = localStorage.getItem(CLEF_CLASSIQUE_BEST);
+    return v === null ? null : parseInt(v, 10);
+  } catch (e) { return null; }
+}
+
+function sauverRecordClassique(pts) {
+  try { localStorage.setItem(CLEF_CLASSIQUE_BEST, String(pts)); } catch (e) {}
+}
+
+function majRecordsAccueil() {
+  var zr = $("records-accueil");
+  if (!zr) return;
+  var rs = lireRecordSprint();
+  var rc = lireRecordClassique();
+  var morceaux = [];
+  if (rc !== null) morceaux.push("🏅 Record Classique : " + rc + " pts");
+  if (rs !== null) morceaux.push("⚡ Record Sprint : " + rs + " pts");
+  if (morceaux.length) { zr.hidden = false; zr.textContent = morceaux.join(" · "); }
+  else zr.hidden = true;
 }
 
 function lireNoms() {
@@ -1190,6 +1270,7 @@ function scoreTotalSprint() {
 
 function finPartieSprint() {
   arreterChronoSprint();
+  pontTermine(); // contrat hp-pont : partie Sprint terminée
   var S = state.sprint;
   var total = scoreTotalSprint();
   var ordre = state.joueurs.slice().sort(function (a, b) { return b.score - a.score; });
@@ -1257,6 +1338,7 @@ function demarrerPartie(btn) {
   state.joueurs = noms.map(function (n) { return { nom: n, score: 0 }; });
   state.cartes = tirerCartes();
   state.index = 0;
+  state.reussis = 0;
   $("bandeau-route").hidden = (state.lieu !== "enroute");
   $("hud-manche").style.display = "";
   $("chrono-sprint").hidden = true;
@@ -1316,10 +1398,19 @@ function tick() {
   if (reste <= 0) { arreterChrono(); tempsEcoule(); }
 }
 
+/* Reprise différée (finition 3 déc. 2026) : si le jeu est mis en pause
+   pendant qu'un overlay est affiché (ex. BINGO! en Sprint, chrono en
+   cours), le minuteur de l'overlay ne doit ni cacher le voile de pause
+   ni avaler la suite — la suite est différée et rejoue à la reprise.
+   Sans ça : pause pendant le BINGO! Sprint = soft-lock (voile parti,
+   chrono arrêté, aucune reprise possible). */
+var overlayCbDiffere = null;
+
 function overlay(msg, ms, cb) {
   $("overlay-msg").innerHTML = msg;
   $("overlay").classList.add("show");
   setTimeout(function () {
+    if (state.enPause) { overlayCbDiffere = cb || null; return; }
     $("overlay").classList.remove("show");
     if (cb) cb();
   }, ms);
@@ -1336,6 +1427,7 @@ function bingo(btn) {
   var pts = Math.ceil(reste) * 10 * (carte.finale ? 2 : 1);
   var j = joueurActif();
   j.score += pts;
+  state.reussis++;
   overlay("BINGO! 🎯<br/>+" + pts + " points<br/><small>" + j.nom + "</small>", 1400, carteSuivante);
 }
 
@@ -1397,11 +1489,27 @@ function recommencerPartie() {
 
 function finPartie() {
   arreterChrono();
+  pontTermine(); // contrat hp-pont : partie Classique terminée
   var ordre = state.joueurs.slice().sort(function (a, b) { return b.score - a.score; });
   var medailles = ["🥇", "🥈", "🥉", "4️⃣"];
   $("titre-fin").textContent = "🏆 Partie terminée !";
-  $("record-banner").hidden = true;
-  $("stats-sprint").innerHTML = "";
+  var total = state.joueurs.reduce(function (tot, j) { return tot + j.score; }, 0);
+  var meilleur = ordre.length ? ordre[0].score : 0;
+  var stats = $("stats-sprint");
+  stats.innerHTML =
+    statLigne("🎯 Défis réussis", state.reussis + "/" + CARTES_PAR_PARTIE) +
+    statLigne("⭐ Score total", total + " pts") +
+    statLigne("🥇 Gagnant", ordre.length ? escapeHtml(ordre[0].nom) + " — " + ordre[0].score + " pts" : "—");
+  var rec = lireRecordClassique();
+  var banner = $("record-banner");
+  if (rec === null || meilleur > rec) {
+    sauverRecordClassique(meilleur);
+    banner.hidden = false;
+    banner.textContent = "🏅 Nouveau record ! " + meilleur + " pts";
+  } else {
+    banner.hidden = false;
+    banner.textContent = "🏅 Record à battre : " + rec + " pts";
+  }
   $("btn-rejouer").textContent = "🔁 REJOUER";
   var pod = $("podium");
   pod.innerHTML = "";
@@ -1416,6 +1524,54 @@ function finPartie() {
   montrer("ecran-fin");
 }
 
+/* ---------- Partager — « bats mon score » (finition 3 déc. 2026) ----------
+   navigator.share quand il existe, repli presse-papiers lisible sinon.
+   Le score partagé est le vrai score de la partie qui vient de finir :
+   total en Sprint, meilleur score du podium en Classique. */
+function scorePartage() {
+  if (state.mode === "sprint") return scoreTotalSprint();
+  var ordre = state.joueurs.slice().sort(function (a, b) { return b.score - a.score; });
+  return ordre.length ? ordre[0].score : 0;
+}
+function partagerScore() {
+  var pts = scorePartage();
+  var url = "https://www.hp-outils.com/apps/cherche-trouve-fetes";
+  var texte = "J'ai fait " + pts + " points à Cherche & Trouve — Édition des Fêtes ! Bats mon score ! 🎄";
+  var btn = $("btn-partager");
+  function ok() {
+    if (!btn) return;
+    btn.textContent = "✅ Copié ! Colle-le où tu veux.";
+    setTimeout(function () { btn.textContent = "🏆 Partager — bats mon score !"; }, 2500);
+  }
+  function repliPressePapiers() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texte + " " + url).then(ok, repliTextarea);
+    } else repliTextarea();
+  }
+  function repliTextarea() {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = texte + " " + url;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var bon = document.execCommand("copy");
+      document.body.removeChild(ta);
+      if (bon) ok();
+      else if (btn) btn.textContent = "Partage impossible sur ce navigateur";
+    } catch (e) {
+      if (btn) btn.textContent = "Partage impossible sur ce navigateur";
+    }
+  }
+  if (navigator.share) {
+    navigator.share({ title: "Cherche & Trouve — Édition des Fêtes", text: texte, url: url })
+      .catch(function () { /* annulation du visiteur : rien à faire */ });
+  } else {
+    repliPressePapiers();
+  }
+}
+
 function escapeHtml(s) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
@@ -1426,6 +1582,7 @@ function rejouer() {
   state.joueurs.forEach(function (j) { j.score = 0; });
   state.cartes = tirerCartes();
   state.index = 0;
+  state.reussis = 0;
   montrer("ecran-jeu");
   afficherCarte();
 }
@@ -1462,6 +1619,11 @@ $("overlay").addEventListener("click", function () {
     state.timerId = setInterval(tick, 200);
     tick();
   }
+  if (overlayCbDiffere) { // suite différée pendant la pause (ex. BINGO! Sprint) : elle rejoue maintenant
+    var cb = overlayCbDiffere;
+    overlayCbDiffere = null;
+    cb();
+  }
 });
 
 document.addEventListener("visibilitychange", function () {
@@ -1471,6 +1633,7 @@ window.addEventListener("pagehide", mettreEnPause);
 
 // init
 construireConfig();
+pontVisite(); // contrat hp-pont : B7 visité
 
 </script>
 <!-- ===== Barre de jeu HP — NE PAS ÉDITER À LA MAIN =====
@@ -1480,7 +1643,7 @@ construireConfig();
 <!-- ===== Fin barre de jeu HP ===== -->
 
 <!-- Mesure d'audience (Cloudflare Web Analytics, sans témoins) — vagues 0-1, 23 oct. 2026 -->
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "208bfc7b189846a98c30479f932e5762"}'></script>
+<!-- Optimisation 5 dec. 2026 (D3a) : beacon Cloudflare retire (requete externe sans fonction pour le joueur) ; analytics du site a rebrancher au depot si souhaite, jamais ici. -->
 <footer class="hp-pied" style="text-align:center;padding:24px 14px calc(86px + env(safe-area-inset-bottom,0px))">
 <p class="signature" style="margin:0 0 12px">🧰 HP — Des outils pour la vraie vie. Comprendre. Agir. Transmettre.</p>
 <p class="qr-pied" style="margin:0 0 12px"><img src="/images/qr-hp-outils.png" alt="Code QR — https://www.hp-outils.com/" width="96" height="96" style="background:#fff;padding:6px;border-radius:8px" /></p>

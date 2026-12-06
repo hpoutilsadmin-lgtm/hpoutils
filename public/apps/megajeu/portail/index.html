@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF3E4">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E3A5F">
+<meta property="og:title" content="L'Étincelle — Fissure : le portail (La Lanterne)">
+<meta property="og:description" content="Traverse les ponts, ramasse les 11 objets des tableaux et bats ton score. À toi de jouer.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="L'Étincelle — Fissure : le portail">
+<meta name="twitter:description" content="Traverse les ponts, ramasse les 11 objets des tableaux et bats ton score. À toi de jouer.">
+<title>L'Étincelle — Fissure : le portail (La Lanterne)</title>
+<link rel="stylesheet" href="portail.css">
+</head>
+<body>
+<header>
+  <h1>L'Étincelle — Fissure</h1>
+  <p><span class="etiquette">PORTAIL — FINAL</span> La seule porte d'entrée de Méga Jeux — L'Étincelle.
+  On arrive à La Lanterne, on voit la carte du monde, on choisit un tableau, on traverse un pont,
+  on joue, on revient à La Lanterne. <b>Version de travail, non déposée, non publiée.</b></p>
+  <p><span class="etiquette">Q66 — OFFICIELLE</span> Apparence officielle de l'étincelle (HP, 13 nov. 2026, option 1) :
+  silhouette dorée <code>#ffd66b</code> + petit ruban rouge. Ce n'est plus une silhouette provisoire.</p>
+  <p><span class="etiquette">Q68 — OPTION B</span> La Lanterne (hub) : atelier-bibliothèque en bois à la fenêtre ronde.
+  Le visuel reste à dessiner ; la description approuvée est affichée dans la zone du hub, ci-dessous.</p>
+  <p><span class="etiquette">VRAI VISUEL</span> Sir H. Gepeto est la vraie figure
+  (<code>assets/gepeto-normal.png</code>, SHA-256 e42ade04… — même image, recompressée 216 px le 5 déc. 2026, jamais redessinée).</p>
+  <p id="score" role="status">Ton score : 0 objet sur 11 — visite un tableau pour ramasser ton premier objet.</p>
+  <div class="bar-haut" role="group" aria-label="Actions du portail">
+    <button id="btn-lanterne" type="button">Retour à La Lanterne</button>
+    <button id="btn-pause" type="button" aria-pressed="false">Pause</button>
+    <button id="btn-son" type="button" aria-pressed="true">Sons doux : oui</button>
+  </div>
+</header>
+
+<main id="scene" aria-label="Monde extérieur — carte du portail">
+  <!-- Hub : La Lanterne — Q68 option B tranchée (atelier-bibliothèque, fenêtre ronde).
+       Visuel à dessiner : la zone décrit le lieu approuvé, elle ne l'invente pas en dessin. -->
+  <div class="zone hub" id="zone-lanterne" style="left:2%; top:8%; width:22%; height:30%;">
+    <b>La Lanterne — hub</b>
+    Refuge, retour, lecture.<br>
+    Atelier-bibliothèque en bois, fenêtre ronde, table de lecture ;
+    la Poche-Lanterne posée sur la table ; 12 portes, une par tableau.
+    <span class="note-lieu">Visuel à dessiner (Q68, option B).</span>
+  </div>
+  <!-- B1–B4 : tableaux construits et branchés. Liens vers les dossiers finaux. -->
+  <div class="zone jouable" data-emplacement="B1" style="left:30%; top:8%; width:16%; height:20%;"><b>B1 — Le vieux grenier</b>Jouable <a class="btn-jouer" href="../b1-grenier/b1-grenier.html">Jouer</a><span id="vieilles-consoles" aria-label="Vieilles consoles du grenier"></span>
+    <details><summary>Contenu préparé</summary>10 objets concrets d'atelier québécois ; la Poche-Lanterne est la lampe du joueur.</details></div>
+  <div class="zone jouable" data-emplacement="B2" style="left:52%; top:8%; width:16%; height:20%;"><b>B2 — Système d'évaporation</b>Jouable <a class="btn-jouer" href="../b2-evaporation/b2-evaporation.html">Jouer</a>
+    <details><summary>Contenu préparé</summary>6 recettes réelles sans alcool : 2 sirops (érable, bleuets), chocolat chaud, tisane, jus de pomme, limonade.</details></div>
+  <div class="zone jouable" data-emplacement="B3" style="left:74%; top:8%; width:16%; height:20%;"><b>B3 — Lettre vintage</b>Jouable <a class="btn-jouer" href="../b3-lettre/b3-lettre.html">Jouer</a>
+    <details><summary>Contenu préparé</summary>Parcours : chandelle → crayon fusain → écriture → pli et timbre → transmission. Mécanisme de sélection des 2 meilleures idées : à choisir (vote de la famille, ou 3 critères de Gepeto et de l'étincelle).</details></div>
+  <div class="zone jouable" data-emplacement="B4" style="left:30%; top:34%; width:16%; height:20%;"><b>B4 — Histoire d'I.A.</b>Jouable <a class="btn-jouer" href="../b4-histoire-ia/b4-histoire-ia.html">Jouer</a>
+    <details><summary>Contenu préparé</summary>19 faits : 10 d'histoire + 5 d'aujourd'hui, vérifiés ; 4 futurs possibles, étiquetés HYPOTHÈSE.</details></div>
+  <!-- F1, F2, F4 : liens vers les dossiers finaux (constructeurs en parallèle, 3 déc. 2026). -->
+  <div class="zone jouable" data-emplacement="F1" style="left:52%; top:34%; width:16%; height:20%;"><b>F1 — Le village du père Noël</b>Jouable <a class="btn-jouer" href="../f1-village/f1-village-du-pere-noel.html">Jouer</a></div>
+  <div class="zone jouable" data-emplacement="F2" style="left:74%; top:34%; width:16%; height:20%;"><b>F2 — Le bureau du Facteur doux</b>Jouable <a class="btn-jouer" href="../f2-facteur/f2-facteur.html">Jouer</a></div>
+  <div class="zone jouable" data-emplacement="F3" style="left:30%; top:60%; width:16%; height:20%;"><b>F3 — L'atelier de l'an 3120</b>Jouable <a class="btn-jouer" href="../f3-atelier-3120/f3-atelier-3120.html">Jouer</a></div>
+  <div class="zone jouable" data-emplacement="F4" style="left:52%; top:60%; width:16%; height:20%;"><b>F4 — La forêt des merveilles</b>Jouable <a class="btn-jouer" href="../f4-foret/f4-foret-des-merveilles.html">Jouer</a></div>
+  <!-- T1 : premier tableau du Voyage. La grille 3 rangées était pleine (12 cases) :
+       T1 ouvre une 4e rangée, directement sous F3 — le voyage part de l'atelier de l'an 3120.
+       Hôtel Hi-Ha et Pont Lueur complètent la 4e rangée. -->
+  <div class="zone jouable" data-emplacement="T1" style="left:30%; top:82%; width:16%; height:16%;"><b>T1 — Le saut des années 1990</b>Jouable <a class="btn-jouer" href="../t1-annees-1990/t1-saut-annees-1990.html">Jouer</a><span class="note-lieu">Voyage — premier tableau, 1990.</span></div>
+  <div class="zone jouable" data-emplacement="hotel" style="left:52%; top:82%; width:16%; height:16%;"><b>Hôtel Hi-Ha</b>Jouable <a class="btn-jouer" href="../hotel-hi-ha/hotel-hi-ha.html">Jouer</a></div>
+  <div class="zone jouable" data-emplacement="pont-lueur" style="left:74%; top:82%; width:16%; height:16%;"><b>Pont Lueur — La fissure</b>Jouable <a class="btn-jouer" href="../pont-lueur/index.html">Jouer</a></div>
+  <!-- B5 : avant-première (Q-ME-7). B6/B7 : portes « Jouer » (liens de travail ts-spaces,
+       dossiers finaux b6/b7 en cours chez les autres constructeurs — voir RAPPORT.md). -->
+  <div class="zone" data-emplacement="B5" style="left:2%; top:34%; width:22%; height:20%;"><b>B5 — La fille de la lune</b>Avant-première — essayable dès maintenant.<br>La fille de la lune t'attend.
+    <a class="btn-jouer" href="../b5-fille-de-la-lune/index.html">Essayer l'avant-première</a></div>
+  <div class="zone jouable" data-emplacement="B6" style="left:2%; top:60%; width:22%; height:20%;"><b>B6 — Caribou Run — Édition des Fêtes</b>Jouable
+    <a class="btn-jouer" href="../b6-caribou-run-fetes/caribou-run-fetes.html">Jouer</a></div>
+  <div class="zone jouable" data-emplacement="B7" style="left:74%; top:60%; width:16%; height:20%;"><b>B7 — Cherche et Trouve — Édition des Fêtes</b>Jouable
+    <a class="btn-jouer" href="../b7-cherche-trouve-fetes/cherche-trouve-fetes.html">Jouer</a></div>
+
+  <!-- Personnages : enveloppe pour la rangée mobile (voir portail.css, ≤ 480 px). -->
+  <div id="personnages">
+  <!-- Étincelle : silhouette dorée officielle (Q66) + ruban rouge (Q-ME-8). -->
+  <div class="personnage" id="etincelle" aria-label="Étincelle, silhouette dorée officielle">
+    <canvas id="etincelle-canvas" width="72" height="72"></canvas>
+    <span class="nom">Étincelle</span>
+  </div>
+  <!-- Sir H. Gepeto : vraie figure, jamais redessinée -->
+  <div class="personnage" id="gepeto" aria-label="Sir H. Gepeto">
+    <img src="assets/gepeto-normal.png" alt="Sir H. Gepeto, figure officielle">
+    <span class="nom">Sir H. Gepeto</span>
+  </div>
+  <!-- Pixel : repère étiqueté, visuel à produire. Elle ne bloque jamais la progression. -->
+  <div class="personnage" id="pixel" aria-label="Pixel, repère provisoire">
+    <canvas id="pixel-canvas" width="72" height="72"></canvas>
+    <span class="nom">Pixel — repère, visuel à produire</span>
+  </div>
+  </div>
+</main>
+
+<!-- Les ponts : le voyage, étape par étape (table Q-ME-1 + Train de bois, 6e pont,
+     + pont Courrier F1→F2, 7e pont, décision HP 17 nov. Q7).
+     Les boutons de pont traversent l'étape choisie ; le bouton Sens inverse le sens.
+     Le vol B1→B4 n'a pas de pont : il se fait sans visuel, par le mécanisme seul. -->
+<section id="ponts" aria-label="Les ponts du voyage">
+  <h2>Le voyage — les ponts</h2>
+  <p class="note">Touche une étape pour la traverser par son pont. Le Train de bois relie B1 → B2 → B3 → B4
+  (6e pont, HP 13 nov. 2026) ; le pont Courrier relie F1 → F2 (7e pont, HP 17 nov. 2026 : une lettre
+  emporte Étincelle en enveloppe géante — visuel dédié à venir, la traversée montre la route du
+  Traîneau avec Étincelle seule en attendant) ; le vol direct B1 → B4 reste le repli, sans pont.</p>
+  <ol id="etapes" class="etapes"></ol>
+  <div class="bar" id="bar" role="group" aria-label="Choisir un pont"></div>
+  <button id="sens" type="button" aria-pressed="false">Sens : aller (A → B)</button>
+  <svg id="sc" viewBox="0 0 360 520" role="img" aria-label="Pont entre la carte A et la carte B">
+    <defs><radialGradient id="hal"><stop offset="0" stop-color="#ffd66b" stop-opacity=".9"/><stop offset="1" stop-color="#ffd66b" stop-opacity="0"/></radialGradient></defs>
+    <g id="dec"></g>
+    <rect x="20" y="20" width="150" height="80" rx="14" fill="#1E3A5F" stroke="#C9973F" stroke-width="3"/><text x="95" y="68" fill="#FAF3E4" text-anchor="middle" font-size="17">Carte A</text>
+    <rect x="190" y="420" width="150" height="80" rx="14" fill="#8A5A2B" stroke="#D9A860" stroke-width="3"/><text x="265" y="468" fill="#FAF3E4" text-anchor="middle" font-size="17">Carte B</text>
+    <g id="veh" transform="translate(95 100)"></g>
+  </svg>
+  <p id="st" role="status"></p>
+  <p id="res" class="note"></p>
+</section>
+
+<!-- Défi du jour, table des objets et partage (module hp-extras.js, clé hp-pont unifiée). -->
+<section id="fun" aria-label="Défi du jour et partage">
+  <h2>Ton défi du jour</h2>
+  <div id="fun-defi"></div>
+  <h2>La table de La Lanterne</h2>
+  <div id="fun-table"></div>
+  <div class="bar"><button id="btn-partager" type="button">Partager ma carte — bats mon score</button></div>
+  <div id="fun-souvenir" hidden></div>
+</section>
+
+<!-- Progression : visites lues dans la clé unique hp-pont (pont LOT A). -->
+<section id="progression" aria-label="Progression">
+  <h2>Progression</h2>
+  <p class="note">Visites enregistrées sur cet appareil seulement (clé <code>hp-pont</code>).
+  Fermer la page ne perd rien : les visites sont relues à chaque retour. Rien ne s'efface ici :
+  ta progression reste, même si tu reviens demain.</p>
+  <ul id="liste-visites"></ul>
+</section>
+
+<!-- ME01-C — Décor des Fêtes : 6 dessins tranchés, bandeau SOUS la scène (option A, HP 13 nov.).
+     Les 5 autres dessins (D1, D5, D6, D8, D9) restent en attente : ils ne sont PAS placés ici. -->
+<section id="decor-fetes" aria-label="Décor des Fêtes"></section>
+
+<!-- ME01-D — La Poche-Lanterne : console forme A (bois, vitre ronde, anse, 2 boutons ◀ ▶). -->
+<section id="poche-lanterne" aria-label="La Poche-Lanterne, console"></section>
+
+<div id="controles" role="group" aria-label="Déplacer Étincelle">
+  <button data-destination="lanterne">Retour à la Lanterne</button>
+  <button data-destination="B1">B1</button>
+  <button data-destination="B2">B2</button>
+  <button data-destination="B3">B3</button>
+  <button data-destination="B4">B4</button>
+  <button data-destination="B5">B5</button>
+  <button data-destination="B6">B6</button>
+  <button data-destination="B7">B7</button>
+  <button data-destination="F1">F1</button>
+  <button data-destination="F2">F2</button>
+  <button data-destination="F3">F3</button>
+  <button data-destination="F4">F4</button>
+  <button data-destination="T1">T1</button>
+  <button data-destination="hotel">Hôtel Hi-Ha</button>
+  <button data-destination="pont-lueur">Pont Lueur</button>
+</div>
+<p id="etat">État d'Étincelle : <code id="etat-etincelle">idle</code> — position :
+<code id="position-etincelle">—</code>. Seuil d'inactivité : non configuré (à trancher).</p>
+<p class="note">Hors ligne : le portail ne charge que des fichiers locaux (modules, image Gepeto, hp-extras.js).
+Ouvrir avec un serveur local (<code>python3 -m http.server</code> dans ce dossier) : les modules ES ne chargent pas en <code>file://</code>.
+Retour d'un jeu : chaque tableau a son bouton « Retour au portail » en haut ;
+la progression est conservée dans <code>hp-pont</code> (visites + objets + défi du jour, une seule clé).
+Un retour sans rechargement (encapsuleur) n'existe pas encore : c'est un lot séparé, pas une promesse.</p>
+
+<script type="module" src="portail.js"></script>
+</body>
+</html>

@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF3E4">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E3A5F">
+<meta name="description" content="B2 — Le système d'évaporation : dans la distillerie de Gepeto, chauffe les fioles, regarde la vapeur devenir des gouttes et sers 6 boissons sans alcool. Méga Jeux : L'Étincelle.">
+<link rel="canonical" href="https://www.hp-outils.com/apps/b2-evaporation">
+<meta property="og:title" content="B2 — Le système d'évaporation — Méga Jeux : L'Étincelle">
+<meta property="og:description" content="Dans la distillerie de Gepeto, chauffe les fioles, regarde la vapeur devenir des gouttes et sers 6 boissons sans alcool. Bats mon score ?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hp-outils.com/apps/b2-evaporation">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="B2 — Le système d'évaporation — Méga Jeux : L'Étincelle">
+<meta name="twitter:description" content="Dans la distillerie de Gepeto, chauffe les fioles, regarde la vapeur devenir des gouttes et sers 6 boissons sans alcool. Bats mon score ?">
+<title>B2 — Le système d'évaporation — Méga Jeux : L'Étincelle</title>
+<style>
+:root{
+  /* Palette fermée HP : #D9A860 #8A5A2B #C9973F #FAF3E4 #1E3A5F #C0392B — rien d'autre. */
+  --or:#D9A860; --or-fonce:#C9973F; --rouge:#C0392B; --nuit:#1E3A5F;
+  --bois:#8A5A2B; --creme:#FAF3E4;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:radial-gradient(1200px 600px at 50% -10%,rgba(217,168,96,.14),rgba(217,168,96,0) 60%),var(--nuit);color:var(--creme);min-height:100vh;min-height:100dvh}
+.page{max-width:1100px;margin:0 auto;padding:12px 12px 40px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(30,58,95,.96);
+  border-bottom:2px solid var(--or);padding:10px 4px;display:flex;flex-wrap:wrap;
+  gap:10px;align-items:center;justify-content:space-between}
+header.top h1{font-size:1.25rem;margin:0}
+header.top .sous{font-size:.9rem;opacity:.9;margin:2px 0 0}
+button,.btn-lien{min-height:48px;min-width:48px;font-size:1rem;font-family:inherit;cursor:pointer;
+  border-radius:12px;border:2px solid var(--or);background:var(--nuit);color:var(--creme);padding:10px 16px;
+  transition:transform 160ms var(--ease-out),background-color 160ms ease,color 160ms ease;
+  touch-action:manipulation;user-select:none;-webkit-user-select:none;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;text-align:center}
+@media (hover:hover) and (pointer:fine){button:hover:not(:disabled),.btn-lien:hover{background:var(--or-fonce);color:var(--nuit)}}
+button:active:not(:disabled),.btn-lien:active{transform:scale(.97)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+#btn-retour{background:var(--rouge);border-color:var(--or)}
+.actions-haut{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+h2{font-size:1.1rem;margin:18px 0 8px}
+p{line-height:1.5}
+.gepeto{display:flex;gap:12px;align-items:flex-start;background:var(--bois);
+  border:2px solid var(--or);border-radius:16px;padding:12px;margin-top:14px}
+.gepeto img.portrait{flex:0 0 96px;width:96px;height:96px;object-fit:cover;border-radius:12px;border:2px solid var(--or);background:var(--creme)}
+.bulle{background:var(--creme);color:var(--nuit);border-radius:14px;padding:12px 14px;flex:1;margin:0}
+.bulle strong{color:var(--rouge)}
+#indice{margin:8px 0 0;color:var(--or);font-weight:600;min-height:1.4em}
+#progression{font-weight:700;margin:12px 0 0}
+#liste-recettes{display:grid;grid-template-columns:1fr;gap:10px}
+.recette-btn{text-align:left;display:flex;flex-direction:column;gap:2px;background:var(--nuit)}
+.recette-btn .nom{font-weight:700;font-size:1.05rem}
+.recette-btn .detail{font-size:.9rem;opacity:.9}
+.recette-btn.active{border-color:var(--creme);background:var(--or-fonce);color:var(--nuit)}
+.recette-btn.faite{border-color:var(--or);background:var(--bois)}
+.atelier{display:grid;grid-template-columns:1fr;gap:14px;margin-top:8px}
+.panneau{background:var(--bois);border:2px solid var(--or);border-radius:16px;padding:12px;position:relative}
+.panneau h3{margin:0 0 8px;font-size:1rem}
+#cabane[hidden],#phrase-cycle[hidden],#finale[hidden],#tasse-zone[hidden]{display:none}
+#cabane svg.cabane{width:100%;max-width:420px;height:auto;display:block;margin:0 auto}
+#btn-chaudiere{position:relative;display:flex;align-items:center;gap:10px;width:100%;justify-content:center;background:var(--nuit)}
+#btn-chaudiere svg{width:52px;height:44px}
+.fumee{animation:fumee 3s ease-out infinite}
+.fumee.f2{animation-delay:1s}
+.fumee.f3{animation-delay:2s}
+@keyframes fumee{from{transform:translateY(0) scale(1);opacity:.75}to{transform:translateY(-26px) scale(1.7);opacity:0}}
+#fioles{display:flex;flex-direction:column;gap:10px}
+.fiole{display:flex;align-items:center;gap:12px;text-align:left;background:var(--nuit);position:relative}
+.fiole .etiquette{flex:1}
+.fiole .etiquette .nom-fiole{font-weight:700;display:block}
+.fiole .etiquette .etat{font-size:.9rem;opacity:.9}
+.fiole svg{width:56px;height:74px;flex:0 0 56px}
+.fiole.chaude{border-color:var(--creme);background:var(--or-fonce);color:var(--nuit)}
+.fiole.guidee{box-shadow:0 0 0 3px var(--or),0 0 18px var(--or)}
+.fiole.bouillante .bulle{animation:monte-bulle 1s ease-out infinite}
+.fiole.bouillante .bulle.b2{animation-delay:.33s}
+.fiole.bouillante .bulle.b3{animation-delay:.66s}
+@keyframes monte-bulle{from{transform:translateY(0);opacity:.9}to{transform:translateY(-16px);opacity:0}}
+#etincelle{position:absolute;top:-14px;right:6px;width:52px;height:52px;z-index:5;pointer-events:none;
+  filter:drop-shadow(0 0 8px var(--or))}
+#etincelle svg{width:52px;height:52px}
+#etincelle.envole{animation:envole 2.2s ease-out forwards}
+@keyframes envole{to{transform:translateY(-180px) scale(.35);opacity:0}}
+#serpentin{position:relative;text-align:center}
+#serpentin svg.coil{width:100%;max-width:340px;height:auto}
+#vapeur{position:absolute;left:0;right:0;top:0;height:60px;pointer-events:none}
+#vapeur span{position:absolute;bottom:0;width:14px;height:14px;border-radius:50%;
+  background:rgba(250,243,228,.7);opacity:0}
+#vapeur span:nth-child(1){left:38%}
+#vapeur span:nth-child(2){left:50%}
+#vapeur span:nth-child(3){left:62%}
+#serpentin.actif #vapeur span{animation:monte-vapeur 2s ease-out infinite}
+#serpentin.actif #vapeur span:nth-child(2){animation-delay:.5s}
+#serpentin.actif #vapeur span:nth-child(3){animation-delay:1s}
+@keyframes monte-vapeur{from{transform:translateY(0) scale(1);opacity:.8}to{transform:translateY(-52px) scale(1.8);opacity:0}}
+#gouttes{position:relative;height:34px}
+#gouttes .goutte{position:absolute;left:50%;top:0;width:12px;height:16px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+  background:var(--creme);margin-left:-6px;opacity:0}
+#gouttes .goutte.sirop{background:var(--or-fonce)}
+#serpentin.actif #gouttes .goutte{animation:chute-goutte 1.6s ease-out infinite}
+#serpentin.actif #gouttes .goutte.g2{animation-delay:.8s}
+@keyframes chute-goutte{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(22px);opacity:0}}
+#marmite-zone{text-align:center}
+#marmite-zone .scene{position:relative;display:inline-block}
+#marmite-zone svg.marmite{width:100%;max-width:300px;height:auto}
+#cuillere{position:absolute;left:50%;top:-6px;width:44px;height:130px;margin-left:-22px;
+  transform-origin:50% 88%;transition:transform .6s ease;pointer-events:none}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
+#tasse-zone{text-align:center}
+#tasse-zone svg{width:96px;height:96px}
+#tasse-servie{position:relative;display:inline-block}
+#pixel{position:absolute;right:8px;bottom:8px;width:84px;height:64px;opacity:0;pointer-events:none;transition:opacity .8s}
+#pixel.visible{opacity:1}
+#pixel .goutte-pixel{animation:chute-goutte 1.6s ease-out infinite}
+#phrase-cycle{background:var(--bois);border:2px solid var(--or);border-radius:14px;padding:12px;margin-top:12px}
+#phrase-cycle blockquote{margin:0 0 8px;font-style:italic}
+#etagere{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.case-tasse{width:104px;height:auto;min-height:108px;border:2px dashed rgba(217,168,96,.6);border-radius:10px;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:6px 4px;background:rgba(250,243,228,.07)}
+.case-tasse svg{width:44px;height:52px}
+.case-tasse .nom-mini{font-size:.8rem;text-align:center}
+#finale{background:var(--bois);border:2px solid var(--or);border-radius:16px;padding:16px;margin-top:16px;text-align:center}
+footer{margin-top:24px;font-size:.9rem;opacity:.85}
+@media (min-width:700px){
+  .page{max-width:1000px}
+  #liste-recettes{grid-template-columns:1fr 1fr}
+  .atelier{grid-template-columns:1fr 1fr}
+  #cabane{grid-column:1/-1}
+  #phrase-cycle{grid-column:1/-1}
+}
+@media (min-width:1200px){
+  .page{max-width:1400px}
+  #liste-recettes{grid-template-columns:repeat(3,1fr)}
+  .atelier{grid-template-columns:1fr 1fr 1fr}
+  #cabane{grid-column:auto}
+  #phrase-cycle{grid-column:1/-1}
+}
+#pause-overlay[hidden]{display:none}
+#pause-overlay{position:fixed;inset:0;z-index:50;background:rgba(30,58,95,.94);display:flex;align-items:center;justify-content:center;padding:16px}
+.pause-carte{background:var(--bois);border:2px solid var(--or);border-radius:16px;padding:20px;max-width:420px;width:100%;text-align:center}
+body.en-pause *,body.en-pause *::before,body.en-pause *::after{animation-play-state:paused !important}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="hal"><stop offset="0" stop-color="#D9A860" stop-opacity=".9"/><stop offset="1" stop-color="#D9A860" stop-opacity="0"/></radialGradient>
+    <symbol id="motif-etincelle" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="30" fill="url(#hal)"/>
+      <path d="M32 56 C14 43 6 30 12 19 C17 10 29 11 32 21 C35 11 47 10 52 19 C58 30 50 43 32 56 Z" fill="#D9A860" stroke="#C9973F" stroke-width="2"/>
+      <path d="M42 50 L60 42 L56 60 Z" fill="#C0392B"/>
+      <path d="M42 50 L60 58 L56 42 Z" fill="#C0392B"/>
+      <circle cx="42" cy="51" r="4" fill="#8A5A2B"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="page">
+<header class="top">
+  <div>
+    <h1>B2 — Le système d'évaporation</h1>
+    <p class="sous">La distillerie de Gepeto — Méga Jeux : L'Étincelle — chauffe, regarde la vapeur, sers une boisson douce.</p>
+  </div>
+  <div class="actions-haut">
+    <button type="button" id="btn-pause" aria-pressed="false">Pause</button>
+    <a class="btn-lien" id="btn-retour" href="../portail/index.html">Retour au portail</a>
+  </div>
+</header>
+
+<main>
+  <section class="gepeto" aria-label="Gepeto te guide">
+    <img class="portrait" src="gepeto-portrait.png" alt="Sir H. Gepeto, le vrai portrait peint" width="96" height="96">
+    <div>
+      <p class="bulle" id="parole-gepeto" aria-live="polite"><strong>Gepeto :</strong> Bienvenue dans ma distillerie ! Ici, on fait bouillir — mais seulement les bonnes fioles !</p>
+      <p id="indice" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <p id="progression" aria-live="polite">Tasses servies : 0 / 6</p>
+  <p id="score" aria-live="polite">Score : 0 / 600 · Record : 0</p>
+
+  <h2>Choisis une recette</h2>
+  <p>La première recette est guidée par Gepeto. Ensuite, tu choisis l'ordre des autres recettes. Aucune mesure à faire : tu chauffes, tu verses, tu remues, tu sers.</p>
+  <div id="liste-recettes" role="group" aria-label="Recettes"></div>
+
+  <div class="atelier">
+    <section class="panneau" id="cabane" aria-label="Cabane à sucre" hidden>
+      <h3>La cabane à sucre</h3>
+      <svg class="cabane" viewBox="0 0 340 210" role="img" aria-label="Cabane à sucre : cheminée avec fumée, fenêtres jaunes, érable rouge">
+        <rect x="0" y="182" width="340" height="28" fill="#FAF3E4"/>
+        <rect x="190" y="42" width="22" height="48" fill="#8A5A2B"/>
+        <circle class="fumee" cx="201" cy="34" r="9" fill="#FAF3E4"/>
+        <circle class="fumee f2" cx="201" cy="34" r="7" fill="#FAF3E4"/>
+        <circle class="fumee f3" cx="201" cy="34" r="6" fill="#FAF3E4"/>
+        <rect x="50" y="90" width="170" height="92" fill="#8A5A2B"/>
+        <line x1="50" y1="113" x2="220" y2="113" stroke="#C9973F" stroke-width="2"/>
+        <line x1="50" y1="136" x2="220" y2="136" stroke="#C9973F" stroke-width="2"/>
+        <line x1="50" y1="159" x2="220" y2="159" stroke="#C9973F" stroke-width="2"/>
+        <polygon points="38,96 135,52 232,96" fill="#FAF3E4"/>
+        <rect x="70" y="115" width="30" height="30" fill="#D9A860" stroke="#8A5A2B" stroke-width="2"/>
+        <rect x="152" y="115" width="30" height="30" fill="#D9A860" stroke="#8A5A2B" stroke-width="2"/>
+        <rect x="112" y="132" width="26" height="50" fill="#1E3A5F"/>
+        <rect x="272" y="130" width="10" height="52" fill="#8A5A2B"/>
+        <circle cx="277" cy="108" r="26" fill="#C0392B"/>
+        <circle cx="255" cy="124" r="18" fill="#C0392B"/>
+        <circle cx="299" cy="124" r="18" fill="#C0392B"/>
+      </svg>
+      <button type="button" id="btn-chaudiere">
+        <svg viewBox="0 0 60 48" aria-hidden="true">
+          <path d="M8 14 h44 v10 q0 16 -16 16 h-12 q-16 0 -16 -16 Z" fill="#1E3A5F" stroke="#C9973F" stroke-width="2"/>
+          <circle cx="30" cy="44" r="5" fill="#C9973F"/>
+        </svg>
+        Toucher la chaudière — faire tomber la goutte de sirop
+      </button>
+    </section>
+
+    <section class="panneau" aria-label="Fioles">
+      <h3>Les fioles <span id="etape-texte">(choisis une recette)</span></h3>
+      <div id="fioles"></div>
+      <p>Clavier : touches <strong>1, 2, 3</strong> pour les fioles, <strong>Entrée</strong> pour verser, <strong>P</strong> pour la pause.</p>
+    </section>
+
+    <section class="panneau" id="serpentin" aria-label="Vapeur et condensation">
+      <h3>La vapeur devient des gouttes</h3>
+      <div id="vapeur" aria-hidden="true"><span></span><span></span><span></span></div>
+      <svg class="coil" viewBox="0 0 300 140" role="img" aria-label="Serpentin froid : la vapeur s'y refroidit et devient des gouttes">
+        <path d="M40 12 H260 V42 H40 V72 H260 V102" fill="none" stroke="#FAF3E4" stroke-width="7" stroke-linecap="round"/>
+        <path d="M120 108 h60 l-6 24 h-48 Z" fill="#8A5A2B" stroke="#C9973F" stroke-width="2"/>
+      </svg>
+      <div id="gouttes" aria-hidden="true"><span class="goutte"></span><span class="goutte g2"></span></div>
+      <p>La vapeur monte vers le serpentin froid, des gouttes se forment et tombent dans le petit pot.</p>
+    </section>
+
+    <section class="panneau" id="marmite-zone" aria-label="Grande marmite">
+      <h3>La grande marmite</h3>
+      <div class="scene">
+        <svg id="cuillere" viewBox="0 0 40 130" aria-hidden="true">
+          <rect x="17" y="4" width="6" height="86" rx="3" fill="#8A5A2B"/>
+          <ellipse cx="20" cy="106" rx="13" ry="18" fill="#FAF3E4" stroke="#C9973F" stroke-width="2"/>
+        </svg>
+        <svg class="marmite" viewBox="0 0 260 150" role="img" aria-label="Grande marmite">
+          <ellipse id="liquide-marmite" cx="130" cy="62" rx="88" ry="9" fill="#C9973F" stroke="#FAF3E4" stroke-width="2" opacity="0"/>
+          <path d="M40 62 h180 v28 q0 42 -42 42 h-96 q-42 0 -42 -42 Z" fill="#1E3A5F" stroke="#C9973F" stroke-width="2"/>
+          <rect x="28" y="50" width="204" height="14" rx="7" fill="#C9973F"/>
+          <circle cx="34" cy="76" r="9" fill="none" stroke="#C9973F" stroke-width="5"/>
+          <circle cx="226" cy="76" r="9" fill="none" stroke="#C9973F" stroke-width="5"/>
+        </svg>
+        <svg id="pixel" viewBox="0 0 84 64" aria-hidden="true">
+          <ellipse cx="38" cy="46" rx="26" ry="14" fill="#C9973F"/>
+          <circle cx="62" cy="28" r="13" fill="#C9973F"/>
+          <polygon points="52,18 55,6 62,16" fill="#C9973F"/>
+          <polygon points="66,16 73,6 74,19" fill="#C9973F"/>
+          <circle cx="58" cy="26" r="2" fill="#1E3A5F"/>
+          <circle cx="66" cy="26" r="2" fill="#1E3A5F"/>
+          <path d="M14 44 Q2 40 6 28" stroke="#C9973F" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <circle class="goutte-pixel" cx="78" cy="10" r="4" fill="#FAF3E4"/>
+        </svg>
+      </div>
+      <div class="actions">
+        <button type="button" id="btn-verser" disabled>Verser dans la marmite</button>
+        <button type="button" id="btn-remuer" disabled>Remuer — tour 0 / 3</button>
+      </div>
+      <div class="actions">
+        <button type="button" id="btn-servir-tasse" disabled>Servir dans une tasse</button>
+        <button type="button" id="btn-servir-gepeto" disabled>Servir à Gepeto</button>
+      </div>
+    </section>
+
+    <section class="panneau" id="tasse-zone" aria-label="Tasse servie" hidden>
+      <h3>Ta tasse</h3>
+      <div id="tasse-servie"></div>
+      <p>La vapeur monte de la tasse… sers-la à Gepeto !</p>
+    </section>
+  </div>
+
+  <div id="phrase-cycle" hidden>
+    <blockquote id="phrase-texte"></blockquote>
+    <p id="lecon-texte"></p>
+  </div>
+
+  <h2>L'étagère des boissons</h2>
+  <div id="etagere" aria-label="Étagère des boissons"></div>
+
+  <section id="finale" hidden aria-label="Fin du tableau">
+    <h2>Les 6 tasses sont servies !</h2>
+    <p><strong>Gepeto :</strong> Tu as fait les 6 boissons, et tu as vu le cycle de l'eau à chaque fois. Bravo !</p>
+    <p id="bilan" aria-live="polite"></p>
+    <p>L'étincelle s'envole vers B3…</p>
+    <div class="actions">
+      <button type="button" id="btn-partager">Partager — bats mon score !</button>
+      <button type="button" id="btn-rejouer">Rejouer une recette</button>
+      <a class="btn-lien" id="btn-b3" href="../b3-lettre/b3-lettre.html">S'envoler vers B3</a>
+      <a class="btn-lien" id="btn-retour2" href="../portail/index.html">Retour au portail</a>
+    </div>
+    <p id="partage-msg" aria-live="polite"></p>
+  </section>
+  <div id="pause-overlay" hidden role="dialog" aria-modal="true" aria-label="Pause">
+    <div class="pause-carte">
+      <h2>Pause</h2>
+      <p>Prends ton temps — rien ne bouge pendant la pause.</p>
+      <div class="actions">
+        <button type="button" id="btn-reprendre">Reprendre</button>
+        <a class="btn-lien" href="../portail/index.html">Retour au portail</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>Toutes les boissons sont sans alcool, pour toute la famille. Aucune pression de temps : tu joues à ton rythme, environ 10 à 12 minutes pour les 6 recettes.</p>
+  <p>Ta visite et tes 6 tasses sont gardées sur cet appareil seulement.</p>
+</footer>
+</div>
+<noscript><p style="padding:16px">Ce jeu a besoin de JavaScript pour jouer.</p></noscript>
+<script>
+'use strict';
+/* ============ B2 — logique pure (testable sans écran) ============ */
+
+var RECETTES = [
+  {id:'erable', nom:"Sirop d'érable", couleur:'#C9973F', guidee:true, froid:false, cabane:true,
+   fioles:["Eau d'érable", "Eau d'érable"],
+   intro:"On commence par l'érable ! Chauffe les deux fioles d'eau d'érable, puis touche la chaudière de la cabane pour faire tomber la goutte de sirop.",
+   lecon:"Le sirop, c'est de l'eau d'érable dont on a fait partir l'eau.",
+   reaction:"Hmm, l'érable !"},
+  {id:'chocolat', nom:'Chocolat chaud', couleur:'#8A5A2B', guidee:false, froid:false, cabane:false,
+   fioles:['Lait', 'Cacao', 'Sucre'],
+   intro:"Du lait chaud, du cacao, du sucre… et on remue trois tours !",
+   lecon:"Chauffer doucement, sans faire déborder.",
+   reaction:"Chaud, doux, parfait."},
+  {id:'menthe', nom:'Tisane à la menthe', couleur:'#D9A860', guidee:false, froid:false, cabane:false,
+   fioles:['Eau', 'Feuilles de menthe'],
+   intro:"Chauffe l'eau, puis verse-la sur les feuilles de menthe.",
+   lecon:"L'infusion, c'est l'eau chaude qui prend le goût des feuilles.",
+   reaction:"La menthe, ça réveille !"},
+  {id:'pomme', nom:'Jus de pomme chaud aux épices', couleur:'#C9973F', guidee:false, froid:false, cabane:false,
+   fioles:['Jus de pomme', 'Cannelle', 'Clou de girofle'],
+   intro:"Chauffe le jus de pomme, puis la cannelle, puis le clou de girofle — dans cet ordre !",
+   lecon:"Les épices se réveillent dans la chaleur.",
+   reaction:"Hmm, la pomme et la cannelle… ça sent l'automne !"},
+  {id:'limonade', nom:'Limonade', couleur:'#D9A860', guidee:false, froid:true, cabane:false,
+   fioles:['Citron', 'Eau', 'Sucre'],
+   intro:"Celle-ci ne chauffe pas ! Presse le citron, ajoute l'eau et le sucre, puis remue.",
+   lecon:"Toutes les boissons n'ont pas besoin de bouillir.",
+   reaction:"Ah, fraîche et pleine de citron !"},
+  {id:'bleuets', nom:'Sirop de bleuets', couleur:'#1E3A5F', guidee:false, froid:false, cabane:false,
+   fioles:['Bleuets', 'Eau', 'Sucre'],
+   intro:"Chauffe les bleuets avec l'eau, puis le sucre : le jus devient violet !",
+   lecon:"Un sirop, c'est un fruit + du sucre + de l'eau chauffée.",
+   reaction:"Violet et sucré, parfait sur les crêpes !"}
+];
+
+var PHRASE_CYCLE = "L'eau chauffée devient vapeur. La vapeur refroidie redevient gouttes. C'est comme ça que la pluie se fait, et c'est comme ça qu'on fait un sirop.";
+
+function creerPartie(){
+  return {recette:null, phase:'choix', index:0, chauffees:[], cabaneFaite:false,
+    tours:0, terminees:[], erreurs:0, pixelVue:false};
+}
+
+function recetteParId(id){
+  for(var i=0;i<RECETTES.length;i++){ if(RECETTES[i].id===id) return RECETTES[i]; }
+  return null;
+}
+
+function choisirRecette(etat, id){
+  var r = recetteParId(id);
+  if(!r) return {ok:false, raison:'inconnue'};
+  if(id !== 'erable' && etat.terminees.indexOf('erable') === -1)
+    return {ok:false, raison:'recette1-dabord'};
+  etat.recette = id; etat.phase = 'fioles'; etat.index = 0; etat.chauffees = [];
+  etat.cabaneFaite = false; etat.tours = 0;
+  return {ok:true, recette:r};
+}
+
+function etapeSuivante(etat){
+  var r = recetteParId(etat.recette);
+  if(!r) return null;
+  return r.fioles[etat.index] || null;
+}
+
+function toucherFiole(etat, i){
+  var r = recetteParId(etat.recette);
+  if(!r || etat.phase !== 'fioles') return {ok:false, raison:'mauvaise-phase'};
+  if(i < etat.index) return {ok:false, raison:'deja-chaude'};
+  if(i !== etat.index){
+    etat.erreurs++;
+    return {ok:false, raison:'mauvaise-fiole', erreurs:etat.erreurs};
+  }
+  etat.chauffees.push(i);
+  etat.index++;
+  if(etat.index >= r.fioles.length) etat.phase = r.cabane ? 'cabane' : 'verser';
+  return {ok:true, action:(r.froid ? 'ajouter' : 'chauffer'), nom:r.fioles[i],
+    phase:etat.phase, fiolesFinies:(etat.index >= r.fioles.length)};
+}
+
+function toucherChaudiere(etat){
+  var r = recetteParId(etat.recette);
+  if(!r || etat.phase !== 'cabane') return {ok:false, raison:'mauvaise-phase'};
+  etat.cabaneFaite = true;
+  etat.phase = 'verser';
+  return {ok:true};
+}
+
+function verser(etat){
+  if(etat.phase !== 'verser') return {ok:false, raison:'mauvaise-phase'};
+  etat.phase = 'remuer';
+  etat.tours = 0;
+  return {ok:true};
+}
+
+function remuer(etat){
+  if(etat.phase !== 'remuer') return {ok:false, raison:'mauvaise-phase'};
+  etat.tours++;
+  if(etat.tours >= 3) etat.phase = 'servir';
+  return {ok:true, tours:etat.tours, pret:(etat.tours >= 3)};
+}
+
+function servir(etat){
+  var r = recetteParId(etat.recette);
+  if(!r || etat.phase !== 'servir') return {ok:false, raison:'mauvaise-phase'};
+  if(etat.terminees.indexOf(r.id) === -1) etat.terminees.push(r.id);
+  etat.phase = 'faite';
+  var fini = etat.terminees.length >= RECETTES.length;
+  return {ok:true, reaction:r.reaction, phrase:PHRASE_CYCLE, lecon:r.lecon,
+    fini:fini, tasses:etat.terminees.length};
+}
+
+var POINTS_PAR_TASSE = 100;
+function scorePour(tasses){ return Math.max(0, Math.floor(tasses)) * POINTS_PAR_TASSE; }
+
+function fusionSauvegarde(existant, patch){
+  var base = (existant && typeof existant === 'object') ? existant : {};
+  var out = {};
+  var k;
+  for(k in base){ if(Object.prototype.hasOwnProperty.call(base, k)) out[k] = base[k]; }
+  if(patch && patch.visited){
+    var v = {};
+    if(base.visited && typeof base.visited === 'object')
+      for(k in base.visited){ if(Object.prototype.hasOwnProperty.call(base.visited, k)) v[k] = base.visited[k]; }
+    for(k in patch.visited){ if(Object.prototype.hasOwnProperty.call(patch.visited, k)) v[k] = patch.visited[k]; }
+    out.visited = v;
+  }
+  if(patch && patch.termine){
+    var t = {};
+    if(base.termine && typeof base.termine === 'object')
+      for(k in base.termine){ if(Object.prototype.hasOwnProperty.call(base.termine, k)) t[k] = base.termine[k]; }
+    for(k in patch.termine){ if(Object.prototype.hasOwnProperty.call(patch.termine, k)) t[k] = patch.termine[k]; }
+    out.termine = t;
+  }
+  return out;
+}
+
+if(typeof globalThis !== 'undefined'){
+  globalThis.B2 = {RECETTES:RECETTES, PHRASE_CYCLE:PHRASE_CYCLE, creerPartie:creerPartie,
+    recetteParId:recetteParId, choisirRecette:choisirRecette, etapeSuivante:etapeSuivante,
+    toucherFiole:toucherFiole, toucherChaudiere:toucherChaudiere, verser:verser,
+    remuer:remuer, servir:servir, fusionSauvegarde:fusionSauvegarde,
+    POINTS_PAR_TASSE:POINTS_PAR_TASSE, scorePour:scorePour};
+}
+
+/* ============ Couche écran (navigateur seulement) ============ */
+if(typeof document !== 'undefined' && typeof window !== 'undefined'){
+
+var partie = creerPartie();
+var tassePrete = false;
+var fioleChoisie = -1;
+var mouvementReduit = false;
+try{ mouvementReduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+
+var ctxAudio = null, audioPret = false, bruitBouillon = null;
+
+function $(id){ return document.getElementById(id); }
+
+function dire(texte){
+  var p = $('parole-gepeto');
+  p.innerHTML = '<strong>Gepeto :</strong> ' + texte;
+}
+function afficherIndice(texte){ $('indice').textContent = texte || ''; }
+
+/* ---- Sons WebAudio, originaux, créés au premier geste ---- */
+function assurerAudio(){
+  if(ctxAudio) return;
+  try{
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    ctxAudio = new AC();
+    audioPret = true;
+  }catch(e){ ctxAudio = null; }
+}
+function note(freq, duree, type, vol, delai){
+  if(!ctxAudio) return;
+  try{
+    var t = ctxAudio.currentTime + (delai || 0);
+    var o = ctxAudio.createOscillator(), g = ctxAudio.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.12, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + duree);
+    o.connect(g); g.connect(ctxAudio.destination);
+    o.start(t); o.stop(t + duree + 0.05);
+  }catch(e){}
+}
+function sonPling(){ note(880, .18, 'sine', .14, 0); note(1318, .32, 'sine', .11, .12); }
+function sonRire(){ note(660, .12, 'sine', .07, 0); note(520, .15, 'sine', .07, .13); }
+function sonGoutte(){
+  if(!ctxAudio) return;
+  try{
+    var t = ctxAudio.currentTime;
+    var o = ctxAudio.createOscillator(), g = ctxAudio.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(900, t);
+    o.frequency.exponentialRampToValueAtTime(280, t + .22);
+    g.gain.setValueAtTime(.12, t);
+    g.gain.exponentialRampToValueAtTime(.0001, t + .25);
+    o.connect(g); g.connect(ctxAudio.destination);
+    o.start(t); o.stop(t + .3);
+  }catch(e){}
+}
+function sonRemuage(){
+  if(!ctxAudio) return;
+  try{
+    var t = ctxAudio.currentTime, len = Math.floor(ctxAudio.sampleRate * .35);
+    var buf = ctxAudio.createBuffer(1, len, ctxAudio.sampleRate);
+    var d = buf.getChannelData(0);
+    for(var i=0;i<len;i++) d[i] = (Math.random()*2-1) * (1 - i/len);
+    var src = ctxAudio.createBufferSource(); src.buffer = buf;
+    var f = ctxAudio.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 700;
+    var g = ctxAudio.createGain(); g.gain.value = .12;
+    src.connect(f); f.connect(g); g.connect(ctxAudio.destination);
+    src.start(t);
+  }catch(e){}
+}
+function sonBouillonDemarrer(){
+  if(!ctxAudio || bruitBouillon) return;
+  try{
+    var len = Math.floor(ctxAudio.sampleRate * 1.2);
+    var buf = ctxAudio.createBuffer(1, len, ctxAudio.sampleRate);
+    var d = buf.getChannelData(0);
+    for(var i=0;i<len;i++) d[i] = Math.random()*2-1;
+    var src = ctxAudio.createBufferSource(); src.buffer = buf; src.loop = true;
+    var f = ctxAudio.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 320;
+    var g = ctxAudio.createGain(); g.gain.value = .06;
+    src.connect(f); f.connect(g); g.connect(ctxAudio.destination);
+    src.start();
+    bruitBouillon = {src:src, gain:g};
+  }catch(e){}
+}
+function sonBouillonArreter(){
+  if(!bruitBouillon) return;
+  try{ bruitBouillon.src.stop(); }catch(e){}
+  bruitBouillon = null;
+}
+function premierGeste(){
+  assurerAudio();
+  if(ctxAudio && ctxAudio.state === 'suspended'){
+    try{ var p = ctxAudio.resume(); if(p && p.catch) p.catch(function(){}); }catch(e){}
+  }
+}
+document.addEventListener('pointerdown', premierGeste);
+document.addEventListener('keydown', premierGeste);
+document.addEventListener('visibilitychange', function(){
+  if(document.hidden){
+    if(partieEnCours() && !enPause) mettrePause(true);
+    else if(ctxAudio){ try{ ctxAudio.suspend(); }catch(e){} }
+  }else if(!enPause && audioPret && ctxAudio){
+    try{ var p = ctxAudio.resume(); if(p && p.catch) p.catch(function(){}); }catch(e){}
+  }
+});
+
+/* ---- Pause réelle : bouton + pause auto quand l'onglet est caché ---- */
+var enPause = false;
+function partieEnCours(){ return !!partie.recette && $('finale').hidden; }
+function mettrePause(v){
+  enPause = !!v;
+  var voile = $('pause-overlay');
+  if(voile) voile.hidden = !enPause;
+  document.body.classList.toggle('en-pause', enPause);
+  var bp = $('btn-pause');
+  if(bp){ bp.setAttribute('aria-pressed', enPause ? 'true' : 'false'); bp.textContent = enPause ? 'Reprendre' : 'Pause'; }
+  if(enPause){
+    sonBouillonArreter();
+    if(ctxAudio){ try{ ctxAudio.suspend(); }catch(e){} }
+  }else if(audioPret && ctxAudio){
+    try{ var p = ctxAudio.resume(); if(p && p.catch) p.catch(function(){}); }catch(e){}
+  }
+}
+$('btn-pause').addEventListener('click', function(){ mettrePause(!enPause); });
+$('btn-reprendre').addEventListener('click', function(){ mettrePause(false); });
+
+/* ---- Sauvegarde : clé unique hp-pont, fusion, jamais bloquante ---- */
+function lireSauvegarde(){
+  try{
+    var brut = window.localStorage.getItem('hp-pont');
+    if(!brut) return {};
+    var v = JSON.parse(brut);
+    return (v && typeof v === 'object') ? v : {};
+  }catch(e){ return {}; }
+}
+function sauvegarder(patch){
+  try{
+    var next = fusionSauvegarde(lireSauvegarde(), patch);
+    window.localStorage.setItem('hp-pont', JSON.stringify(next));
+  }catch(e){}
+}
+function aujourdHui(){
+  try{ return new Date().toISOString().slice(0,10); }catch(e){ return ''; }
+}
+
+/* ---- Score : 100 points par tasse, un seul score, record persisté ---- */
+var CLE_RECORD = 'hp-b2-record';
+var debutPartie = null;
+function lireRecord(){
+  try{ var v = window.localStorage.getItem(CLE_RECORD); var n = parseInt(v, 10); return isNaN(n) ? 0 : Math.max(0, n); }catch(e){ return 0; }
+}
+function sauverRecord(n){
+  try{ window.localStorage.setItem(CLE_RECORD, String(n)); }catch(e){}
+}
+function scoreActuel(){ return scorePour(partie.terminees.length); }
+function majScore(){
+  var record = lireRecord();
+  var score = scoreActuel();
+  if(score > record){ record = score; sauverRecord(record); }
+  var el = $('score');
+  if(el) el.textContent = 'Score : ' + score + ' / 600 · Record : ' + record;
+  return record;
+}
+function formaterDuree(ms){
+  var s = Math.max(0, Math.floor(ms / 1000));
+  var m = Math.floor(s / 60);
+  var r = s % 60;
+  return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+}
+
+/* Retour au portail et envol vers B3 : liens directs <a href="../portail/index.html">
+   et <a href="../b3-lettre/b3-lettre.html"> — sans retour arrière d'historique. */
+
+/* ---- Dessins en ligne ---- */
+function svgFiole(couleur){
+  return '<svg viewBox="0 0 80 100" aria-hidden="true">'
+    + '<rect x="34" y="4" width="12" height="26" fill="#FAF3E4" stroke="#C9973F" stroke-width="2"/>'
+    + '<circle cx="40" cy="66" r="30" fill="#FAF3E4" stroke="#C9973F" stroke-width="2"/>'
+    + '<circle cx="40" cy="70" r="23" fill="' + couleur + '"/>'
+    + '<circle class="bulle" cx="34" cy="76" r="4" fill="#FAF3E4" opacity=".85"/>'
+    + '<circle class="bulle b2" cx="44" cy="80" r="3" fill="#FAF3E4" opacity=".85"/>'
+    + '<circle class="bulle b3" cx="40" cy="70" r="2.5" fill="#FAF3E4" opacity=".85"/>'
+    + '</svg>';
+}
+function svgTasse(couleur){
+  return '<svg viewBox="0 0 64 64" role="img" aria-label="Tasse servie">'
+    + '<path d="M12 14 h40 v20 q0 16 -16 16 h-8 q-16 0 -16 -16 Z" fill="#FAF3E4" stroke="#C9973F" stroke-width="2"/>'
+    + '<rect x="15" y="17" width="34" height="10" rx="4" fill="' + couleur + '"/>'
+    + '<path d="M52 22 q10 2 8 10 q-2 8 -10 7" fill="none" stroke="#C9973F" stroke-width="3"/>'
+    + '</svg>';
+}
+function svgEtincelle(){
+  return '<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#motif-etincelle"/></svg>';
+}
+
+/* ---- Étincelle : se pose sur la fiole, la marmite, la tasse ---- */
+var elEtincelle = document.createElement('div');
+elEtincelle.id = 'etincelle';
+elEtincelle.setAttribute('aria-hidden', 'true');
+elEtincelle.innerHTML = svgEtincelle();
+function placerEtincelle(cible){
+  if(!cible) return;
+  elEtincelle.classList.remove('envole');
+  cible.appendChild(elEtincelle);
+}
+
+/* ---- Rendu ---- */
+function majProgression(){
+  $('progression').textContent = 'Tasses servies : ' + partie.terminees.length + ' / 6';
+  majScore();
+}
+function majEtagere(){
+  var zone = $('etagere');
+  zone.innerHTML = '';
+  RECETTES.forEach(function(r){
+    var c = document.createElement('div');
+    c.className = 'case-tasse';
+    if(partie.terminees.indexOf(r.id) !== -1){
+      c.innerHTML = svgTasse(r.couleur) + '<span class="nom-mini">' + r.nom + '</span>';
+    }else{
+      c.innerHTML = '<span class="nom-mini">' + r.nom + '</span>';
+    }
+    zone.appendChild(c);
+  });
+}
+function rendreRecettes(){
+  var zone = $('liste-recettes');
+  zone.innerHTML = '';
+  RECETTES.forEach(function(r, idx){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'recette-btn';
+    b.dataset.recette = r.id;
+    var faite = partie.terminees.indexOf(r.id) !== -1;
+    var verrouillee = (r.id !== 'erable' && partie.terminees.indexOf('erable') === -1);
+    if(faite) b.classList.add('faite');
+    if(partie.recette === r.id && partie.phase !== 'faite') b.classList.add('active');
+    if(verrouillee) b.disabled = true;
+    var detail = (idx + 1) + ' · ' + (r.guidee ? 'Guidée par Gepeto' : (r.froid ? 'Recette froide — pas de chauffage' : 'À toi de jouer'));
+    if(faite) detail += ' · Servie !';
+    if(verrouillee) detail += ' · Fais d’abord la recette 1';
+    b.innerHTML = '<span class="nom">' + (faite ? '✓ ' : '') + r.nom + '</span><span class="detail">' + detail + '</span>';
+    b.addEventListener('click', function(){ onChoisirRecette(r.id); });
+    zone.appendChild(b);
+  });
+}
+function rendreFioles(){
+  var zone = $('fioles');
+  zone.innerHTML = '';
+  var r = recetteParId(partie.recette);
+  var cabane = $('cabane');
+  if(!r){
+    $('etape-texte').textContent = '(choisis une recette)';
+    cabane.hidden = true;
+    return;
+  }
+  cabane.hidden = !r.cabane;
+  $('etape-texte').textContent = '— ' + r.nom;
+  r.fioles.forEach(function(nom, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'fiole';
+    b.dataset.fiole = i;
+    var chauffe = partie.chauffees.indexOf(i) !== -1;
+    if(chauffe) b.classList.add('chaude');
+    if(r.guidee && partie.phase === 'fioles' && i === partie.index) b.classList.add('guidee');
+    var verbe = r.froid ? 'Ajouter' : 'Chauffer';
+    var etat = chauffe ? (r.froid ? 'Ajoutée !' : 'Chaude !') : 'Froide';
+    b.innerHTML = svgFiole(r.couleur)
+      + '<span class="etiquette"><span class="nom-fiole">' + (i+1) + ' · ' + nom + '</span>'
+      + '<span class="etat">' + verbe + ' — ' + etat + '</span></span>';
+    b.addEventListener('click', function(){ onFiole(i); });
+    zone.appendChild(b);
+  });
+  majActions();
+}
+function majActions(){
+  var phase = partie.phase;
+  var fiolesActives = (phase === 'fioles' || phase === 'verser');
+  var btns = document.querySelectorAll('#fioles .fiole');
+  for(var i=0;i<btns.length;i++){ btns[i].disabled = !fiolesActives; }
+  $('btn-chaudiere').disabled = (phase !== 'cabane');
+  $('btn-verser').disabled = (phase !== 'verser');
+  $('btn-remuer').disabled = (phase !== 'remuer');
+  $('btn-remuer').textContent = 'Remuer — tour ' + partie.tours + ' / 3';
+  $('btn-servir-tasse').disabled = !(phase === 'servir' && !tassePrete);
+  $('btn-servir-gepeto').disabled = !(phase === 'servir' && tassePrete);
+  $('tasse-zone').hidden = !tassePrete;
+}
+function surlignerBonneFiole(){
+  var btns = document.querySelectorAll('#fioles .fiole');
+  for(var i=0;i<btns.length;i++){
+    btns[i].classList.toggle('guidee', i === partie.index && partie.phase === 'fioles');
+  }
+}
+function montrerVapeurEtGouttes(froid){
+  var s = $('serpentin');
+  s.classList.remove('actif');
+  void s.offsetWidth;
+  s.classList.add('actif');
+  window.setTimeout(function(){ s.classList.remove('actif'); }, 2600);
+}
+function montrerPixel(){
+  if(partie.pixelVue) return;
+  partie.pixelVue = true;
+  var p = $('pixel');
+  p.classList.add('visible');
+  window.setTimeout(function(){ p.classList.remove('visible'); }, 6000);
+}
+
+/* ---- Gestes du joueur ---- */
+function onChoisirRecette(id){
+  var res = choisirRecette(partie, id);
+  if(!res.ok){
+    if(res.raison === 'recette1-dabord')
+      dire("D'abord la recette 1, le sirop d'érable — Gepeto te guide !");
+    return;
+  }
+  tassePrete = false;
+  if(debutPartie === null) debutPartie = Date.now();
+  fioleChoisie = -1;
+  $('phrase-cycle').hidden = true;
+  $('finale').hidden = true;
+  $('tasse-servie').innerHTML = '';
+  var liquide = $('liquide-marmite');
+  liquide.setAttribute('opacity', '0');
+  liquide.setAttribute('fill', res.recette.couleur);
+  $('cuillere').style.transform = 'rotate(0deg)';
+  dire(res.recette.intro);
+  afficherIndice('');
+  rendreRecettes();
+  rendreFioles();
+  majProgression();
+  var premier = document.querySelector('#fioles .fiole');
+  if(premier) placerEtincelle(premier);
+}
+function onFiole(i){
+  if(partie.phase === 'verser'){
+    fioleChoisie = i;
+    var btns = document.querySelectorAll('#fioles .fiole');
+    for(var j=0;j<btns.length;j++) btns[j].classList.toggle('guidee', j === i);
+    dire('Bien ! Touche la marmite pour verser.');
+    return;
+  }
+  if(partie.phase !== 'fioles'){
+    dire('Pas maintenant — regarde les étapes.');
+    return;
+  }
+  var r = recetteParId(partie.recette);
+  var res = toucherFiole(partie, i);
+  if(!res.ok){
+    if(res.raison === 'mauvaise-fiole'){
+      sonRire();
+      dire("Hi hi ! Ce n'est pas celle-là. Elle refroidit, on recommence — rien n'est cassé.");
+      if(partie.erreurs >= 2){
+        var bon = etapeSuivante(partie);
+        if(bon) afficherIndice('Indice doux : l’étincelle scintille vers « ' + bon + ' ».');
+        surlignerBonneFiole();
+      }
+    }else if(res.raison === 'deja-chaude'){
+      dire('Celle-ci est déjà prête !');
+    }
+    return;
+  }
+  var btn = document.querySelector('#fioles .fiole[data-fiole="' + i + '"]');
+  if(btn){
+    btn.classList.add('chaude');
+    btn.classList.remove('guidee');
+    placerEtincelle(btn);
+    if(res.action === 'chauffer'){
+      btn.classList.add('bouillante');
+      sonBouillonDemarrer();
+      window.setTimeout(function(){ btn.classList.remove('bouillante'); sonBouillonArreter(); }, 1800);
+    }else{
+      sonGoutte();
+    }
+    montrerVapeurEtGouttes(r.froid);
+  }
+  afficherIndice('');
+  if(res.fiolesFinies){
+    if(partie.phase === 'cabane'){
+      dire('L’eau d’érable a bien chauffé ! Maintenant, touche la chaudière de la cabane pour faire tomber la goutte de sirop.');
+    }else{
+      dire('Toutes les fioles sont prêtes ! Verse dans la marmite.');
+    }
+  }else{
+    var suiv = etapeSuivante(partie);
+    if(suiv){
+      if(r.froid) dire('Bien ! Maintenant, ajoute « ' + suiv + ' ».');
+      else dire('Bien, ça bout ! Maintenant, chauffe « ' + suiv + ' ».');
+    }
+  }
+  rendreFioles();
+  if(btn) placerEtincelle(document.querySelector('#fioles .fiole[data-fiole="' + i + '"]'));
+  surlignerBonneFiole();
+}
+function onChaudiere(){
+  var res = toucherChaudiere(partie);
+  if(!res.ok){ dire('Pas maintenant — chauffe d’abord les fioles.'); return; }
+  sonGoutte();
+  var g = document.querySelector('#gouttes .goutte');
+  if(g){ g.classList.add('sirop'); }
+  montrerVapeurEtGouttes(false);
+  placerEtincelle($('btn-chaudiere'));
+  dire('La goutte de sirop tombe dans le petit pot ! Verse dans la marmite.');
+  majActions();
+}
+function onVerser(){
+  var res = verser(partie);
+  if(!res.ok){ dire('Verse seulement quand toutes les fioles sont prêtes.'); return; }
+  sonGoutte();
+  var r = recetteParId(partie.recette);
+  var liquide = $('liquide-marmite');
+  liquide.setAttribute('fill', r ? r.couleur : '#C9973F');
+  liquide.setAttribute('opacity', '0.95');
+  placerEtincelle(document.querySelector('#marmite-zone .scene'));
+  montrerPixel();
+  dire('Dans la marmite ! Maintenant, remue trois tours — l’étincelle tourne avec la cuillère.');
+  majActions();
+}
+function onRemuer(){
+  var res = remuer(partie);
+  if(!res.ok){ dire('Remue seulement après avoir versé.'); return; }
+  sonRemuage();
+  $('cuillere').style.transform = 'rotate(' + (partie.tours * 120) + 'deg)';
+  placerEtincelle(document.querySelector('#marmite-zone .scene'));
+  if(res.pret){
+    dire('Bien remué, trois tours ! Sers dans une tasse.');
+  }else{
+    dire('Tour ' + partie.tours + '… encore ' + (3 - partie.tours) + ' !');
+  }
+  majActions();
+}
+function onServirTasse(){
+  if(partie.phase !== 'servir' || tassePrete) return;
+  var r = recetteParId(partie.recette);
+  tassePrete = true;
+  $('tasse-servie').innerHTML = svgTasse(r ? r.couleur : '#C9973F');
+  $('tasse-zone').hidden = false;
+  placerEtincelle($('tasse-servie'));
+  sonGoutte();
+  if(r && r.id === 'limonade') dire('La tasse est pleine — avec un glaçon ! Sers-la à Gepeto.');
+  else dire('La tasse est pleine, la vapeur monte… Sers-la à Gepeto !');
+  majActions();
+}
+function onServirGepeto(){
+  if(!tassePrete) return;
+  var res = servir(partie);
+  if(!res.ok) return;
+  sonPling();
+  $('phrase-texte').textContent = '« ' + res.phrase + ' »';
+  $('lecon-texte').textContent = 'Tu apprends : ' + res.lecon;
+  $('phrase-cycle').hidden = false;
+  dire('Gepeto goûte… « ' + res.reaction + ' »');
+  var recordAvant = lireRecord();
+  majEtagere();
+  majProgression();
+  rendreRecettes();
+  rendreFioles();
+  if(res.fini){
+    sauvegarder({termine:{B2:{date:aujourdHui()}}});
+    var record = lireRecord();
+    var duree = debutPartie ? formaterDuree(Date.now() - debutPartie) : '—';
+    $('bilan').textContent = 'Ton bilan : score ' + scoreActuel() + ' / 600 · temps ' + duree
+      + ' · erreurs douces ' + partie.erreurs + ' · record ' + record
+      + (scoreActuel() > recordAvant ? ' — Nouveau record !' : '');
+    var fin = $('finale');
+    fin.hidden = false;
+    elEtincelle.classList.add('envole');
+    fin.scrollIntoView({behavior:(mouvementReduit ? 'auto' : 'smooth'), block:'nearest'});
+  }else{
+    dire('Gepeto goûte… « ' + res.reaction + ' » Choisis ta prochaine recette !');
+  }
+}
+
+/* ---- Partager : « bats mon score », navigator.share + repli presse-papiers ---- */
+function copierPressePapiers(texte, ok){
+  function repliZone(){
+    try{
+      var z = document.createElement('textarea');
+      z.value = texte; z.setAttribute('readonly', '');
+      z.style.position = 'fixed'; z.style.opacity = '0';
+      document.body.appendChild(z); z.select();
+      var fait = document.execCommand('copy');
+      document.body.removeChild(z);
+      return fait;
+    }catch(e){ return false; }
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(texte).then(function(){ if(ok) ok(); }, function(){ if(repliZone() && ok) ok(); });
+  }else if(repliZone() && ok){ ok(); }
+}
+function partagerScore(){
+  var score = scoreActuel();
+  var texte = 'B2 — Le système d\'évaporation : j\'ai fait ' + score + ' points sur 600 et servi les 6 boissons sans alcool à Gepeto ! Bats mon score ? ' + window.location.href;
+  var msg = $('partage-msg');
+  function confirme(){ if(msg) msg.textContent = 'Copié ! Colle-le où tu veux pour défier quelqu\'un.'; }
+  if(navigator.share){
+    try{
+      var pr = navigator.share({title:'B2 — Le système d\'évaporation', text:texte, url:window.location.href});
+      if(pr && pr.catch) pr.catch(function(){ copierPressePapiers(texte, confirme); });
+    }catch(e){ copierPressePapiers(texte, confirme); }
+  }else{
+    copierPressePapiers(texte, confirme);
+  }
+}
+$('btn-partager').addEventListener('click', partagerScore);
+
+$('btn-chaudiere').addEventListener('click', onChaudiere);
+$('btn-verser').addEventListener('click', onVerser);
+$('btn-remuer').addEventListener('click', onRemuer);
+$('btn-servir-tasse').addEventListener('click', onServirTasse);
+$('btn-servir-gepeto').addEventListener('click', onServirGepeto);
+$('btn-rejouer').addEventListener('click', function(){
+  partie = creerPartie();
+  tassePrete = false;
+  debutPartie = null;
+  $('bilan').textContent = '';
+  $('partage-msg').textContent = '';
+  $('finale').hidden = true;
+  $('phrase-cycle').hidden = true;
+  $('tasse-servie').innerHTML = '';
+  $('liquide-marmite').setAttribute('opacity', '0');
+  $('cuillere').style.transform = 'rotate(0deg)';
+  dire('On recommence ? Choisis une recette — la première reste guidée par Gepeto.');
+  rendreRecettes();
+  rendreFioles();
+  majEtagere();
+  majProgression();
+});
+
+document.addEventListener('keydown', function(e){
+  if(e.key >= '1' && e.key <= '3'){
+    var btns = document.querySelectorAll('#fioles .fiole');
+    var i = Number(e.key) - 1;
+    if(btns[i] && !btns[i].disabled) btns[i].click();
+  }else if(e.key === 'p' || e.key === 'P' || e.key === 'Escape'){
+    mettrePause(!enPause);
+  }else if(e.key === 'Enter'){
+    var v = $('btn-verser');
+    if(partie.phase === 'verser' && document.activeElement !== v && !v.disabled){
+      e.preventDefault();
+      v.click();
+    }
+  }
+});
+
+/* ---- Ouverture : visite enregistrée, sans jamais effacer le reste ---- */
+(function init(){
+  sauvegarder({visited:{B2:{date:aujourdHui(), urlEntree:window.location.href}}});
+  var ancien = lireSauvegarde();
+  if(ancien && ancien.termine && ancien.termine.B2){
+    dire('Tu as déjà terminé ce tableau une fois — tu peux rejouer tes recettes préférées !');
+  }
+  rendreRecettes();
+  rendreFioles();
+  majEtagere();
+  majProgression();
+  majActions();
+})();
+
+}
+</script>
+</body>
+</html>
