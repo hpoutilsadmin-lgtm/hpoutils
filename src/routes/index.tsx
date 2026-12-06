@@ -223,7 +223,7 @@ function Index() {
             </article>
             <article className="pillar-card">
               <h3>Groupes, organismes et commerces</h3>
-              <p>Un jeu aux couleurs de votre commerce ou de votre organisme, que vos clients jouent, partagent et retiennent ; des ateliers pour vos groupes, à Terrebonne et dans Lanaudière, on vient chez vous. Jeux à vos couleurs dès 19 $ (aperçu gratuit, vente bientôt ouverte), ateliers pour groupes 150 à 290 $, aucune taxe ajoutée.</p>
+              <p>Un jeu aux couleurs de votre commerce ou de votre organisme, que vos clients jouent, partagent et retiennent ; des ateliers pour vos groupes, à Terrebonne et dans Lanaudière, on vient chez vous. Jeux à vos couleurs (aperçu gratuit, vente bientôt ouverte), ateliers pour groupes 150 à 290 $, aucune taxe ajoutée.</p>
               <Link className="pillar-cta" to="/jeux-a-votre-image">Voir les jeux à votre image →</Link>
               <Link className="pillar-cta" to="/ateliers">Voir les ateliers →</Link>
             </article>
@@ -237,7 +237,7 @@ function Index() {
           <div className="pillar-grid">
             <article className="pillar-card">
               <h3>Les Passeurs</h3>
-              <p>Le programme qui tiendra le gratuit debout : 3 $ CAD par mois, inscription par courriel ouverte, aucun prélèvement sans confirmation. C'est un abonnement, pas un outil gratuit.</p>
+              <p>Le programme qui tiendra le gratuit debout : 3 $ CAD par mois, inscription par courriel ouverte, aucun prélèvement sans confirmation. Première feuille le 20 décembre 2026. C'est un abonnement, pas un outil gratuit.</p>
               <Link className="pillar-cta" to="/les-passeurs">Découvrir les Passeurs →</Link>
             </article>
             <article className="pillar-card">

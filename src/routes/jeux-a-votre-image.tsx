@@ -113,6 +113,9 @@ function Page() {
         <Link to="/contact">Écrire à la direction humaine →</Link>
       </p>
       <p style={P}>
+        Vente bientôt ouverte — essayez l&apos;aperçu gratuit dès maintenant, et écrivez-nous pour être prévenu de l&apos;ouverture.
+      </p>
+      <p style={P}>
         Les prix :{" "}
         <a href="#express" style={CHIP}>Express 19 $ CAD</a>
         <a href="#evenement" style={CHIP}>Événement 199 $ CAD</a>

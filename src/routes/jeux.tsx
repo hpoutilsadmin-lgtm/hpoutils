@@ -1265,7 +1265,7 @@ function JeuxPage() {
             </article>
             <article className="pillar-card">
               <h3>Les outils gratuits</h3>
-              <p>Pour la vraie vie entre deux parties : Huit outils pour la vraie vie : préparer son héritage, trancher une décision, comprendre la paperasse, comparer les prix, préparer un appel difficile, savoir quelle démarche faire, garder ses codes en sécurité et suivre les promesses — qui doit quoi, pour quand.</p>
+              <p>Pour la vraie vie entre deux parties : Neuf outils pour la vraie vie : préparer son héritage, trancher une décision, comprendre la paperasse, comparer les prix, préparer un appel difficile, savoir quelle démarche faire, garder ses codes en sécurité, suivre les promesses — qui doit quoi, pour quand — et vérifier avant de payer.</p>
               <Link to="/outils" className="pillar-cta">Voir les outils →</Link>
             </article>
           </div>
