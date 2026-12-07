@@ -61,7 +61,7 @@ Conçus au Québec, dans l'esprit de la Loi 25 ; sélecteur de province pour tou
 - Un petit pas à la fois (/outils/un-petit-pas-a-la-fois) : trois petits outils gratuits — respiration guidée, carte ikigaï, plan WOOP de 7 jours. Sans compte, tout reste sur l'appareil.
 - Contrat humain-IA (/outils-web/contrat-humain-ia.html) : une feuille d'une page, en 2 minutes, qui fixe vos règles avec votre assistant IA. Gratuit, sans compte.
 - La garde (/outils-web/la-garde.html) : le trio — trois outils gratuits, sans compte, pour la vraie vie ; on choisit celui qui correspond à sa situation.
-- La Boîte à outils (/boite/) : 8 outils pour la vraie vie réunis au même endroit.
+- La Boîte à outils (/boite/) : 9 outils pour la vraie vie réunis au même endroit.
 - Le Passeur de savoir (/passeur-de-savoir/) : les trucs et savoirs des gens, recueillis pour être transmis.
 
 ## Les kits Sans Honte — 5 $ le kit (page /sans-honte)

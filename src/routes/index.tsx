@@ -146,6 +146,14 @@ function Index() {
         </div>
       </section>
 
+      {/* Preuve sociale (lot 7 déc. 2026, audit 56/100 volet B) : compte
+          vérifié le 6 déc. 2026 — 13 jeux « Approuvé par un testeur »
+          (table APPROBATIONS de jeux.tsx) ; les 3 mentions
+          « Créateur : HP » ne comptent pas. Juste sous le hero. */}
+      <p style={{ textAlign: "center", fontFamily: "Georgia,serif", fontSize: 17, fontWeight: 700, color: "#8A5A2B", margin: "28px 16px 0" }}>
+        13 jeux approuvés par des testeurs
+      </p>
+
       {/* DEUX PORTES (Jour 3, 6 nov. 2026, lot 2) : « Un outil pour moi »
           vers /outils et « Un atelier pour mon groupe » vers /ateliers,
           AU-DESSUS de « Vous cherchez quoi ? », sans remplacer la
@@ -181,7 +189,10 @@ function Index() {
         <p><strong>Idée cadeau</strong> — Des outils concrets pour la vraie vie : kits Sans Honte 5 $, livres dès 10 $, tomes dès 5 $.</p>
         <Link to="/sans-honte" className="banniere-noel-cta">Voir les idées cadeaux</Link>
       </div>
-      {/* Bannière Noël 2 « Amusez-vous gratuitement » (lot Décor de Noël, 10 nov. 2026) : accueil seulement, en flux. */}
+      {/* Bannière Noël 2 « Amusez-vous gratuitement » (lot Décor de Noël, 10 nov. 2026) : accueil seulement, en flux.
+          Gardée pour les Fêtes (décision du chef, 7 déc. 2026, délégation) :
+          doublon de la porte hero, mais contenu saisonnier — retrait au
+          démontage du décor de Noël, en janvier. */}
       <div className="banniere-noel" aria-label="Amusez-vous gratuitement">
         <p><strong>Amusez-vous gratuitement</strong> — 57 jeux gratuits, sans compte, et 666 recettes à essayer.</p>
         <Link to="/jeux" className="banniere-noel-cta">Jouer gratuitement</Link>
@@ -203,11 +214,10 @@ function Index() {
               <p>666 recettes pour cuisiner avec ce qu'on a sous la main : cherchez par ingrédients, convertissez les températures du four et trouvez quoi faire avec les restes.</p>
               <a className="pillar-cta" href="/en-cuisine/">Ouvrir En cuisine →</a>
             </article>
-            <article className="pillar-card">
-              <h3>Jeux</h3>
-              <p>57 jeux gratuits, jouables dans votre navigateur</p>
-              <Link className="pillar-cta" to="/jeux">Voir les jeux →</Link>
-            </article>
+            {/* Carte Jeux retirée le 7 déc. 2026 (audit 56/100,
+                volet B) : doublon de la porte hero JE VEUX JOUER,
+                visible sans défiler. /jeux garde son entrée au hero
+                et dans la navigation. */}
             {/* LOT-TROUVABILITE-OUTILS (2 déc. 2026, direction HP, appel
                 vocal 08 h 21) : l'urgence passe en premier — la liste
                 d'urgence gratuite, sans compte, visible dès l'accueil.
@@ -225,7 +235,10 @@ function Index() {
               <h3>Groupes, organismes et commerces</h3>
               <p>Un jeu aux couleurs de votre commerce ou de votre organisme, que vos clients jouent, partagent et retiennent ; des ateliers pour vos groupes, à Terrebonne et dans Lanaudière, on vient chez vous. Jeux à vos couleurs (aperçu gratuit, vente bientôt ouverte), ateliers pour groupes 150 à 290 $, aucune taxe ajoutée.</p>
               <Link className="pillar-cta" to="/jeux-a-votre-image">Voir les jeux à votre image →</Link>
-              <Link className="pillar-cta" to="/ateliers">Voir les ateliers →</Link>
+              {/* Lien « Voir les ateliers » retiré le 7 déc. 2026
+                  (audit 56/100, volet B) : doublon — la porte ateliers
+                  reste « Un atelier pour mon groupe » ci-dessus et la
+                  section « Ateliers & conférence » plus bas. */}
             </article>
           </div>
         </div>

@@ -95,7 +95,7 @@ const ROWS: Row[] = [
   { cat: "Atelier", offre: "Ateliers — forfaits groupe", prix: "150 $ à 290 $ CAD selon l’atelier, aucune taxe ajoutée", href: "/ateliers", label: "Voir les ateliers" },
   { cat: "Jeu", offre: "Ton jeu à toi, en 30 secondes — jeu de course personnalisé (prénom + thème), aperçu gratuit jouable (Bientôt — prix prévu, aucun achat possible pour l'instant)", prix: "Prix prévu : 5 $ CAD, aucune taxe ajoutée", href: "/ton-jeu-a-toi", label: "Essayer l'aperçu gratuit" },
   { cat: "Jeu sur mesure", offre: "Jeux à votre image — un jeu aux couleurs de votre commerce (Express 19 $ CAD, Événement 199 $ CAD, Saisonnier 299 $ CAD, Permanent 399 $ CAD, hébergement gratuit l’année 1 puis 29 $ CAD/an, aucune taxe ajoutée — paiement seulement après votre oui explicite, voir la page de l’offre.)", prix: "19 $ à 399 $ CAD selon le niveau, aucune taxe ajoutée", href: "/jeux-a-votre-image", label: "Voir l’offre" },
-  { cat: "Outils", offre: "Outils web HP — la Boîte à outils (8 outils), En cuisine, le Passeur de savoir et 4 outils rapides, gratuits, sans compte : Le reste du mois, Ça vaut-tu la peine ?, Le relais, Maintenant", prix: "Gratuit", href: "/outils", label: "Voir les outils" },
+  { cat: "Outils", offre: "Outils web HP — la Boîte à outils (9 outils), En cuisine, le Passeur de savoir et 7 outils rapides, gratuits, sans compte : Le reste du mois, Ça vaut-tu la peine ?, Le relais, Maintenant, Un petit pas à la fois, Contrat humain-IA, La garde", prix: "Gratuit", href: "/outils", label: "Voir les outils" },
 ];
 
 const BLOCS = [
