@@ -101,12 +101,25 @@ export async function fulfillPasseursSubscription(session: any, env: StripeEnv) 
   }
 
   // Dates réelles de la période, lues sur l'abonnement Stripe.
+  // API Stripe >= 2025-03-31 (basil) : current_period_end n'existe plus
+  // sur l'abonnement, il vit sur chaque item (items.data[].current_period_end).
+  // Le client est épinglé 2026-03-25.dahlia (stripe.server.ts) : lire
+  // subscription.current_period_end donne undefined -> Date invalide ->
+  // toISOString() lève RangeError -> webhook 400, aucune ligne, aucune
+  // bienvenue, rejeu Stripe en boucle. On lit l'item, avec repli sur
+  // l'ancien champ si la passerelle renvoie l'ancienne forme, et on
+  // lève un message explicite (jamais une date inventée) si les deux
+  // sont absents.
   const subscription = await stripe.subscriptions.retrieve(subscriptionId);
   const customerId =
     typeof subscription.customer === "string" ? subscription.customer : null;
-  const dateFinPeriode = new Date(
-    (subscription as any).current_period_end * 1000,
-  ).toISOString();
+  const periodEndSeconds: number | undefined =
+    (subscription as any).items?.data?.[0]?.current_period_end ??
+    (subscription as any).current_period_end;
+  if (typeof periodEndSeconds !== "number" || !Number.isFinite(periodEndSeconds)) {
+    throw new Error("Passeurs: date de fin de période introuvable sur l'abonnement Stripe");
+  }
+  const dateFinPeriode = new Date(periodEndSeconds * 1000).toISOString();
 
   // Jeton d'annulation : 32 octets aléatoires, jamais journalisé.
   const jeton = randomBytes(32).toString("hex");
