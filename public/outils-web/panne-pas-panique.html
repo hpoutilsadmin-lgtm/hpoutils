@@ -1,0 +1,224 @@
+<!-- HP · outils web · Panne pas panique · v1.0 · 2026-12-09 · données ouvertes Hydro-Québec -->
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panne pas panique — pannes Hydro-Québec en direct et quoi faire | HP Outils</title>
+<meta name="description" content="Panne de courant au Québec ? Voyez les pannes Hydro-Québec en cours près de chez vous, l'heure de retour estimée, et quoi faire maintenant. Gratuit, sans compte, fonctionne hors ligne.">
+<meta property="og:title" content="Panne pas panique — pannes Hydro-Québec en direct">
+<meta property="og:description" content="Les pannes en cours près de chez vous, l'heure de retour estimée, et les bons gestes. Gratuit, sans compte, fait au Québec.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:url" content="https://www.hp-outils.com/panne-pas-panique">
+<meta property="og:image" content="https://www.hp-outils.com/images/share-hp.jpg">
+<link rel="canonical" href="https://www.hp-outils.com/panne-pas-panique">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Panne pas panique","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"inLanguage":"fr-CA","description":"Pannes Hydro-Québec en cours près de chez vous, heure de retour estimée et gestes à poser. Gratuit, sans compte, données ouvertes Hydro-Québec.","author":{"@type":"Organization","name":"HP — des outils pour la vraie vie","url":"https://www.hp-outils.com"}}
+</script>
+<style>
+:root{--nuit:#1E3A5F;--creme:#FAF3E4;--dore:#C9973F;--dore-clair:#D9A860;--brun:#8A5A2B;--rouge:#C0392B;--encre:#26303a;--carte:#fffdf7;--bord:#e3d3ae}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--creme);color:var(--encre);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55;font-size:17px}
+header.site{background:var(--nuit);box-shadow:0 2px 14px rgba(30,58,95,.3)}
+header.site .barre{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lockup{display:flex;align-items:center;gap:10px;text-decoration:none}
+.lockup img{width:48px;height:48px;border-radius:50%;flex:none}
+.lockup .hp{font-family:Georgia,serif;font-weight:700;font-size:1.5rem;color:var(--dore-clair);line-height:1}
+.lockup .devise{font-size:.8rem;color:rgba(250,243,228,.75)}
+.retour{color:var(--dore-clair);text-decoration:none;font-weight:600;min-height:48px;display:inline-flex;align-items:center;white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:0 16px 24px}
+.hero{text-align:center;padding:22px 0 6px}
+.hero h1{font-family:Georgia,serif;color:var(--nuit);font-size:2rem;margin:.2em 0}
+.hero p{margin:.4em auto;max-width:560px}
+.bandeau{display:none;border-radius:12px;padding:12px 16px;margin:14px 0;font-weight:600}
+.bandeau.horsligne{display:block;background:var(--rouge);color:#fff}
+.bandeau.info{display:block;background:#f3e5c3;color:var(--brun);border:1px solid var(--bord)}
+.carte{background:var(--carte);border:1px solid var(--bord);border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 4px 18px rgba(30,58,95,.08)}
+label{font-weight:700;color:var(--nuit);display:block;margin-bottom:6px}
+input[type=search]{width:100%;font-size:16px;padding:13px 14px;border:2px solid var(--bord);border-radius:12px;background:#fff;min-height:52px}
+.rangee{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button{font-size:1rem;font-weight:700;border-radius:12px;border:2px solid var(--brun);background:#fff;color:var(--brun);min-height:52px;padding:10px 18px;cursor:pointer;transition:transform .15s ease-out}
+button:active{transform:scale(.97)}
+button.principal{background:var(--nuit);border-color:var(--nuit);color:var(--creme)}
+button[aria-pressed=true]{background:var(--dore);border-color:var(--dore);color:#fff}
+.resume{font-family:Georgia,serif;font-size:1.25rem;color:var(--nuit);margin:.2em 0}
+.maj{font-size:.9rem;color:var(--brun)}
+ul.pannes{list-style:none;margin:0;padding:0}
+li.panne{border-top:1px solid var(--bord);padding:12px 2px}
+li.panne:first-child{border-top:none}
+.lieu{font-weight:800;color:var(--nuit);font-size:1.05rem}
+.etiquette{display:inline-block;font-size:.78rem;font-weight:800;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+.etiquette.panne{background:var(--rouge);color:#fff}
+.etiquette.planifie{background:var(--dore);color:#fff}
+.details{font-size:.95rem}
+.gestes label{display:flex;gap:12px;align-items:flex-start;font-weight:500;color:var(--encre);padding:10px 0;border-top:1px solid var(--bord);cursor:pointer}
+.gestes label:first-of-type{border-top:none}
+.gestes input{width:26px;height:26px;flex:none;margin-top:2px;accent-color:var(--brun)}
+.alerte{background:#fdecea;border:2px solid var(--rouge);border-radius:12px;padding:12px 16px;font-weight:700}
+h2{font-family:Georgia,serif;color:var(--nuit)}
+footer{text-align:center;font-size:.9rem;color:var(--brun);padding:18px 16px 30px}
+.conditions{font-size:.88rem;color:#5a4a33}
+@media(min-width:768px){main{max-width:820px}.hero h1{font-size:2.4rem}}
+@media(hover:hover) and (pointer:fine){button:hover{filter:brightness(1.06)}.retour:hover{color:#fff}}
+.feuille{display:none}
+@media print{
+ body>*{display:none!important}
+ .feuille{display:block!important;color:#000;font-size:14pt}
+ .feuille h1{font-size:22pt;margin:0 0 4pt}
+ .feuille .dateimp{font-size:16pt;font-weight:800;border:2pt solid #000;padding:6pt 10pt;margin:10pt 0}
+ .feuille li{margin:6pt 0}
+}
+</style>
+</head>
+<body>
+<header class="site"><div class="barre">
+<a class="lockup" href="/"><img src="/hgpto/gepeto/tete-144.png" alt="Sir H. Gepeto" width="48" height="48"><span><span class="hp">HP</span><br><span class="devise">Des outils pour la vraie vie</span></span></a>
+<a class="retour" href="/outils-web/index.html">← Tous les outils</a>
+</div></header>
+<main>
+<section class="hero">
+<h1>⚡ Panne pas panique</h1>
+<p>Les pannes de courant <strong>Hydro-Québec en cours</strong> près de chez vous, l'heure de retour estimée, et <strong>quoi faire maintenant</strong>. Gratuit, sans compte.</p>
+</section>
+<div id="bandeau" class="bandeau" role="status"></div>
+<section class="carte" aria-label="Pannes en cours">
+<p class="resume" id="resume">Chargement des pannes en cours…</p>
+<p class="maj" id="maj"></p>
+<label for="recherche">Votre ville ou votre code postal</label>
+<input type="search" id="recherche" placeholder="Ex. : Terrebonne ou J6W" autocomplete="off">
+<div class="rangee">
+<button id="filtre" aria-pressed="false">Pannes seulement</button>
+<button id="majbtn" class="principal">Mettre à jour</button>
+<button id="imprimer">🖨 Imprimer la feuille</button>
+</div>
+<ul class="pannes" id="liste"></ul>
+<p class="conditions">Source : données ouvertes d'Hydro-Québec, mises à jour aux 15 minutes. Information approximative et indicative : les heures de retour ne sont pas garanties, certaines zones peuvent ne pas figurer, et les réseaux municipaux (Hydro-Sherbrooke et autres) n'y sont pas. Pour signaler une panne : <a href="tel:18007902424">1 800 790-2424</a>. En cas de danger : <strong>911</strong>.</p>
+</section>
+<section class="carte gestes" aria-label="Quoi faire maintenant">
+<h2>Quoi faire maintenant</h2>
+<div class="alerte">Fil électrique tombé, odeur de gaz, danger immédiat : éloignez-vous et composez le <a href="tel:911">911</a>.</div>
+<label><input type="checkbox" data-geste="1"><span><strong>Vérifiez vos disjoncteurs</strong> et regardez si vos voisins sont touchés aussi.</span></label>
+<label><input type="checkbox" data-geste="2"><span><strong>Gardez frigo et congélateur fermés</strong> : le froid tient des heures si on n'ouvre pas.</span></label>
+<label><input type="checkbox" data-geste="3"><span><strong>Éclairez à la lampe de poche</strong>, jamais à la chandelle sans surveillance.</span></label>
+<label><input type="checkbox" data-geste="4"><span><strong>Débranchez les appareils sensibles</strong> et gardez un seul éclairage allumé pour voir le retour du courant.</span></label>
+<label><input type="checkbox" data-geste="5"><span><strong>Prenez des nouvelles de vos voisins</strong>, surtout les aînés et les personnes seules.</span></label>
+<label><input type="checkbox" data-geste="6"><span><strong>Préparez la suite</strong> : eau, nourriture sans cuisson, médicaments, chargeur — la liste complète est dans <a href="/outils-web/survie-72h.html">Survie 72h</a>.</span></label>
+</section>
+<section class="carte" aria-label="Liste 72 heures">
+<h2>La liste 72 heures, en bref</h2>
+<ul>
+<li>Eau : 2 litres par personne par jour, pour 3 jours.</li>
+<li>Nourriture qui ne demande pas de cuisson, ouvre-boîte manuel.</li>
+<li>Lampe de poche, piles, radio à piles ou à manivelle.</li>
+<li>Médicaments, trousse de premiers soins, argent comptant.</li>
+<li>Couvertures chaudes, vêtements de rechange, documents importants.</li>
+</ul>
+<p><a href="/survie-72h">Ouvrir l'outil Survie 72h complet →</a></p>
+</section>
+</main>
+<footer>
+<p><a href="/">Accueil HP Outils</a> · <a href="/outils-web/index.html">Tous les outils gratuits</a></p>
+<p>Accéléré par IA, direction humaine.</p>
+</footer>
+<section class="feuille" id="feuille" aria-hidden="true"></section>
+<script>
+"use strict";
+var RELAIS="/api/public/pannes";
+var CLE="hp-panne-pas-panique-v1", CLE_GESTES="hp-panne-gestes-v1", CLE_LIEUX="hp-panne-lieux-v1";
+var etat={items:[],recu:null,filtre:false};
+function $(id){return document.getElementById(id)}
+function norm(s){return (s||"").toString().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function heure(ts){if(!ts)return"";var d=new Date(ts);return d.toLocaleString("fr-CA",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}
+function bandeau(msg,classe){var b=$("bandeau");b.textContent=msg||"";b.className="bandeau"+(msg?" "+classe:"")}
+function sauver(){try{localStorage.setItem(CLE,JSON.stringify({items:etat.items,recu:etat.recu}))}catch(e){}}
+function restaurer(){try{var d=JSON.parse(localStorage.getItem(CLE)||"null");if(d&&d.items&&d.items.length){etat.items=d.items;etat.recu=d.recu;return true}}catch(e){}return false}
+function charger(){
+ bandeau("","");$("resume").textContent="Chargement des pannes en cours…";
+ return fetch(RELAIS,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+ .then(function(j){
+  if(!j.items)throw new Error("flux");
+  etat.items=j.items;etat.recu=j.recu||Date.now();sauver();afficher();resoudreLieux();
+ }).catch(function(){
+  if(restaurer()){afficher();bandeau("Hors ligne — dernières données reçues le "+heure(etat.recu)+". Ce n'est pas du direct : confirmez quand le réseau revient.","horsligne")}
+  else{$("resume").textContent="Impossible de joindre les données Hydro-Québec pour le moment.";$("maj").textContent="Vérifiez votre connexion, puis touchez « Mettre à jour ». En cas de danger : 911.";bandeau("Hors ligne — aucune donnée reçue sur cet appareil pour l'instant. La section « Quoi faire maintenant » fonctionne sans réseau.","horsligne")}
+ });
+}
+function afficher(){
+ var q=norm($("recherche").value.trim());
+ var items=etat.items.filter(function(i){return !etat.filtre||i.type==="panne"});
+ var pannes=etat.items.filter(function(i){return i.type==="panne"});
+ var clients=pannes.reduce(function(a,i){return a+i.clients},0);
+ $("resume").textContent=pannes.length+" panne"+(pannes.length>1?"s":"")+" en cours au Québec · "+clients.toLocaleString("fr-CA")+" clients sans courant";
+ $("maj").textContent=etat.recu?("Données reçues le "+heure(etat.recu)+" · source Hydro-Québec, mise à jour aux 15 minutes"):"";
+ var visibles=items.filter(function(i){return !q||norm(i.lieu).indexOf(q)>-1||norm(i.codePostal||"").indexOf(q.replace(/\s/g,""))>-1});
+ visibles.sort(function(a,b){if(a.type!==b.type)return a.type==='panne'?-1:1;return b.clients-a.clients});
+ var ul=$("liste");ul.innerHTML="";
+ if(!visibles.length){ul.innerHTML="<li class='panne'>Aucun résultat pour cette recherche dans les données reçues. Essayez le nom d'une ville voisine — ou bonne nouvelle : votre secteur n'est peut-être pas touché.</li>";return}
+ visibles.slice(0,80).forEach(function(i){
+  var li=document.createElement("li");li.className="panne";
+  var titre=i.lieu||"Secteur non nommé";
+  var det=[];
+  if(i.clients)det.push(i.clients.toLocaleString("fr-CA")+" clients touchés");
+  if(i.debut)det.push("depuis le "+heure(i.debut));
+  if(i.retour)det.push("retour estimé : "+heure(i.retour)+" (non garanti)");
+  if(i.cause)det.push("cause : "+i.cause);
+  li.innerHTML="<span class='lieu'></span><span class='etiquette "+i.type+"'>"+(i.type==="panne"?"Panne":"Travaux planifiés")+"</span><div class='details'></div>";
+  li.querySelector(".lieu").textContent=titre;
+  li.querySelector(".details").textContent=det.join(" · ");
+  ul.appendChild(li);
+ });
+ if(visibles.length>80){var li=document.createElement("li");li.className="panne";li.textContent="… et "+(visibles.length-80)+" autres secteurs. Précisez votre ville pour réduire la liste.";ul.appendChild(li)}
+}
+function resoudreLieux(){
+ var cache={};try{cache=JSON.parse(localStorage.getItem(CLE_LIEUX)||"{}")}catch(e){}
+ var aFaire=[];
+ etat.items.forEach(function(i){
+  if(i.lieu||!i.lat||!i.lon)return;
+  var cle=i.lat.toFixed(3)+","+i.lon.toFixed(3);
+  if(cache[cle]){i.lieu=cache[cle].lieu;i.codePostal=cache[cle].cp}
+  else aFaire.push(i);
+ });
+ if(aFaire.length<etat.items.length)afficher();
+ aFaire=aFaire.slice(0,60);
+ function lot(debut){
+  var tranche=aFaire.slice(debut,debut+5);if(!tranche.length)return;
+  Promise.allSettled(tranche.map(function(i){
+   var cle=i.lat.toFixed(3)+","+i.lon.toFixed(3);
+   return fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat="+i.lat+"&lon="+i.lon+"&zoom=10&accept-language=fr")
+   .then(function(r){return r.json()}).then(function(j){
+     var a=j.address||{};i.lieu=a.city||a.town||a.village||a.municipality||a.county||"";i.codePostal=(a.postcode||"").replace(/\s/g,"");
+     if(i.lieu)cache[cle]={lieu:i.lieu,cp:i.codePostal};
+   });
+  })).then(function(){
+   try{localStorage.setItem(CLE_LIEUX,JSON.stringify(cache))}catch(e){}
+   sauver();afficher();setTimeout(function(){lot(debut+5)},1100);
+  });
+ }
+ lot(0);
+}
+function feuille(){
+ var f=$("feuille");var pannes=etat.items.filter(function(i){return i.type==="panne"}).sort(function(a,b){return b.clients-a.clients}).slice(0,25);
+ var lignes=pannes.map(function(i){return "<li><strong>"+(i.lieu||"Secteur non nommé")+"</strong> — "+i.clients.toLocaleString("fr-CA")+" clients"+(i.retour?", retour estimé "+heure(i.retour)+" (non garanti)":"")+"</li>"}).join("");
+ f.innerHTML="<h1>⚡ Panne pas panique — feuille à distribuer</h1><div class='dateimp'>Imprimé le "+heure(Date.now())+" — données reçues le "+heure(etat.recu)+"</div>"+
+ "<p><strong>Danger immédiat, fil tombé, odeur de gaz : 911.</strong> Signaler une panne Hydro-Québec : 1 800 790-2424.</p>"+
+ "<h2>Pannes en cours (plus gros secteurs)</h2><ul>"+(lignes||"<li>Aucune donnée reçue sur cet appareil.</li>")+"</ul>"+
+ "<h2>Quoi faire</h2><ul><li>Gardez frigo et congélateur fermés.</li><li>Lampe de poche plutôt que chandelle sans surveillance.</li><li>Débranchez les appareils sensibles.</li><li>Prenez des nouvelles de vos voisins, surtout les aînés.</li><li>Eau, nourriture sans cuisson, médicaments, couvertures chaudes.</li></ul>"+
+ "<p>Source : données ouvertes Hydro-Québec, information indicative, heures de retour non garanties. HP — des outils pour la vraie vie · hp-outils.com/panne-pas-panique</p>";
+ window.print();
+}
+$("recherche").addEventListener("input",afficher);
+$("filtre").addEventListener("click",function(){etat.filtre=!etat.filtre;this.setAttribute("aria-pressed",etat.filtre);afficher()});
+$("majbtn").addEventListener("click",charger);
+$("imprimer").addEventListener("click",feuille);
+document.querySelectorAll("[data-geste]").forEach(function(c){
+ try{var g=JSON.parse(localStorage.getItem(CLE_GESTES)||"{}");c.checked=!!g[c.dataset.geste]}catch(e){}
+ c.addEventListener("change",function(){try{var g=JSON.parse(localStorage.getItem(CLE_GESTES)||"{}");g[c.dataset.geste]=c.checked;localStorage.setItem(CLE_GESTES,JSON.stringify(g))}catch(e){}});
+});
+window.addEventListener("online",charger);
+window.addEventListener("offline",function(){if(etat.recu)bandeau("Hors ligne — dernières données reçues le "+heure(etat.recu)+". Ce n'est pas du direct.","horsligne")});
+if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").catch(function(){})}
+charger();setInterval(charger,15*60*1000);
+</script>
+</body>
+</html>

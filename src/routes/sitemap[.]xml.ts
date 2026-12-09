@@ -62,6 +62,7 @@ const STATIC_PATHS = [
   "/la-garde",
   "/le-garde",
   "/survie-72h",
+  "/panne-pas-panique",
   "/personne-seule",
   "/outils/verifie-avant-de-payer",
 ];

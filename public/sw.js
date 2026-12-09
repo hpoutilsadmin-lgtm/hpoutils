@@ -2,12 +2,12 @@
 /* Pack hors ligne HP Outils — service worker.
    Garde la Boite a outils, les outils autonomes, En cuisine, le Passeur
    et 16 applis sur l'appareil pour qu'elles fonctionnent sans internet.
-   Cache-first, version hp-hors-ligne-6 (lot Chevalier V2 24 nov. 2026 :
-   Chevalier du fleuve v2.0 remplace la v1.4 dans le pack). Portee : tout le site (/).
+   Cache-first, version hp-hors-ligne-7 (lot Panne pas panique 9 déc. 2026 :
+   l'outil pannes Hydro-Québec rejoint le pack hors ligne). Portee : tout le site (/).
    Seuls les fichiers de la liste PACK sont mis en cache ; le reste
    passe par le reseau, et une navigation sans reseau tombe sur
    /hors-ligne.html. Aucune donnee saisie ne quitte l'appareil. */
-var V = 'hp-hors-ligne-6';
+var V = 'hp-hors-ligne-7';
 var PACK = [
   '/manifest.webmanifest',
   '/hors-ligne.html',
@@ -70,6 +70,7 @@ var PACK = [
   '/outils-web/ca-vaut-tu-la-peine.html',
   '/outils-web/le-relais.html',
   '/outils-web/maintenant.html',
+  '/outils-web/panne-pas-panique.html',
   '/compagnon/compagnon.js',
   '/compagnon/compagnon.css',
   '/apps/hp-hyper-potentiel/index.html',
