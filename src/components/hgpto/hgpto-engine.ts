@@ -2383,6 +2383,24 @@ export function initHgpto() {
         if (ev.target && ev.target.closest && ev.target.closest('a')) microCelebrate();
       });
       qaClose.addEventListener('click', closeQA);
+      /* Qualité 11 déc. 2026 : Échap ferme le panneau Questions
+         (et le dock mobile s'il est ouvert), puis rend le focus au
+         bouton qui l'ouvre. Sans panneau ouvert, Échap ne fait rien :
+         aucun autre raccourci du site n'est intercepté. */
+      document.addEventListener('keydown', function(ev){
+        if (ev.key !== 'Escape') return;
+        if (qaOpen){
+          closeQA();
+          if (btnAsk && btnAsk.focus) btnAsk.focus();
+          return;
+        }
+        var dock = document.getElementById('bot-controls');
+        var btnDockEl = document.getElementById('btn-dock');
+        if (dock && dock.classList.contains('open')){
+          dock.classList.remove('open');
+          if (btnDockEl) btnDockEl.setAttribute('aria-expanded', 'false');
+        }
+      });
       btnTickle.addEventListener('click', function(){ ensureAudio(); tickle(); });
       btnBucket.addEventListener('click', doBucket);
       /* Lot nº 4 : retour direct aux jeux — on réutilise guideTo()

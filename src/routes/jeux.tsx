@@ -1208,6 +1208,11 @@ function JeuxPage() {
               </Link>
             ))}
           </div>
+          <div className="lead-actions" style={{ marginTop: 24 }}>
+            <Link to="/lire" className="btn-primary" style={{ display: "inline-flex", alignItems: "center", minHeight: 48 }}>
+              Lire les tomes →
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -1224,6 +1229,7 @@ function JeuxPage() {
                 <span className="pillar-num">{String(index + 1).padStart(2, "0")}</span>
                 <h3>{title}</h3>
                 <p>{copy}</p>
+                <span className="workshop-meta">Lire les tomes →</span>
               </Link>
             ))}
           </div>
