@@ -544,3 +544,40 @@ body, .hp-app{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",
   .table-prix td[data-label]::before{content:attr(data-label);display:block;font-size:12.5px;font-weight:850;text-transform:uppercase;letter-spacing:.08em;color:#594629;margin-bottom:4px}
   .table-prix .prix-action{display:flex;width:100%;justify-content:center;min-height:48px}
 }
+
+/* ===== ACCUEIL-SCÈNE (vague 1, 13 déc. 2026) — palette fermée HP,
+   boutons ≥ 48 px, textes ≥ 13 px, transitions < 300 ms ease-out,
+   1 colonne téléphone, 2 colonnes tablette/ordinateur. ===== */
+.scene-accueil{display:grid;grid-template-columns:1fr;gap:18px;margin:0 0 22px;max-width:920px}
+.scene-gepeto{display:flex;gap:16px;align-items:center;background:rgba(30,58,95,.55);border:1px solid rgba(217,168,96,.55);border-radius:16px;padding:16px;box-sizing:border-box}
+.scene-gepeto img{flex:0 0 auto;width:104px;height:104px;border-radius:50%;border:3px solid #D9A860;background:#FAF3E4}
+.scene-bulle{margin:0;min-width:0;overflow-wrap:break-word;font-size:16px;line-height:1.5;color:#FAF3E4}
+.scene-bulle strong{color:#D9A860}
+.scene-jeu{display:block;background:#FAF3E4;border:3px solid #D9A860;border-radius:16px;overflow:hidden;text-decoration:none;color:#1E3A5F;box-sizing:border-box;transition:transform 160ms cubic-bezier(0.23,1,0.32,1),box-shadow 160ms cubic-bezier(0.23,1,0.32,1)}
+.scene-jeu:active{transform:scale(0.97)}
+.scene-jeu img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.scene-jeu-texte{display:block;padding:14px 16px 16px}
+.scene-jeu-texte strong{display:block;font-size:19px;line-height:1.3;margin:0 0 6px}
+.scene-jeu-texte span{display:block;font-size:14px;line-height:1.45}
+.scene-jeu-bouton{display:inline-flex!important;align-items:center;min-height:48px;margin-top:12px;padding:10px 22px;border-radius:999px;background:#C0392B;color:#FAF3E4;font-size:16px!important;font-weight:900;letter-spacing:.03em}
+.bandeau-nouveau{max-width:920px;margin:0 0 26px;padding:14px 18px;background:#FAF3E4;border-left:6px solid #C0392B;border-radius:10px;color:#1E3A5F;font-size:15px;line-height:1.5;box-sizing:border-box}
+.bandeau-nouveau strong{color:#C0392B;text-transform:uppercase;letter-spacing:.05em}
+.bandeau-nouveau a{color:#8A5A2B;font-weight:900}
+.portes-probleme{display:grid;grid-template-columns:1fr;gap:14px;margin:0 0 28px;max-width:920px}
+.porte-probleme{display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:76px;padding:16px 20px;background:linear-gradient(135deg,#C9973F,#D9A860);border:1px solid rgba(250,243,228,.35);border-radius:14px;color:#1E3A5F;text-decoration:none;box-sizing:border-box;transition:transform 160ms cubic-bezier(0.23,1,0.32,1),box-shadow 160ms cubic-bezier(0.23,1,0.32,1)}
+.porte-probleme:active{transform:scale(0.97)}
+.porte-probleme strong{font-size:21px;line-height:1.25}
+.porte-probleme span{font-size:14px;line-height:1.45}
+@media (min-width:768px){
+  .scene-accueil{grid-template-columns:1fr 1fr;align-items:stretch}
+  .portes-probleme{grid-template-columns:1fr 1fr}
+  .scene-gepeto img{width:128px;height:128px}
+}
+@media (hover:hover) and (pointer:fine){
+  .scene-jeu:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+  .porte-probleme:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(0,0,0,.3)}
+}
+@media (prefers-reduced-motion:reduce){
+  .scene-jeu,.porte-probleme{transition:none}
+  .scene-jeu:active,.porte-probleme:active{transform:none}
+}

@@ -93,6 +93,39 @@ function Index() {
         <div className="container">
           <span className="editorial-kicker">HP — créé au Québec</span>
           <h1>Des outils concrets pour la <em>vraie vie</em>.</h1>
+          {/* ACCUEIL-SCÈNE (vague 1, 13 déc. 2026, go d'HP « Go vague 1 au
+              complet ») : Sir H. Gepeto en vedette dès le premier écran —
+              vrai portrait peint déjà au dépôt (tete-144-tuque-noel.png,
+              24 Ko, saison des Fêtes), jamais une face SVG plate — et le
+              jeu vedette de saison visible et jouable sans défiler.
+              VOUS partout, aucun prix, aucun compteur nouveau. */}
+          <div className="scene-accueil">
+            <div className="scene-gepeto">
+              <img src="/hgpto/gepeto/tete-144-tuque-noel.png" alt="Sir H. Gepeto, le gérant du site, avec sa tuque de Noël" width="144" height="144" />
+              <p className="scene-bulle">
+                Bonjour ! Moi, c'est <strong>Sir H. Gepeto</strong>, le gérant de la place.
+                Vous cherchez un outil, un jeu, une recette ? Vous êtes à la bonne porte —
+                tout est gratuit ou à petit prix, sans compte.
+              </p>
+            </div>
+            <a className="scene-jeu" href="/apps/caribou-run/caribou-run-fetes-v1.0.html" aria-label="Jouer à Caribou Run, édition des Fêtes">
+              <img src="/apps/caribou-run-fetes/entete.jpg" alt="Caribou au nez rouge dans la neige, sapins décorés d'étoiles et de boules" width="640" height="360" loading="eager" />
+              <span className="scene-jeu-texte">
+                <strong>Le jeu vedette des Fêtes : Caribou Run</strong>
+                <span>Ramassez les cadeaux, évitez les loups — parties de 60 secondes, gratuit, sans compte.</span>
+                <span className="scene-jeu-bouton">▶ Jouer maintenant</span>
+              </span>
+            </a>
+          </div>
+          {/* Bandeau nouveauté DATÉ (vague 1) : un fait, une date, un lien.
+              Panne pas panique est en ligne depuis le 9 déc. 2026
+              (249644ad) ; retirer ou remplacer ce bandeau à la prochaine
+              nouveauté — jamais un bandeau périmé présenté comme nouveau. */}
+          <p className="bandeau-nouveau">
+            <strong>Nouveau cette semaine</strong> <span>(9 décembre 2026)</span> —
+            <a href="/panne-pas-panique">Panne pas panique</a> : les pannes Hydro-Québec
+            en direct et quoi faire, gratuit, sans compte, feuille imprimable pour les organismes.
+          </p>
           {/* LOT-CARTES-FETES (23 nov. 2026, mot d'HP) : encadré Cartes de
               souhaits — cadre rouge et vert, petite couronne de Noël
               lumineuse, « Carte à souhait : gratuit ». Placé dans le hero,
@@ -118,16 +151,17 @@ function Index() {
               (grille auto-fit). Le paragraphe de présentation suit. */}
           {/* LOT 1 nº 5 (25 nov. 2026) : le libellé nomme les 3 portes
               ci-dessous — aucun chemin ajouté, aucune porte créée. */}
-          <p style={{ fontSize: 18, fontWeight: 700, margin: "0 0 12px" }}>Je ne sais pas par où commencer</p>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 14, margin: "0 0 28px" }}>
-            <a href="/en-cuisine/panier/" className="btn-primary" style={{ width: "100%", boxSizing: "border-box", textAlign: "center", lineHeight: 1.4 }}>J'AI FAIM / J'AI REÇU UN PANIER</a>
-            <Link to="/jeux" className="btn-primary" style={{ width: "100%", boxSizing: "border-box", textAlign: "center", lineHeight: 1.4 }}>JE VEUX JOUER</Link>
+          <p style={{ fontSize: 18, fontWeight: 700, margin: "0 0 12px" }}>Votre problème du moment ? Touchez, on s'en occupe.</p>
+          <div className="portes-probleme">
+            <a href="/en-cuisine/panier/" className="porte-probleme"><strong>Le mois est long</strong><span>Cuisiner avec ce que vous avez, panier reçu ou frigo presque vide.</span></a>
+            <a href="/panne-pas-panique" className="porte-probleme"><strong>Panne ce soir</strong><span>Les pannes en direct et quoi faire, étape par étape.</span></a>
+            <Link to="/jeux" className="porte-probleme"><strong>Les enfants s'ennuient</strong><span>Des jeux gratuits, sans compte, sur le téléphone que vous avez.</span></Link>
             {/* LOT 1 nº 5 — ancre <a> et non <Link> : /boite/ est une route-redirect
                 (boite.tsx -> /boite/index.html, page statique) ; un <Link>
                 navigue côté client vers /boite/index.html, sans route, et
                 affiche la 404 du site (vérifié au banc, 25 nov. 2026).
                 L'ancre charge le document, comme « Ouvrir la Boîte » L175. */}
-            <a href="/boite/" className="btn-primary" style={{ width: "100%", boxSizing: "border-box", textAlign: "center", lineHeight: 1.4 }}>J'AI UN PAPIER À RÉGLER</a>
+            <a href="/boite/" className="porte-probleme"><strong>Un papier à régler</strong><span>La Boîte à outils : démarches, décisions, paperasse, en langage clair.</span></a>
           </div>
           <p className="lead">
             Le reste du mois pour tenir votre budget, La Boîte à outils pour régler une démarche, En cuisine pour cuisiner avec ce que vous avez, jouer sans compte : des outils gratuits, des kits à petit prix et des ateliers, créés à Terrebonne, au Québec.
