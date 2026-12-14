@@ -510,6 +510,43 @@ function Page() {
     }
   };
 
+  /* VAGUE 1 (13 déc. 2026, mot d'HP « Et envoie aussi des cartes. Nos
+     cartes des Fêtes du site ! ») : l'envoi serveur reste fail-closed
+     tant que le service ne répond pas présent (diagnostic au rapport du
+     lot). Ces deux gestes-ci ne dépendent d'aucun serveur et marchent
+     toujours : le partage natif du téléphone (Messenger, texto…) et
+     l'ouverture du courriel de la personne, destinataire + sujet + lien
+     déjà remplis. Aucune adresse n'est conservée par le site. */
+  const textePartageCarte = () =>
+    "Je t'ai préparé une carte de souhaits" +
+    (de.trim() ? " — de la part de " + de.trim() : "") +
+    " : ouvre-la ici :";
+  const partagerCarte = async () => {
+    const lien = lienCarte();
+    if (typeof navigator !== "undefined" && navigator.share) {
+      try {
+        await navigator.share({
+          title: "Une carte de souhaits pour toi — HP Outils",
+          text: textePartageCarte(),
+          url: lien,
+        });
+        lancerEtincelles("boutons");
+      } catch {
+        /* Annulation du visiteur : rien à faire. */
+      }
+      return;
+    }
+    await copierLien();
+  };
+  const lienCourrielPersonnel = () => {
+    const destinataire = courrielValide ? courriel.trim() : "";
+    const sujet = encodeURIComponent("Une carte de souhaits pour toi");
+    const corps = encodeURIComponent(
+      textePartageCarte() + "\n" + lienCarte() + "\n\n— Envoyée depuis HP Outils, gratuit et sans compte.",
+    );
+    return "mailto:" + destinataire + "?subject=" + sujet + "&body=" + corps;
+  };
+
   /* Un vrai recommencement repart de zéro (adjoint 3, P4) : les champs
      se vident ET la sélection revient à la première carte, cocasses
      refermées. */
@@ -593,7 +630,7 @@ function Page() {
           Quand l'envoi n'est pas disponible, le bouton Envoyer reste
           désactivé et une seule ligne l'explique. */}
       {envoiEtat === "indisponible" ? (
-        <p className="note">Pour l'instant, copiez le lien de votre carte pour la partager vous-même.</p>
+        <p className="note">Pour l'instant, envoyez votre carte avec les boutons « Partager ma carte » ou « Envoyer avec mon courriel » plus bas — ils fonctionnent tout de suite, sans attendre.</p>
       ) : null}
 
       <section aria-labelledby="titre-choisir">
@@ -691,10 +728,9 @@ function Page() {
               maxLength={254}
               placeholder="Ex. : marie@exemple.com"
               value={courriel}
-              disabled={envoiEtat !== "disponible"}
               onChange={(e) => setCourriel(e.target.value)}
             />
-            <p className="note">Ce courriel sert seulement à envoyer cette carte — il n'est ni vendu, ni ajouté à une liste.</p>
+            <p className="note">Ce courriel sert seulement à envoyer cette carte — il n'est ni vendu, ni ajouté à une liste. Il remplit aussi le bouton « Envoyer avec mon courriel » ci-dessous.</p>
             <h3>Besoin d'inspiration&nbsp;? Touchez un exemple</h3>
             <div className="exemples">
               {EXEMPLES.map((ex, i) => (
@@ -741,6 +777,10 @@ function Page() {
                 {envoiEnCours ? "Envoi en cours…" : "Envoyer ma carte"}
               </button>
               <button type="button" className="bouton-principal" onClick={copierLien}>Copier le lien de ma carte</button>
+              {/* VAGUE 1 (13 déc. 2026) : partage natif + courriel personnel,
+                  toujours actifs — aucun serveur requis. */}
+              <button type="button" className="bouton-principal" onClick={partagerCarte}>Partager ma carte</button>
+              <a className="bouton bouton-principal" href={lienCourrielPersonnel()}>Envoyer avec mon courriel</a>
               <button type="button" className="bouton-doux" onClick={recommencer}>Recommencer</button>
               <Etincelles endroit="boutons" />
             </div>
