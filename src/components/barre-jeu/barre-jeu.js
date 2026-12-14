@@ -89,6 +89,22 @@
              l'élément est ignoré — jamais de nombre approximatif.
      pos : 'bottom' (défaut) ou 'top' si le bas de l'écran est le jeu. */
   var CONFIGS = {
+    /* « Bats mon score » (vague 1, 13 déc. 2026) : 3 vedettes ajoutées —
+       ancres relues dans les fichiers à la tête c3aaac6e. Caribou Fêtes :
+       mêmes ancres que Caribou Run (#overScore, overlay #overOv).
+       Quiz de Sir H. Gepeto : #score-final posé par ce lot sur le compte
+       de bonnes réponses. Slalomeuse : #texte-score-final puis #hud-score. */
+    "/apps/caribou-run/caribou-run-fetes-v1.0.html": {
+      nom: "Caribou Run — Édition des Fêtes", score: ["#overScore"], scoreUnite: " m",
+      scoreOk: function () { var o = document.getElementById("overOv"); return !!o && !o.classList.contains("hidden"); },
+      pause: { type: "gate" }
+    },
+    "/apps/quiz-gepeto/quiz-gepeto-v1.0.html": {
+      nom: "Sir H. Gepeto — le quiz", score: ["#score-final"], pause: null
+    },
+    "/apps/slalomeuse/index.html": {
+      nom: "La Slalomeuse de nids-de-poule", score: ["#texte-score-final", "#hud-score"], pause: null
+    },
     "/apps/releve/releve-chapitre-1-v1.0.html": {
       nom: "RELÈVE — Chapitre 1", score: null, pos: "top",
       pause: { type: "btnPair", pauseFn: "pauseGame", pauseSel: "#btn-pause",
@@ -412,18 +428,28 @@
       ? "https://www.hp-outils.com/apps/" + slugJeu
       : window.location.href;
   }
-  function partager() {
+  /* « Bats mon score » (vague 1, 13 déc. 2026) : le message défi prêt à
+     envoyer — score lu dans le jeu, jamais inventé ; sans score lisible,
+     le défi part sans chiffre. TU dans les jeux, aucun classement public,
+     aucun nom. Lien direct stable du jeu. */
+  function texteDefi() {
     var score = lireScore();
+    return score
+      ? "J'ai fait " + score + (cfg.scoreUnite || "") + " à " + cfg.nom + " — bats mon score si t'es game !"
+      : "Je te défie à " + cfg.nom + " sur HP Outils — essaie de me battre si t'es game !";
+  }
+  function partager() {
     var url = urlStable();
-    var texte = score
-      ? "Je joue à " + cfg.nom + " sur HP Outils — mon score : " + score + (cfg.scoreUnite || "") + ". T'es pas game de me battre ?"
-      : "Je joue à " + cfg.nom + " sur HP Outils. T'es pas game de l'essayer ?";
+    var texte = texteDefi();
     if (navigator.share) {
       navigator.share({ title: cfg.nom + " — HP Outils", text: texte, url: url })
         .catch(function () { /* annulation du visiteur : rien à faire */ });
     } else {
       copier(texte + " " + url);
     }
+  }
+  function copierLienDefi() {
+    copier(texteDefi() + " " + urlStable());
   }
 
   /* =============== Moteur « gate » : gel d'horloge ===============
@@ -691,6 +717,15 @@
     part.setAttribute("aria-label", cfg.score ? "Partager mon score" : "Partager ce jeu");
     part.addEventListener("click", partager);
     bar.appendChild(part);
+
+    /* « Bats mon score » (vague 1) : copier le lien du défi en un geste,
+       même quand le partage natif existe (Messenger, texto, courriel…). */
+    var copieBtn = el("button", "bj-btn bj-copie");
+    copieBtn.type = "button";
+    copieBtn.innerHTML = "🔗 <span class=\"bj-long\">Copier le lien</span>";
+    copieBtn.setAttribute("aria-label", "Copier le lien du défi");
+    copieBtn.addEventListener("click", copierLienDefi);
+    bar.appendChild(copieBtn);
 
     /* ♥ Cœur (item nº 3) : favori local + cœur public anonyme.
        Mêmes clés localStorage que /jeux : un favori se suit d'une
