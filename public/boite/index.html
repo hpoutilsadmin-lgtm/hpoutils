@@ -1200,6 +1200,7 @@ ul.cf-plain li{margin:.3em 0}
               Voir un autre ex æquo
             </button>
             <button class="btn plain" id="d-restart">Nouveau groupe</button>
+            <p class="hint" style="margin-top:12px">Vous avez tranché. Et si c'était un souper à la maison, avec ce qu'il y a déjà ? <a href="/pdf/sans-honte-frigo" style="display:inline-flex;min-height:48px;align-items:center;font-weight:700">Frigo Sans Honte — 5 $, aucune taxe ajoutée →</a></p>
           </div>
         </div>
       </div>
@@ -1365,8 +1366,9 @@ ul.cf-plain li{margin:.3em 0}
       <p id="c-explain"></p>
       <div class="rate-list"><div class="rate" id="c-rate-a"></div><div class="rate" id="c-rate-b"></div></div>
       <div class="note" id="c-saving"></div>
-      <div class="row"><button class="btn primary" id="c-copy">Copier le verdict</button><button class="btn plain" id="c-reset">Nouvelle comparaison</button></div>
+      <div class="row"><button class="btn primary" id="c-copy" style="min-height:48px">Copier le verdict</button><button class="btn plain" id="c-share" style="min-height:48px">Partager</button><button class="btn plain" id="c-reset" style="min-height:48px">Nouvelle comparaison</button></div>
       <p class="copy-status" id="c-copy-status" aria-live="polite"></p>
+      <p class="hint" style="margin-top:12px">Vos chiffres restent sur votre appareil. Vous voulez la version complète à imprimer pour le frigo et l'épicerie ? <a href="/pdf/sans-honte-frigo" style="display:inline-flex;min-height:48px;align-items:center;font-weight:700">Frigo Sans Honte — 5 $, aucune taxe ajoutée →</a></p>
     </div>
   </section>
 
@@ -3580,6 +3582,7 @@ function copyPlain(text,done){
 }
 function copyFallback(text,done){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){}document.body.removeChild(ta);}
 $("c-copy").addEventListener("click",function(){copyPlain(C.copyText,function(){$("c-copy-status").textContent="Verdict copié.";});});
+$("c-share").addEventListener("click",function(){var texte=C.copyText+"\nhttps://www.hp-outils.com/boite/#comparateur";if(navigator.share){navigator.share({title:"Le vrai prix au 100 g — HP Outils",text:texte}).catch(function(){});}else{copyPlain(texte,function(){$("c-copy-status").textContent="Verdict copié, prêt à coller où vous voulez.";});}});
 $("c-reset").addEventListener("click",function(){
   ["a","b"].forEach(function(k){$("c-name-"+k).value="";$("c-price-"+k).value="";$("c-price-"+k).style.background="";$("c-size-"+k).value="";$("c-size-"+k).style.background="";$("c-unit-"+k).value="g";$("c-photo-"+k).value="";$("c-preview-"+k).classList.remove("on");C.files[k]=null;if(C.urls[k])URL.revokeObjectURL(C.urls[k]);C.urls[k]=null;});
   $("c-result").hidden=true;$("c-result-vide").hidden=false;$("c-ocr-status").hidden=true;$("c-copy-status").textContent="";
