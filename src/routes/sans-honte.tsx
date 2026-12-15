@@ -140,6 +140,20 @@ function Page() {
           <p style={{ textAlign: "center", maxWidth: 640, margin: "0 auto 32px", color: "#5a4a3f", fontSize: 16 }}>
               Chaque kit est un PDF imprimable — 5 $ CAD, aucune taxe ajoutée, téléchargement immédiat après paiement.
           </p>
+          <div style={{ maxWidth: 760, margin: "0 auto 40px", border: "1px solid rgba(122,74,38,.35)", borderLeft: "4px solid #7a4a26", background: "rgba(247,244,236,.9)", borderRadius: 8, padding: "22px 26px", textAlign: "left" }}>
+            <h3 style={{ fontFamily: "Georgia,serif", fontSize: 22, marginBottom: 10, color: "#2a1a12" }}>Voir un extrait avant d'acheter</h3>
+            <p style={{ fontSize: 16, lineHeight: 1.7, color: "#3a2a20", marginBottom: 10 }}>
+              Certains kits montrent un extrait authentique, tiré du produit, sur leur fiche. Lisez-le d'abord — vous décidez ensuite, sans pression.
+            </p>
+            <ul style={{ fontSize: 16, lineHeight: 1.7, color: "#3a2a20", paddingLeft: 20, margin: 0 }}>
+              <li><Link to="/pdf/$slug" params={{ slug: "sans-honte-frigo" }} style={{ display: "inline-flex", minHeight: 48, alignItems: "center", fontWeight: 700 }}>Frigo Sans Honte — lire l'extrait →</Link></li>
+              <li><Link to="/pdf/$slug" params={{ slug: "sans-honte-testament" }} style={{ display: "inline-flex", minHeight: 48, alignItems: "center", fontWeight: 700 }}>Testament Sans Honte — lire l'extrait →</Link></li>
+              <li><Link to="/pdf/$slug" params={{ slug: "sans-honte-papiers-parents" }} style={{ display: "inline-flex", minHeight: 48, alignItems: "center", fontWeight: 700 }}>Papiers de mes parents Sans Honte — lire l'extrait →</Link></li>
+              <li><Link to="/pdf/$slug" params={{ slug: "sans-honte-chalet" }} style={{ display: "inline-flex", minHeight: 48, alignItems: "center", fontWeight: 700 }}>Chalet Sans Honte — lire l'extrait →</Link></li>
+              <li><Link to="/pdf/$slug" params={{ slug: "sans-honte-annee-quebecoise" }} style={{ display: "inline-flex", minHeight: 48, alignItems: "center", fontWeight: 700 }}>L'année québécoise Sans Honte — lire l'extrait →</Link></li>
+              <li><Link to="/pdf/$slug" params={{ slug: "sans-honte-heritage-numerique" }} style={{ display: "inline-flex", minHeight: 48, alignItems: "center", fontWeight: 700 }}>Héritage numérique Sans Honte — lire l'extrait →</Link></li>
+            </ul>
+          </div>
           <div className="library-grid">
             {KITS.map((k) => (
               <article key={k.n} className="library-item kit-item">
