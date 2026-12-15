@@ -45,8 +45,8 @@ const STATIC_PATHS = [
   "/lire",
   "/outils/bons-reflexes",
   "/outils/un-petit-pas-a-la-fois",
-  "/boite",
-  "/passeur-de-savoir",
+  "/boite/index.html",
+  "/passeur-de-savoir/index.html",
   "/outils-web/index.html",
   "/outils-web/le-reste-du-mois.html",
   "/outils-web/ca-vaut-tu-la-peine.html",
@@ -54,7 +54,6 @@ const STATIC_PATHS = [
   "/outils-web/maintenant.html",
   "/outils-web/contrat-humain-ia.html",
   // Pages de contenu en ligne et liées, ajoutées lot 112 (absentes avant) :
-  "/recuperer-achat",
   "/outils-web/la-garde.html",
   "/cree-ton-histoire-a-toi",
   "/ton-jeu-a-toi",
