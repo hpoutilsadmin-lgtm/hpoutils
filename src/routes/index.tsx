@@ -284,7 +284,7 @@ function Index() {
           <div className="pillar-grid">
             <article className="pillar-card">
               <h3>Les Passeurs</h3>
-              <p>Le programme qui tiendra le gratuit debout : 3 $ CAD par mois, inscription par courriel ouverte, aucun prélèvement sans confirmation. Première feuille le 20 décembre 2026. C'est un abonnement, pas un outil gratuit.</p>
+              <p>Le programme qui tiendra le gratuit debout : 3 $ CAD par mois, inscription par courriel ouverte. Première feuille en préparation. Nous prenons le temps de la valider comme il faut avant de vous l'envoyer; la date sera annoncée ici dès qu'elle sera confirmée. Aucun prélèvement sans confirmation. C'est un abonnement, pas un outil gratuit.</p>
               <Link className="pillar-cta" to="/les-passeurs">Découvrir les Passeurs →</Link>
             </article>
             <article className="pillar-card">
